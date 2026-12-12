@@ -8,13 +8,7 @@ export const getMeRequest = async (): Promise<User> => {
 };
 
 export const updateMeRequest = async (data: Partial<UpdateMe>): Promise<User> => {
-  const newData = {
-    ...data,
-    ...(data.phone_number && {
-      phone_number: addCountryCode(data.phone_number),
-    }),
-    ...(data.email === "" && { email: null }),
-  };
+  const newData = { ...data, ...(data.phone_number && { phone_number: addCountryCode(data.phone_number) }), ...(data.email === "" && { email: null })};
   const res = await baseApi.patch<User>("/users/me", newData);
   return res.data;
 };

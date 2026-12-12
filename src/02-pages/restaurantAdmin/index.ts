@@ -4,4 +4,4 @@ export { AdminOrdersPage } from './ui/Hall/AdminOrdersPage';
 export { AdminReservationsPage } from './ui/Hall/AdminReservationsPage';
 export { AdminMenuPage } from './ui/Control/AdminMenuPage';
 export { AdminStoragePage } from './ui/Control/AdminStoragePage';
-export { AdminEmployeesPage } from './ui/Control/AdminEmployeesPage';
+export { AdminStaffPage } from './ui/Control/AdminStaffPage';

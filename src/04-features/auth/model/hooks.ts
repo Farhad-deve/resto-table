@@ -22,7 +22,7 @@ export const useLogout = () => {
   const refreshToken = useSelector(selectRefreshToken);
 
   return useMutation({
-    mutationFn: () => logoutRequest({ refresh: refreshToken ? refreshToken : "" }),
+    mutationFn: () => logoutRequest({ refresh: refreshToken ?? "" }),
     onMutate: () => {
       dispatch(logout());
       queryClient.clear();

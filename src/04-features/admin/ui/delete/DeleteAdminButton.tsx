@@ -6,10 +6,10 @@ import { Trash } from "lucide-react";
 
 interface DeleteAdminButtonProps {
   admin: RestaurantAdmin;
-  closeDrawer: () => void;
+  afterDelete: () => void;
 }
 
-export const DeleteAdminButton = ({ admin, closeDrawer }: DeleteAdminButtonProps) => {
+export const DeleteAdminButton = ({ admin, afterDelete }: DeleteAdminButtonProps) => {
   const { mutate: deleteAdmin, isPending: isDeletePending } = useDeleteAdmin();
   const [
     confirmModalOpened,
@@ -22,8 +22,9 @@ export const DeleteAdminButton = ({ admin, closeDrawer }: DeleteAdminButtonProps
         leftSection={<Trash size={14} />}
         color="red.8"
         variant="outline"
-        c={"red.8"}
+        c="red.8"
         onClick={openConfirmModal}
+        loading={isDeletePending}
         size="xs"
       >
         <Text size="xs" fw={600}>
@@ -34,8 +35,8 @@ export const DeleteAdminButton = ({ admin, closeDrawer }: DeleteAdminButtonProps
       <ConfirmModal
         title={`Удалить администратора?`}
         description={`
-            ${admin?.first_name} ${admin?.last_name} сразу потеряет доступ к
-            «${admin?.restaurant_name}». Аккаунт будет удалён.
+          ${admin?.first_name} ${admin?.last_name} сразу потеряет доступ к
+          «${admin?.restaurant_name}». Аккаунт будет удалён.
         `}
         confirmButtonLabel="Удалить"
         opened={confirmModalOpened}
@@ -45,7 +46,7 @@ export const DeleteAdminButton = ({ admin, closeDrawer }: DeleteAdminButtonProps
             deleteAdmin(admin.id, {
               onSuccess: () => {
                 closeConfirmModal();
-                closeDrawer();
+                afterDelete();
               },
             });
           }

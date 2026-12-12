@@ -7,7 +7,7 @@ import {
   SuperAdminRestaurantsPage, SuperAdminAdminsPage,
 
   // RestaurantAdmin
-  AdminEmployeesPage,
+  AdminStaffPage,
   AdminMenuPage,
   AdminOrdersPage,
   AdminReservationsPage,
@@ -128,8 +128,8 @@ export const router = createBrowserRouter([
                 handle: { category: "Управление", breadcrumb: "Склад" } satisfies RouteHandle,
               },
               {
-                path: "employees",
-                element: <AdminEmployeesPage />,
+                path: "staff",
+                element: <AdminStaffPage />,
                 handle: { category: "Управление", breadcrumb: "Сотрудники" } satisfies RouteHandle,
               },
             ],

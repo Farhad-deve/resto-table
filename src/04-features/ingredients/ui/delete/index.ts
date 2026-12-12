@@ -1,0 +1,1 @@
+export { DeleteIngredientButton } from './DeleteIngredientButton';

@@ -9,8 +9,8 @@ interface DetailDrawerProps {
   content: ReactNode;
   actions: ReactNode;
   drawerTitle?: string;
+  cardHeight?: number;
   isDrawerOpen: boolean;
-  onDrawerOpen: () => void;
   onDrawerClose: () => void;
 }
 
@@ -20,6 +20,7 @@ export const DetailDrawer = ({
   content,
   actions,
   drawerTitle,
+  cardHeight,
   isDrawerOpen,
   onDrawerClose,
 }: DetailDrawerProps) => {
@@ -29,12 +30,12 @@ export const DetailDrawer = ({
     <Card
       withBorder
       p={0}
-      mih={400}
+      mih={cardHeight ? cardHeight : 400}
       style={{ position: "sticky", top: "5rem" }}
       className="hidden! lg:block!"
     >
       {!isDrawerOpen ? (
-        <Stack gap={8} align="center" justify="center" h={400}>
+        <Stack p="xs" gap={8} align="center" justify="center" h={cardHeight ? cardHeight : 400}>
           <EmptyStateIcon color="gray" size={24} />
           <Text ta={"center"} size="sm" lh={"sm"} c={"gray"}>
             {emptyStateText}

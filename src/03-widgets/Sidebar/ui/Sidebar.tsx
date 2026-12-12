@@ -26,9 +26,10 @@ import { useRestAdminStats } from "@/05-entities/review";
 
 interface SidebarProps {
   collapsed: boolean;
+  onSLinkClick: () => void;
 }
 
-export const Sidebar = ({ collapsed }: SidebarProps) => {
+export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
   const { data: user } = useMe();
   const runInSuperA = user?.role === "superadmin";
   const runInRestAdmin = user?.role === "restaurant_admin";
@@ -83,8 +84,8 @@ export const Sidebar = ({ collapsed }: SidebarProps) => {
   };
 
   return (
-    <Stack h={"100%"} justify="space-between">
-      <Stack h={"100%"} flex={1}>
+    <Stack h="100%" justify="space-between">
+      <Stack h="100%" flex={1}>
         <Stack gap={4}>
           <Group p={"xs"} gap={"xs"} justify={`${collapsed && "center"}`}>
             <img
@@ -155,6 +156,7 @@ export const Sidebar = ({ collapsed }: SidebarProps) => {
                   label={link.label}
                   icon={link.icon}
                   collapsed={collapsed}
+                  onLinkClick={onSLinkClick}
                   badge={
                     link.id === 1 && stats?.inactive && stats.inactive > 0
                       ? showBadge({
@@ -176,31 +178,30 @@ export const Sidebar = ({ collapsed }: SidebarProps) => {
                     label={link.label}
                     icon={link.icon}
                     collapsed={collapsed}
+                    onLinkClick={onSLinkClick}
                     badge={
-                      restAdminStats
-                        ? link.id === 2
+                      restAdminStats ? link.id === 2
+                        ? showBadge({
+                            indicatorColor: "#79C790",
+                            bgColor: "#79C790",
+                            badgeContent: `${restAdminStats.tables.occupied}/${restAdminStats.tables.total}`,
+                            contentColor: "white",
+                          })
+                        : link.id === 4 && restAdminStats.reservations.pending > 0
                           ? showBadge({
-                              indicatorColor: "#79C790",
-                              bgColor: "#79C790",
-                              badgeContent: `${restAdminStats?.tables.occupied}/${restAdminStats?.tables.total}`,
-                              contentColor: "white",
+                              indicatorColor: "#5f3dc4",
+                              bgColor: "#f3f0ff",
+                              badgeContent: `${restAdminStats?.reservations.pending}`,
+                              contentColor: "#5f3dc4",
                             })
-                          : link.id === 4 &&
-                              restAdminStats.reservations.pending > 0
-                            ? showBadge({
-                                indicatorColor: "#5f3dc4",
-                                bgColor: "#f3f0ff",
-                                badgeContent: `${restAdminStats?.reservations.pending}`,
-                                contentColor: "#5f3dc4",
-                              })
-                            : null
+                          : null
                         : null
                     }
                   />
                 ))}
 
                 {!collapsed && (
-                  <Text c={"gray.5"} fw={600} size="xs" lts={"1px"}>
+                  <Text c="gray.5" fw={600} size="xs" lts="1px">
                     УПРАВЛЕНИЕ
                   </Text>
                 )}
@@ -212,6 +213,7 @@ export const Sidebar = ({ collapsed }: SidebarProps) => {
                     label={link.label}
                     icon={link.icon}
                     collapsed={collapsed}
+                    onLinkClick={onSLinkClick}
                     badge={
                       restAdminStats
                         ? link.id === 5 &&
@@ -235,6 +237,7 @@ export const Sidebar = ({ collapsed }: SidebarProps) => {
                   label={link.label}
                   icon={link.icon}
                   collapsed={collapsed}
+                  onLinkClick={onSLinkClick}
                 />
               ))
             )}
@@ -249,9 +252,9 @@ export const Sidebar = ({ collapsed }: SidebarProps) => {
             color="teal.8"
             className="cursor-pointer"
           >
-            <Text c={"white"} size="sm" fw={600}>
-              {user?.first_name.charAt(0).toUpperCase()}
-              {user?.last_name.charAt(0).toUpperCase()}
+            <Text c="white" size="sm" fw={600}>
+              {user?.first_name.charAt(0)}
+              {user?.last_name.charAt(0)}
             </Text>
           </Avatar>
 
@@ -286,13 +289,13 @@ export const Sidebar = ({ collapsed }: SidebarProps) => {
             <ChangePasswordForm onSave={closeChangeModal} />
 
             <Group
-              bg={"#f8f9fa"}
+              bg="#f8f9fa"
               gap={12}
               py={16}
               px={24}
               className="border-t border-[#e9ecef]"
             >
-              <Group justify="space-between" w={"100%"}>
+              <Group justify="space-between" w="100%">
                 <LogoutButton logoutWithText />
                 <CancelButton children="Закрыть" onCancel={closeChangeModal} />
               </Group>

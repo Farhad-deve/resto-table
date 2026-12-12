@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Alert, Group, Stack, Text, TextInput } from "@mantine/core";
-import { AlertCircle } from "lucide-react";
+import { Group, Stack, Text, TextInput } from "@mantine/core";
 import type { ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { tableSchema, type TableFormData } from "../../model/schemas";
+import { ErrorAlert } from "@/06-shared/ui";
 
 interface UpdateTableFormProps {
   children: ReactNode;
@@ -47,7 +47,7 @@ export const UpdateTableForm = ({
               inputMode="numeric"
               placeholder="4"
               label="Мест"
-              {...register("seats", { valueAsNumber: true })}
+              {...register("seats")}
               error={errors.seats?.message}
               maw={180}
             />
@@ -57,14 +57,7 @@ export const UpdateTableForm = ({
           </Text>
 
           {errorMessage && (
-            <Alert variant="light" color="red">
-              <Group gap={10}>
-                <AlertCircle size={16} color="#C92A2A" />
-                <Text c={"#C92A2A"} fw={500} size="sm">
-                  {errorMessage}
-                </Text>
-              </Group>
-            </Alert>
+            <ErrorAlert message={errorMessage} />
           )}
         </Stack>
 

@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 
 type HeaderRow = {
@@ -8,7 +7,7 @@ type HeaderRow = {
 
 export interface InfoTableProps {
   bodyRows: ReactNode;
-  headerRowsArray: HeaderRow[];
+  headerRowsArray?: HeaderRow[];
   fromItems: number;
   toItems: number;
   totalItems: number;
@@ -18,4 +17,8 @@ export interface InfoTableProps {
   isContentLoading: boolean;
   emptyStateText: string;
   emptyStateIcon: ReactNode;
+  emptyStateDescription?: string;
+  emptyStateButton?: ReactNode;
+  tableHeight?: number;
+  tableHighlight?: boolean;
 }

@@ -1,6 +1,6 @@
-import { PhoneInput, SubmitButton } from "@/06-shared/ui";
-import { Alert, Group, Stack, Text, TextInput } from "@mantine/core";
-import { AlertCircle, Save } from "lucide-react";
+import { ErrorAlert, PhoneInput, SubmitButton } from "@/06-shared/ui";
+import { Group, Stack, Text, TextInput } from "@mantine/core";
+import { Save } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { userSchema, type UpdateUserFormData } from "../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,9 +19,9 @@ export const ChangeUserDetailForm = ({
 }: ChangeUserDetailFormProps) => {
   const {
     mutate: updateMe,
-    isPending: isUpdating,
-    isError,
-    error,
+    isPending: isUpdatePending,
+    isError: isUpdateError,
+    error: updateError,
   } = useUpdateMe();
 
   const {
@@ -86,15 +86,8 @@ export const ChangeUserDetailForm = ({
           />
         </Stack>
 
-        {isError && (
-          <Alert variant="light" color="red">
-            <Group gap={10}>
-              <AlertCircle size={16} color="#C92A2A" />
-              <Text c={"#C92A2A"} fw={500} size="sm">
-                {getErrorMessage(error)}
-              </Text>
-            </Group>
-          </Alert>
+        {isUpdateError && (
+          <ErrorAlert message={getErrorMessage(updateError)} />
         )}
 
         <Group justify="flex-end">
@@ -102,7 +95,7 @@ export const ChangeUserDetailForm = ({
             children="Сохранить"
             leftSection={<Save size={16} />}
             isDisabled={!isDirty}
-            isSubmitLoading={isUpdating}
+            isSubmitLoading={isUpdatePending}
           />
         </Group>
       </Stack>

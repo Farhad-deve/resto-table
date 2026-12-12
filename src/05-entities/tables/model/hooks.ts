@@ -5,7 +5,7 @@ import {
   getTablesRequest,
   updateTableRequest,
 } from "../api/tablesApi";
-import type { CreateTable, TableParams, UpdateTable } from "./types";
+import type { CreateUpdateTable, TableParams } from "./types";
 import { getCurrentTime, getTodayDate } from "@/06-shared/utils";
 
 export const useTables = (id: number, tablesParams?: TableParams) => {
@@ -23,7 +23,7 @@ export const useTables = (id: number, tablesParams?: TableParams) => {
 export const useCreateTable = (id: number) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: CreateTable) => createTableRequest(id, data),
+    mutationFn: (data: CreateUpdateTable) => createTableRequest(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tables", id] });
     },
@@ -33,7 +33,7 @@ export const useCreateTable = (id: number) => {
 export const useUpdateTable = (id: number) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: Partial<UpdateTable>) => updateTableRequest(id, data),
+    mutationFn: (data: Partial<CreateUpdateTable>) => updateTableRequest(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tables"] });
     },

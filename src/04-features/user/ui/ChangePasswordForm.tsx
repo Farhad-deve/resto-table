@@ -1,12 +1,12 @@
-import { Alert, Group, PasswordInput, Stack, Text } from "@mantine/core";
+import { Group, PasswordInput, Stack, Text } from "@mantine/core";
 import { useForm } from "react-hook-form";
 import {
   updatePasswordSchema,
   type UpdatePasswordFormData,
 } from "../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { SubmitButton } from "@/06-shared/ui";
-import { AlertCircle, Lock } from "lucide-react";
+import { ErrorAlert, SubmitButton } from "@/06-shared/ui";
+import { Lock } from "lucide-react";
 import { useChangePasswordMe } from "@/05-entities/user";
 import { getErrorMessage } from "@/06-shared/utils";
 
@@ -15,7 +15,7 @@ interface ChangePasswordFormProps {
 }
 
 export const ChangePasswordForm = ({ onSave }: ChangePasswordFormProps) => {
-  const { mutate: changePassword, isPending: isChangePending, isError, error } = useChangePasswordMe();
+  const { mutate: changePassword, isPending: isChangePending, isError: isChangeError, error: changeError } = useChangePasswordMe();
 
   const {
     register,
@@ -71,15 +71,8 @@ export const ChangePasswordForm = ({ onSave }: ChangePasswordFormProps) => {
           Другие устройства останутся в системе до окончания срока сессии.
         </Text>
 
-        {isError && (
-          <Alert variant="light" color="red">
-            <Group gap={10}>
-              <AlertCircle size={16} color="#C92A2A" />
-              <Text c={"#C92A2A"} fw={500} size="sm">
-                {getErrorMessage(error)}
-              </Text>
-            </Group>
-          </Alert>
+        {isChangeError && (
+          <ErrorAlert message={getErrorMessage(changeError)} />
         )}
       </Stack>
     </form>

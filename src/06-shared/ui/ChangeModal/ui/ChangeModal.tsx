@@ -15,6 +15,7 @@ interface ChangeModalProps {
   content: ReactNode;
   opened: boolean;
   isChangeLoading?: boolean;
+  modalSize?: "xs" | "sm" | "md" | "lg" | "xl";
   closeModal: () => void;
 }
 
@@ -25,6 +26,7 @@ export const ChangeModal = ({
   opened,
   isChangeLoading,
   closeModal,
+  modalSize
 }: ChangeModalProps) => {
   return (
     <Modal
@@ -36,12 +38,13 @@ export const ChangeModal = ({
       overlayProps={{
         backgroundOpacity: 0.35,
       }}
+      size={modalSize}
       closeOnClickOutside={isChangeLoading ? false : true}
       closeOnEscape={isChangeLoading ? false : true}
       scrollAreaComponent={ScrollArea.Autosize}
     >
       <Stack>
-        <Group justify="space-between" pt={16} px={24}>
+        <Group wrap="nowrap" justify="space-between" pt={16} px={24}>
           <Stack gap={0}>
             <Text fw={600} size="lg">
               {title}

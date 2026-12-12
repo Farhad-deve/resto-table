@@ -1,4 +1,4 @@
-import type { RestaurantWithAdmin } from "@/05-entities/superadmin";
+import type { RestaurantWithAdmin } from "@/05-entities/restaurant";
 import type { RestaurantFormData } from "../../../model/schemas";
 import { removeCountryCode } from "@/06-shared/utils";
 

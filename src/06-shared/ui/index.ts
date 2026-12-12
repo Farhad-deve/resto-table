@@ -6,3 +6,5 @@ export * from "./DetailDrawer";
 export * from "./InfoTable";
 export * from "./PhoneInput";
 export * from "./ProfileButton";
+export * from './ErrorAlert';
+export * from './ModalFooter';

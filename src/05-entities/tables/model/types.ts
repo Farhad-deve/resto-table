@@ -3,7 +3,7 @@ export interface Table {
   restaurant: number;
   number: number;
   seats: number;
-  status: "free" | "occupied" | "reserved";
+  status: "free" | "occupied";
 }
 
 export interface TableParams {
@@ -15,14 +15,9 @@ export interface TableParams {
   waiter?: string | number;
 }
 
-export interface CreateTable {
-  number?: number;
-  seats: number;
-}
-
-export interface UpdateTable {
+export interface CreateUpdateTable {
   number: string;
-  seats: number;
+  seats: string;
 }
 
-export type TableDisplayState = "free" | "occupied" | "reserved"
+export type TableDisplayState = "free" | "occupied" | "reserved";

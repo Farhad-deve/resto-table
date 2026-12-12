@@ -20,7 +20,7 @@ export const BreadCrumbHeader = () => {
   return (
     <div>
       <Breadcrumbs separator={<ChevronRight className="hidden xs:block" color="#ced4da" size={18} />}>
-        <Text size="sm" c={"#868e96"} className="hidden xs:block">
+        <Text size="sm" c="#868e96" className="hidden xs:block">
           {theLastRouteHandle?.category}
         </Text>
         <Text size="sm" fw={500}>

@@ -13,7 +13,7 @@ export const theme = createTheme({
     },
     radius: {
         xs: "0.25rem",
-        sm: "0.5rem",
+        sm: "0.6rem",
         md: "12px",
         lg: "16px",
     },

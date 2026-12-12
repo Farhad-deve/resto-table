@@ -1,17 +1,14 @@
 import {
-  Alert,
   Anchor,
   Button,
   PasswordInput,
   Stack,
-  Text,
 } from "@mantine/core";
-import { AlertCircle } from "lucide-react";
 import type { Mode } from "../model/types";
 import { useForm, Controller } from "react-hook-form";
 import { loginSchema, type LoginFormData } from "../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PhoneInput } from "@/06-shared/ui";
+import { ErrorAlert, PhoneInput } from "@/06-shared/ui";
 import { useLogin } from "../model/hooks";
 import { getErrorMessage } from "@/06-shared/utils";
 
@@ -61,11 +58,7 @@ export const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
           </Stack>
 
           {isError && (
-            <Alert variant="light" color="red" icon={<AlertCircle size={16} />}>
-              <Text c={"#C92A2A"} fw={500} size="sm">
-                {getErrorMessage(error)}
-              </Text>
-            </Alert>
+            <ErrorAlert message={getErrorMessage(error)} />
           )}
         </Stack>
 

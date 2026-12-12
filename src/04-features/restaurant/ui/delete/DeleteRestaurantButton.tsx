@@ -9,13 +9,13 @@ import { Trash } from "lucide-react";
 import { toast } from "react-toastify";
 
 interface DeleteRestaurantButtonProps {
-  restaurant: RestaurantWithAdmin | null;
-  closeDrawer: () => void;
+  restaurant: RestaurantWithAdmin;
+  afterDelete: () => void;
 }
 
 export const DeleteRestaurantButton = ({
   restaurant,
-  closeDrawer,
+  afterDelete,
 }: DeleteRestaurantButtonProps) => {
   const { mutate: deleteRestaurant, isPending: isDeletePending } = useDeleteRestaurant();
 
@@ -49,7 +49,7 @@ export const DeleteRestaurantButton = ({
             deleteRestaurant(restaurant.id, {
               onSuccess: () => {
                 closeConfirmModal();
-                closeDrawer();
+                afterDelete();
                 toast.success(`Ресторан ${restaurant.name} удален`);
               },
             });

@@ -14,11 +14,11 @@ export const getNextReservationByTable = (
     a.reservation_time.localeCompare(b.reservation_time),
   );
 
-  const nextReservationByTable: Record<number, Reservation | undefined> = {}
+  const nextReservationByTable: Record<number, Reservation | undefined> = {};
 
   for (const reservation of activeReservations) {
     if (!nextReservationByTable[reservation.table.id]) {
-        nextReservationByTable[reservation.table.id] = reservation;
+      nextReservationByTable[reservation.table.id] = reservation;
     }
   }
   

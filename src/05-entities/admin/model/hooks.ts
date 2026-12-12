@@ -48,7 +48,7 @@ export const useUpdateAdmin = () => {
 export const useUpdatePasswordAdmin = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (({ id, data } : { id: number, data: UpdatePasswordType }) => updatePasswordAdminRequest(id, data)),
+    mutationFn: (({ data } : { data: UpdatePasswordType }) => updatePasswordAdminRequest(data)),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admins"] });
     }

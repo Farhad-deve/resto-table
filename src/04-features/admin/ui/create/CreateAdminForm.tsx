@@ -1,4 +1,4 @@
-import { Alert, Group, Select, Stack, Text, TextInput } from "@mantine/core";
+import { Group, Select, Stack, Text, TextInput } from "@mantine/core";
 import { Controller, useForm } from "react-hook-form";
 import {
   createAdminSchema,
@@ -6,9 +6,8 @@ import {
 } from "../../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type ReactNode } from "react";
-import { AlertCircle } from "lucide-react";
 import { type RestaurantWithAdmin } from "@/05-entities/restaurant";
-import { PhoneInput } from "@/06-shared/ui";
+import { PhoneInput, ErrorAlert } from "@/06-shared/ui";
 
 interface CreateAdminFormProps {
   onFormSubmit: (values: CreateAdminFormData) => void;
@@ -24,7 +23,7 @@ export const CreateAdminForm = ({
   restaurantsWithoutAdmin,
 }: CreateAdminFormProps) => {
   const options = restaurantsWithoutAdmin?.map((rest) => ({
-    value: rest.id,
+    value: String(rest.id),
     label: rest.name,
   }));
 
@@ -103,8 +102,8 @@ export const CreateAdminForm = ({
                   searchable
                   nothingFoundMessage="Ничего не найдено"
                   data={options}
-                  value={field.value}
-                  onChange={field.onChange}
+                  value={field.value ? String(field.value) : null}
+                  onChange={(v) => field.onChange(v ? Number(v) : undefined)}
                   error={errors.restaurant?.message}
                   disabled={!restaurantsWithoutAdmin?.length}
                 />
@@ -119,14 +118,7 @@ export const CreateAdminForm = ({
           </Stack>
 
           {errorMessage && (
-            <Alert variant="light" color="red">
-              <Group gap={10}>
-                <AlertCircle size={16} color="#C92A2A" />
-                <Text c={"#C92A2A"} fw={500} size="sm">
-                  {errorMessage}
-                </Text>
-              </Group>
-            </Alert>
+            <ErrorAlert message={errorMessage} />
           )}
         </Stack>
 

@@ -13,7 +13,7 @@ import {
   ScrollArea,
 } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Armchair, Check, CheckCheck, Clock, X } from "lucide-react";
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import {
@@ -59,25 +59,26 @@ export const AdminTablesPage = () => {
   const { data: restAdminStats, isPending: isRestAdminStatsPending } = useRestAdminStats(restId, true);
   const { data: tables, isPending: isTablesPending } = useTables(restId, {
     page: page,
-    page_size: 12,
     status: isActiveByTab[activeTab],
   });
   const { data: onlyReservedTables, isPending: isOnlyReservedPending } = useTables(restId, { status: "reserved" });
-  const { data: reservations, isPending: isReservationsPending } = useReservations({ date: getTodayDate() });
+  const { data: reservations, isPending: isReservationsPending } =
+    useReservations({ date: getTodayDate() });
 
   const { data: openOrders, isPending: isOpenOrdersPending } = useOrders(
     restId,
     { status: "open" },
   );
 
-  const [drawerOpened, { open: openDrawer, close: closeDrawer }] = useDisclosure();
+  const [drawerOpened, { open: openDrawer, close: closeDrawer }] =
+    useDisclosure();
   const isLgScreen = useMediaQuery("(min-width: 1200px)");
 
   const statsTables = restAdminStats?.tables;
   const statsReservations = restAdminStats?.reservations;
   const tablesResults = tables?.results;
 
-  const isAllRequestPending =
+  const isAnyRequestPending =
     isRestAdminStatsPending ||
     isTablesPending ||
     isOpenOrdersPending ||
@@ -125,29 +126,19 @@ export const AdminTablesPage = () => {
       selectedTable.status,
       reservedTableIds.has(selectedTable.id),
     );
-  const selectedTableReservation =
-    selectedTable && nextReservationByTable[selectedTable.id];
-
-  useEffect(() => {
-    setPage(1);
-    closeDrawer();
-    setSelectedTableId(null);
-  }, [activeTab]);
-  useEffect(() => {
-    closeDrawer();
-    setSelectedTableId(null);
-  }, [page]);
+  
+  const selectedTableReservation = selectedTable && nextReservationByTable[selectedTable.id];
 
   const { TotalPages, fromItemsIndex, toItemsIndex } = calculatePageItems(
     page,
     tables?.count ?? 0,
     tables?.results.length ?? 0,
-    12,
+    10,
   );
 
   return (
     <>
-      {isAllRequestPending ? (
+      {isAnyRequestPending ? (
         <SkeletonLoading />
       ) : (
         <Stack gap={"lg"}>
@@ -194,6 +185,8 @@ export const AdminTablesPage = () => {
                 if (tab) {
                   setActiveTab(tab as TablesTabs);
                   setPage(1);
+                  closeDrawer();
+                  setSelectedTableId(null);
                 }
               }}
             >
@@ -260,6 +253,7 @@ export const AdminTablesPage = () => {
                               guestsCount={nextReservation?.guests_count ?? 0}
                               clientName={`${nextReservation?.client.first_name} ${nextReservation?.client.last_name}`}
                               reservationTime={`${nextReservation?.reservation_time.slice(0, 5)}`}
+                              isSelected={table.id === selectedTableId}
                             />
                           </Box>
                         </Grid.Col>
@@ -280,8 +274,8 @@ export const AdminTablesPage = () => {
                     <Pagination.Root
                       total={TotalPages}
                       value={page}
-                      onChange={(page) => {
-                        setPage(page);
+                      onChange={(newPage) => {
+                        setPage(newPage);
                         setSelectedTableId(null);
                         closeDrawer();
                       }}
@@ -417,18 +411,16 @@ export const AdminTablesPage = () => {
                     <Group className="border-b border-gray-200">
                       {selectedTableState === "occupied" ? (
                         <ScrollArea
-                          w="100%"
-                          h={140}
+                          w="100%" h={140}
                           scrollbarSize={9}
                           type="always"
-                          scrollbars={"y"}
+                          scrollbars="y"
                         >
                           <Stack px="sm" pb="sm">
                             {(openOrderInSelectedTable?.orderItems.length ??
-                            0 > 0) ? (
-                              openOrderInSelectedTable?.orderItems.map(
-                                (item) => (
-                                  <Group justify="space-between">
+                              0) > 0 ? (
+                              openOrderInSelectedTable?.orderItems.map((item) => (
+                                <Group key={item.id} justify="space-between">
                                     <Group gap={10}>
                                       <Text size="sm" fw={500}>
                                         {item.quantity}x
@@ -475,7 +467,7 @@ export const AdminTablesPage = () => {
                                         <span className="lowercase">кухне</span>
                                       </Badge>
                                     )}
-                                  </Group>
+                                </Group>
                                 ),
                               )
                             ) : (
@@ -487,14 +479,12 @@ export const AdminTablesPage = () => {
                         </ScrollArea>
                       ) : selectedTableState === "reserved" ? (
                         <Stack
-                          h={195}
-                          py={"md"}
+                          h={195} py="md"
                           align="center"
-                          justify="center"
-                          gap={0}
+                          justify="center" gap={0}
                         >
                           <Armchair color="gray" />
-                          <Text size="sm" fw={600} c="#7950f2" ta={"center"}>
+                          <Text size="sm" fw={600} c="#7950f2" ta="center">
                             Бронь на{" "}
                             {selectedTableReservation?.reservation_time.slice(0, 5)}
                           </Text>
@@ -504,16 +494,15 @@ export const AdminTablesPage = () => {
                             {selectedTableReservation?.guests_count} гост.
                           </Text>
                           <Text c="yellow.9" size="sm" ta="center">
-                            Чтобы удалить стол, сначала отмените или закройте бронь в разделе «Брони»
+                            Чтобы удалить стол, сначала отмените или закройте
+                            бронь в разделе «Брони»
                           </Text>
                         </Stack>
                       ) : (
                         <Stack
-                          h={195}
-                          py={"md"}
+                          h={195} py={"md"}
                           align="center"
-                          justify="center"
-                          gap={0}
+                          justify="center" gap={0}
                         >
                           <Armchair color="gray" />
                           <Text size="sm" fw={500} c="gray" ta={"center"}>
@@ -541,29 +530,22 @@ export const AdminTablesPage = () => {
                     )}
                   </Stack>
                 }
-                actions={
+                actions={selectedTable && (
                   <Group px="md" py="xs">
-                    <Box w="80%">
-                      {selectedTable && (
-                        <UpdateTableButton oldData={selectedTable} />
-                      )}
-                    </Box>
+                    <UpdateTableButton oldData={selectedTable} />
 
-                    <Box w="10%">
-                      {selectedTable && (
-                        <DeleteTableButton
-                          table={selectedTable}
-                          closeDrawer={closeDrawer}
-                          afterDelete={() => setPage(1)}
-                          isDisabled={selectedTableState === "reserved" || selectedTableState === "occupied"}
-                        />
-                      )}
-                    </Box>
+                    <DeleteTableButton
+                      table={selectedTable}
+                      afterDelete={() => {
+                        setPage(1);
+                        closeDrawer();
+                      }}
+                      isDisabled={!(selectedTableState === "free")}
+                    />
                   </Group>
-                }
+                )}
                 isDrawerOpen={drawerOpened}
                 onDrawerClose={closeDrawer}
-                onDrawerOpen={openDrawer}
               />
             </Grid.Col>
           </Grid>

@@ -1,10 +1,9 @@
-import { Alert, Group, Stack, Text, TextInput } from "@mantine/core";
+import { Group, Stack, TextInput } from "@mantine/core";
 import { Controller, useForm } from "react-hook-form";
 import { updateAdminSchema, type UpdateAdminFormData } from "../../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type ReactNode } from "react";
-import { AlertCircle } from "lucide-react";
-import { PhoneInput } from "@/06-shared/ui";
+import { ErrorAlert, PhoneInput } from "@/06-shared/ui";
 
 interface UpdateAdminFormProps {
   onFormSubmit: (values: UpdateAdminFormData) => void;
@@ -71,14 +70,7 @@ export const UpdateAdminForm = ({
           />
 
           {errorMessage && (
-            <Alert variant="light" color="red">
-              <Group gap={10}>
-                <AlertCircle size={16} color="#C92A2A" />
-                <Text c={"#C92A2A"} fw={500} size="sm">
-                  {errorMessage}
-                </Text>
-              </Group>
-            </Alert>
+            <ErrorAlert message={errorMessage} />
           )}
         </Stack>
 

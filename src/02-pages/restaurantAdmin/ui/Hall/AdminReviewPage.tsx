@@ -34,8 +34,12 @@ import { Link, useNavigate } from "react-router";
 export const AdminReviewPage = () => {
   const { data: user } = useMe();
   const restId = useMyRestaurantId();
-  const { data: restAdminStats, isPending: isRestAdminStatsPending } = useRestAdminStats(restId, true);
-  const { data: openOrders, isPending: isOpenOrdersPending } = useOrders(restId, { status: "open", page: 1 });
+  const { data: restAdminStats, isPending: isRestAdminStatsPending } =
+    useRestAdminStats(restId, true);
+  const { data: openOrders, isPending: isOpenOrdersPending } = useOrders(
+    restId,
+    { status: "open", page: 1 },
+  );
   const navigate = useNavigate();
 
   const todaysDate = new Date().toLocaleDateString("ru-RU", {
@@ -43,7 +47,13 @@ export const AdminReviewPage = () => {
     day: "numeric",
     month: "long",
   });
-  const dayState = new Date().getHours() < 10 ? "утро" : new Date().getHours() >= 18  ? "вечер" : "день";
+  const dayState =
+    new Date().getHours() < 5 ? "Доброй ночи" :
+    new Date().getHours() < 10
+      ? "Доброе утро"
+      : new Date().getHours() >= 18
+        ? "Добрый вечер"
+        : "Добрый день";
 
   const restTables = restAdminStats?.tables;
   const restOrders = restAdminStats?.orders;
@@ -59,10 +69,14 @@ export const AdminReviewPage = () => {
   const revenueCard = Number(restOrders?.revenue_card ?? 0);
   const otherRevenue = Number(revenueToday - (revenueCash + revenueCard));
 
-  const tablePercentage = totalTables > 0 ? (occupiedTables / totalTables) * 100 : 0;
-  const percentageCash = revenueToday > 0 ? (revenueCash / revenueToday) * 100 : 0;
-  const percentageCard = revenueToday > 0 ? (revenueCard / revenueToday) * 100 : 0;
-  const percentageOther = revenueToday > 0 ? (otherRevenue / revenueToday) * 100 : 0;
+  const tablePercentage =
+    totalTables > 0 ? (occupiedTables / totalTables) * 100 : 0;
+  const percentageCash =
+    revenueToday > 0 ? (revenueCash / revenueToday) * 100 : 0;
+  const percentageCard =
+    revenueToday > 0 ? (revenueCard / revenueToday) * 100 : 0;
+  const percentageOther =
+    revenueToday > 0 ? (otherRevenue / revenueToday) * 100 : 0;
 
   const isEverythingOK =
     restReservations?.pending === 0 &&
@@ -76,14 +90,12 @@ export const AdminReviewPage = () => {
   const first5OpenOrders = openOrders?.results.slice(0, 5).length ?? 0;
   const remainingOpenOrders = openOrdersCount - first5OpenOrders;
 
-  
-
   return (
     <Stack>
       <Group justify="space-between">
         <Stack gap={0}>
           <Text size="xl" fw={600}>
-            Добрый {dayState}, {user?.first_name}
+            {dayState}, {user?.first_name}
           </Text>
           <Group c={"gray"} gap={5}>
             <Text size="sm">
@@ -94,7 +106,9 @@ export const AdminReviewPage = () => {
         </Stack>
       </Group>
 
-      {isRestAdminStatsPending || isOpenOrdersPending ? <SkeletonLoading /> : (
+      {isRestAdminStatsPending || isOpenOrdersPending ? (
+        <SkeletonLoading />
+      ) : (
         <Stack>
           <Grid>
             <Grid.Col span={{ base: 12, xs: 6, md: 3 }}>
@@ -250,7 +264,12 @@ export const AdminReviewPage = () => {
 
           <Grid>
             <Grid.Col span={{ base: 12, md: 6 }}>
-              <Box bg={"white"} bdrs={"md"} mih={295} className="border border-gray-200">
+              <Box
+                bg={"white"}
+                bdrs={"md"}
+                mih={295}
+                className="border border-gray-200"
+              >
                 <Group
                   px={"sm"}
                   py={"sm"}
@@ -407,8 +426,18 @@ export const AdminReviewPage = () => {
             </Grid.Col>
 
             <Grid.Col span={{ base: 12, md: 6 }}>
-              <Box bg={"white"} bdrs={"md"} mih={295} className="border border-gray-200 overflow-hidden">
-                <Group px={"sm"} py={"sm"} justify="space-between" className="border-b! border-gray-200!">
+              <Box
+                bg={"white"}
+                bdrs={"md"}
+                mih={295}
+                className="border border-gray-200 overflow-hidden"
+              >
+                <Group
+                  px={"sm"}
+                  py={"sm"}
+                  justify="space-between"
+                  className="border-b! border-gray-200!"
+                >
                   <Text fw={500} size="sm">
                     Открытые столы
                   </Text>
@@ -418,37 +447,67 @@ export const AdminReviewPage = () => {
                     </Text>
                   </Link>
                 </Group>
-                
+
                 {isThereOpenOrders ? (
-                  <Table.ScrollContainer mih={295} minWidth={550} p={0} scrollAreaProps={{ scrollbarSize: 1 }}>
+                  <Table.ScrollContainer
+                    mih={295}
+                    minWidth={550}
+                    p={0}
+                    scrollAreaProps={{ scrollbarSize: 1 }}
+                  >
                     <Table verticalSpacing={0} horizontalSpacing={0}>
                       <Table.Tbody>
                         {openOrders?.results.slice(0, 5).map((order) => (
-                          <Table.Tr key={order.id} className="border-b! border-gray-200!">
+                          <Table.Tr
+                            key={order.id}
+                            className="border-b! border-gray-200!"
+                          >
                             <Table.Td>
                               <Group justify="space-between" p="sm">
                                 <Group>
-                                  <ThemeIcon size="lg" color="#fff0f0" c="red.9" fw={600}>
-                                    {order.table_number.toString().padStart(2, "0")}
+                                  <ThemeIcon
+                                    size="lg"
+                                    color="#fff0f0"
+                                    c="red.9"
+                                    fw={600}
+                                  >
+                                    {order.table_number
+                                      .toString()
+                                      .padStart(2, "0")}
                                   </ThemeIcon>
                                   <Stack gap={0}>
                                     <Text size="xs" fw={500}>
                                       {order.waiter_name}
                                     </Text>
                                     <Text size="xs" c="gray">
-                                      {formatToElapsedTime(order.created_at)} · {order.order_items.length} поз.
+                                      {formatToElapsedTime(order.created_at)} ·{" "}
+                                      {order.order_items.length} поз.
                                     </Text>
                                   </Stack>
                                 </Group>
 
                                 <Group gap={10}>
-                                  {order.order_items.filter((o) => o.status === "ready").length > 0 && (
-                                    <Badge color="green.1" c="teal.9" size="xs" leftSection={<BellRing size={10} />}>
-                                      {order.order_items.filter((o) => o.status === "ready").length}
+                                  {order.order_items.filter(
+                                    (o) => o.status === "ready",
+                                  ).length > 0 && (
+                                    <Badge
+                                      color="green.1"
+                                      c="teal.9"
+                                      size="xs"
+                                      leftSection={<BellRing size={10} />}
+                                    >
+                                      {
+                                        order.order_items.filter(
+                                          (o) => o.status === "ready",
+                                        ).length
+                                      }
                                     </Badge>
                                   )}
                                   <Text size="xs" fw={500}>
-                                    {formatPrice(Number(order.total_order_price))} сум
+                                    {formatPrice(
+                                      Number(order.total_order_price),
+                                    )}{" "}
+                                    сум
                                   </Text>
                                 </Group>
                               </Group>
@@ -465,11 +524,18 @@ export const AdminReviewPage = () => {
                     </Text>
                   </Stack>
                 )}
-                
+
                 {remainingOpenOrders > 0 && (
                   <Link to="/admin/tables">
-                    <Group py="xs" align="center" justify="center" className="hover:bg-gray-50 cursor-pointer">
-                      <Text c="teal.9" size="sm" fw={500}>Ещё {remainingOpenOrders} · все столы</Text> 
+                    <Group
+                      py="xs"
+                      align="center"
+                      justify="center"
+                      className="hover:bg-gray-50 cursor-pointer"
+                    >
+                      <Text c="teal.9" size="sm" fw={500}>
+                        Ещё {remainingOpenOrders} · все столы
+                      </Text>
                     </Group>
                   </Link>
                 )}

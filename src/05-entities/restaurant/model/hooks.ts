@@ -52,13 +52,7 @@ export const useDeleteRestaurant = () => {
 export const useUpdateRestaurant = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({
-      id,
-      data,
-    }: {
-      id: number;
-      data: Partial<CreateRestaurant>;
-    }) => updateRestaurantRequest(id, data),
+    mutationFn: ({ id, data }: { id: number; data: Partial<CreateRestaurant> }) => updateRestaurantRequest(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["restaurants"] });
       queryClient.invalidateQueries({ queryKey: ["superA_Stats"] });

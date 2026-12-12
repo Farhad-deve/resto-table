@@ -1,5 +1,5 @@
-import { CancelButton, ChangeModal, SubmitButton } from "@/06-shared/ui";
-import { Button, Group } from "@mantine/core";
+import { ChangeModal, ModalFooter } from "@/06-shared/ui";
+import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { Pencil } from "lucide-react";
 import { useUpdateTable, type Table } from "@/05-entities/tables";
@@ -28,7 +28,7 @@ export const UpdateTableButton = ({ oldData }: UpdateTableButtonProps) => {
   function handleClose() {
     resetUpdate();
     closeUpdateModal();
-  }
+  };
 
   return (
     <>
@@ -37,8 +37,8 @@ export const UpdateTableButton = ({ oldData }: UpdateTableButtonProps) => {
         leftSection={<Pencil size={16} />}
         variant="outline"
         color="gray"
-        c="dark"
-        w="100%"
+        c="gray.7"
+        flex={1}
         onClick={openUpdateModal}
       >
         Изменить
@@ -53,25 +53,12 @@ export const UpdateTableButton = ({ oldData }: UpdateTableButtonProps) => {
             defaultData={tableToFormValues(oldData)}
             errorMessage={isUpdateError ? getErrorMessage(updateError) : ""}
             children={
-              <Group
-                bg={"#f8f9fa"}
-                gap={12}
-                py={16}
-                px={24}
-                className="border-t border-[#e9ecef]"
-              >
-                <Group justify="flex-end" w={"100%"}>
-                  <CancelButton
-                    children="Отмена"
-                    onCancel={handleClose}
-                    cancelDisabled={isUpdatePending}
-                  />
-                  <SubmitButton
-                    children="Сохранить"
-                    isSubmitLoading={isUpdatePending}
-                  />
-                </Group>
-              </Group>
+              <ModalFooter
+                cancelLabel="Отмена"
+                submitLabel="Сохранить"
+                isSubmitPending={isUpdatePending}
+                onClose={handleClose}
+              />
             }
             onFormSubmit={(data) => {
               updateTable(data, {

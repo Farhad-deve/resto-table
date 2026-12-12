@@ -7,7 +7,7 @@ export interface Reservation {
   reservation_date: string;
   reservation_time: string;
   duration_hours: string;
-  status: string;
+  status: ReservationStatus;
 }
 
 export interface ReservationRestaurant {
@@ -29,6 +29,13 @@ export interface ReservationClient {
 
 export interface ReservationParams {
   page?: number;
-  date: string;
-  status?: "pending" | "confirmed" | "completed" | "cancelled";
+  date?: string;
+  status?: ReservationStatus;
 }
+
+export type ReservationStatus =
+  | "pending"
+  | "confirmed"
+  | "completed"
+  | "cancelled"
+  | "expired";

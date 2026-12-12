@@ -1,5 +1,5 @@
-import { CancelButton, ChangeModal, SubmitButton } from "@/06-shared/ui";
-import { Button, Group } from "@mantine/core";
+import { ChangeModal, ModalFooter } from "@/06-shared/ui";
+import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { Plus } from "lucide-react";
 import { CreateTableForm } from "./CreateTableForm";
@@ -25,7 +25,7 @@ export const CreateTableButton = () => {
   function handleClose() {
     closeCreateModal();
     resetCreate();
-  }
+  };
 
   return (
     <>
@@ -45,32 +45,15 @@ export const CreateTableButton = () => {
           <CreateTableForm
             errorMessage={isCreateError ? getErrorMessage(createError) : ""}
             children={
-              <Group
-                bg={"#f8f9fa"}
-                gap={12}
-                py={16}
-                px={24}
-                className="border-t border-[#e9ecef]"
-              >
-                <Group justify="flex-end" w={"100%"}>
-                  <CancelButton
-                    children="Отмена"
-                    onCancel={handleClose}
-                    cancelDisabled={isCreatePending}
-                  />
-                  <SubmitButton
-                    children="Добавить"
-                    isSubmitLoading={isCreatePending}
-                  />
-                </Group>
-              </Group>
+              <ModalFooter
+                cancelLabel="Отмена"
+                submitLabel="Добавить"
+                isSubmitPending={isCreatePending}
+                onClose={handleClose}
+              />
             }
             onFormSubmit={(data) => {
-              const body = {
-                seats: data.seats,
-                ...(data.number !== "" && { number: Number(data.number) }),
-              }
-              createTable(body, {
+              createTable(data, {
                 onSuccess: () => {
                   handleClose()
                   toast.success("Стол добавлен");

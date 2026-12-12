@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ActionIcon,
   Avatar,
@@ -153,18 +153,6 @@ export const SuperAdminRestaurantsPage = () => {
     10
   );
 
-  useEffect(() => {
-    setPage(1);
-    closeDrawer();
-    setSelectedRestaurantId(null);
-  }, [activeTab, search]);
-
-  useEffect(() => {
-    closeDrawer();
-    setSelectedRestaurantId(null);
-    setSearch("");
-  }, [page]);
-
   return (
     <Stack gap={"lg"}>
       <Group align="flex-end" justify="space-between">
@@ -184,48 +172,48 @@ export const SuperAdminRestaurantsPage = () => {
         <Stack>
           <Grid>
             <Grid.Col span={{ base: 12, xs: 6, sm: 4 }}>
-                <Card withBorder h={"100%"}>
-                  <Stack gap={8}>
-                    <Group gap={10}>
-                      <Store size={16} />
-                      <Text size="xs" c={"gray"} fw={500}>
-                        Всего ресторанов
-                      </Text>
-                    </Group>
-                    <Title fw={600}>{stats?.total}</Title>
-                  </Stack>
-                </Card>
-            </Grid.Col>
-
-            <Grid.Col span={{ base: 12, xs: 6, sm: 4 }}>
-              <Card withBorder h={"100%"}>
+              <Card withBorder h="100%">
                 <Stack gap={8}>
-                    <Group gap={10}>
-                      <CircleCheck size={16} color="teal" />
-                      <Text size="xs" c={"gray"} fw={500}>
-                        Активные
-                      </Text>
-                    </Group>
-                    <Title c={"teal"} fw={600}>
-                      {stats?.active}
-                    </Title>
+                  <Group gap={10}>
+                    <Store size={16} />
+                    <Text size="xs" c={"gray"} fw={500}>
+                      Всего ресторанов
+                    </Text>
+                  </Group>
+                  <Title fw={600}>{stats?.total}</Title>
                 </Stack>
               </Card>
             </Grid.Col>
 
             <Grid.Col span={{ base: 12, xs: 6, sm: 4 }}>
               <Card withBorder h={"100%"}>
-                  <Stack gap={8}>
-                    <Group gap={10}>
-                      <Pause size={16} />
-                      <Text size="xs" c={"gray"} fw={500}>
-                        Неактивные
-                      </Text>
-                    </Group>
-                    <Title c={"gray"} fw={600}>
-                      {stats?.inactive}
-                    </Title>
-                  </Stack>
+                <Stack gap={8}>
+                  <Group gap={10}>
+                    <CircleCheck size={16} color="teal" />
+                    <Text size="xs" c={"gray"} fw={500}>
+                      Активные
+                    </Text>
+                  </Group>
+                  <Title c="teal" fw={600}>
+                    {stats?.active}
+                  </Title>
+                </Stack>
+              </Card>
+            </Grid.Col>
+
+            <Grid.Col span={{ base: 12, xs: 6, sm: 4 }}>
+              <Card withBorder h={"100%"}>
+                <Stack gap={8}>
+                  <Group gap={10}>
+                    <Pause size={16} />
+                    <Text size="xs" c={"gray"} fw={500}>
+                      Неактивные
+                    </Text>
+                  </Group>
+                  <Title c={"gray"} fw={600}>
+                    {stats?.inactive}
+                  </Title>
+                </Stack>
               </Card>
             </Grid.Col>
           </Grid>
@@ -237,7 +225,12 @@ export const SuperAdminRestaurantsPage = () => {
                 w={300}
                 leftSection={<Search size={16} />}
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                  closeDrawer();
+                  setSelectedRestaurantId(null);
+                }}
               />
 
               <Tabs
@@ -250,19 +243,22 @@ export const SuperAdminRestaurantsPage = () => {
                 onChange={(tab) => {
                   if (tab) {
                     setActiveTab(tab as RestaurantTabs);
+                    setPage(1);
+                    closeDrawer();
+                    setSelectedRestaurantId(null);
                   }
                 }}
               >
                 <Tabs.List>
-                  <Tabs.Tab value="all" fw={500} c={"dark"} px={"xs"}>
+                  <Tabs.Tab value="all" fw={500} c="dark" px="xs">
                     Все
                   </Tabs.Tab>
 
-                  <Tabs.Tab value="active" fw={500} c={"dark"} px={"xs"}>
+                  <Tabs.Tab value="active" fw={500} c="dark" px="xs">
                     Активные
                   </Tabs.Tab>
 
-                  <Tabs.Tab value="inactive" fw={500} c={"dark"} px={"xs"}>
+                  <Tabs.Tab value="inactive" fw={500} c="dark" px="xs">
                     Неактивные
                   </Tabs.Tab>
                 </Tabs.List>
@@ -279,7 +275,11 @@ export const SuperAdminRestaurantsPage = () => {
                   totalItems={restaurants?.count ?? 0}
                   currentPage={page}
                   totalPages={TotalPages}
-                  onPageChange={setPage}
+                  onPageChange={(newPage) => {
+                    setPage(newPage);
+                    closeDrawer();
+                    setSelectedRestaurantId(null);
+                  }}
                   isContentLoading={isRestaurantsPending}
                   emptyStateIcon={<Store color="gray" size={20} />}
                   emptyStateText="Ничего не найдено"
@@ -292,21 +292,23 @@ export const SuperAdminRestaurantsPage = () => {
                   emptyStateText="Выберите ресторан, чтобы увидеть детали и администратора"
                   isDrawerOpen={drawerOpened}
                   drawerTitle="Ресторан"
-                  onDrawerOpen={openDrawer}
-                  onDrawerClose={closeDrawer}
-                  content={
+                  onDrawerClose={() => {
+                    closeDrawer();
+                    setSelectedRestaurantId(null);
+                  }}
+                  content={selectedRestaurant && selectedRestaurant.admin && (
                     <Stack gap={0}>
                       <Stack
-                        p={"xs"}
+                        p="xs"
                         gap={10}
                         style={{ borderBottom: "1px solid #efefef" }}
                       >
                         <Group justify="space-between">
                           <ThemeIcon
-                            size={"xl"}
-                            bg={"gray.1"}
+                            size="xl"
+                            bg="gray.1"
                             variant="transparent"
-                            c={"gray.5"}
+                            c="gray.5"
                           >
                             <Store size={20} />
                           </ThemeIcon>
@@ -314,8 +316,8 @@ export const SuperAdminRestaurantsPage = () => {
                           {isLgScreen && (
                             <ActionIcon
                               variant="transparent"
-                              c={"gray"}
-                              size={"lg"}
+                              c="gray"
+                              size="lg"
                               className="hover:bg-gray-100!"
                               onClick={() => {
                                 closeDrawer();
@@ -329,21 +331,21 @@ export const SuperAdminRestaurantsPage = () => {
 
                         <Stack gap={0}>
                           <Group gap={10}>
-                            <Text size="lg" c={"dark"} fw={600}>
-                              {selectedRestaurant?.name}
+                            <Text size="lg" c="dark" fw={600}>
+                              {selectedRestaurant.name}
                             </Text>
 
-                            {selectedRestaurant?.is_active ? (
+                            {selectedRestaurant.is_active ? (
                               <Badge
                                 color="gray.3"
                                 size="lg"
-                                c={"dark"}
+                                c="dark"
                                 variant="outline"
                                 leftSection={
                                   <div className="w-1.5 h-1.5 bg-[#40c057] rounded-full"></div>
                                 }
                               >
-                                <Text fw={500} tt={"capitalize"} size="xs">
+                                <Text fw={500} tt="capitalize" size="xs">
                                   Активен
                                 </Text>
                               </Badge>
@@ -351,81 +353,75 @@ export const SuperAdminRestaurantsPage = () => {
                               <Badge
                                 color="gray.3"
                                 size="lg"
-                                c={"dark"}
+                                c="dark"
                                 variant="outline"
                                 leftSection={
                                   <div className="w-1.5 h-1.5 bg-[#adb5bd] rounded-full"></div>
                                 }
                               >
-                                <Text fw={500} tt={"capitalize"} size="xs">
+                                <Text fw={500} tt="capitalize" size="xs">
                                   Неактивен
                                 </Text>
                               </Badge>
                             )}
                           </Group>
 
-                          <Text size="xs" c={"gray"}>
-                            {selectedRestaurant?.address}
+                          <Text size="xs" c="gray">
+                            {selectedRestaurant.address}
                           </Text>
                         </Stack>
                       </Stack>
 
                       <Group
-                        p={"xs"}
+                        p="xs"
                         style={{ borderBottom: "1px solid #efefef" }}
-                        gap={"lg"}
+                        gap="lg"
                       >
                         <Stack gap={0}>
-                          <Text size="xs" c={"gray"}>
+                          <Text size="xs" c="gray">
                             Телефон
                           </Text>
-                          <Text size="xs" fw={500} c={"dark"}>
-                            {formatPhoneNumber(selectedRestaurant?.phone ?? "")}
+                          <Text size="xs" fw={500} c="dark">
+                            {formatPhoneNumber(selectedRestaurant.phone)}
                           </Text>
                         </Stack>
 
                         <Stack gap={0}>
-                          <Text size="xs" c={"gray"}>
+                          <Text size="xs" c="gray">
                             Час работы
                           </Text>
-                          <Text size="xs" fw={500} c={"dark"}>
-                            {selectedRestaurant?.start_time.slice(0, 5)} -{" "}
-                            {selectedRestaurant?.end_time.slice(0, 5)}
+                          <Text size="xs" fw={500} c="dark">
+                            {selectedRestaurant.start_time.slice(0, 5)} -{" "}
+                            {selectedRestaurant.end_time.slice(0, 5)}
                           </Text>
                         </Stack>
                       </Group>
 
-                      {selectedRestaurant?.admin ? (
+                      {selectedRestaurant.admin ? (
                         <Group
-                          p={"xs"}
+                          p="xs"
                           gap={12}
                           style={{ borderBottom: "1px solid #efefef" }}
                         >
                           <Avatar variant="light" color="teal.1">
                             <Text fw={600} size="sm">
-                              {selectedRestaurant?.admin?.first_name
-                                .charAt(0)
-                                .toUpperCase()}
-                              {selectedRestaurant?.admin?.last_name
-                                .charAt(0)
-                                .toUpperCase()}
+                              {selectedRestaurant.admin.first_name.charAt(0).toUpperCase()}
+                              {selectedRestaurant.admin.last_name.charAt(0).toUpperCase()}
                             </Text>
                           </Avatar>
 
                           <Stack gap={0}>
                             <Text size="xs" fw={600} c={"dark"}>
-                              {selectedRestaurant?.admin?.first_name}{" "}
-                              {selectedRestaurant?.admin?.last_name}
+                              {selectedRestaurant.admin.first_name}{" "}
+                              {selectedRestaurant.admin.last_name}
                             </Text>
                             <Text size="xs" c={"gray"}>
-                              {formatPhoneNumber(
-                                selectedRestaurant?.admin.phone_number,
-                              )}
+                              {formatPhoneNumber(selectedRestaurant.admin.phone_number)}
                             </Text>
                           </Stack>
                         </Group>
                       ) : (
-                        <Group p={"xs"} gap={12}>
+                        <Group p="xs" gap={12}>
                           <Avatar
                             variant="transparent"
                             color="red"
@@ -439,38 +435,40 @@ export const SuperAdminRestaurantsPage = () => {
                           </Avatar>
 
                           <Stack gap={0}>
-                            <Text size="xs" fw={600} c={"red.8"}>
+                            <Text size="xs" fw={600} c="red.8">
                               Админ не назначен
                             </Text>
-                            <Text size="xs" c={"gray"}>
+                            <Text size="xs" c="gray">
                               Назначьте его в разделе «Администраторы»
                             </Text>
                           </Stack>
                         </Group>
                       )}
                     </Stack>
-                  }
-                  actions={
-                    <Stack p={"xs"} gap={"xs"}>
-                      {selectedRestaurant && (
-                        <UpdateRestaurantButton oldData={selectedRestaurant} />
-                      )}
-
-                      {selectedRestaurant && (
-                        <ToggleActiveRestaurantButton
-                          restaurantName={selectedRestaurant.name}
-                          restaurantId={selectedRestaurant.id}
-                          isActive={selectedRestaurant.is_active}
-                          onSave={closeDrawer}
-                        />
-                      )}
-
+                  )}
+                  actions={selectedRestaurant && (
+                    <Stack p="xs" gap="xs">
+                      <UpdateRestaurantButton oldData={selectedRestaurant} />
+                      
+                      <ToggleActiveRestaurantButton
+                        restaurantName={selectedRestaurant.name}
+                        restaurantId={selectedRestaurant.id}
+                        isActive={selectedRestaurant.is_active}
+                        onSave={() => {
+                          closeDrawer();
+                          setSelectedRestaurantId(null);
+                        }}
+                      />
+                      
                       <DeleteRestaurantButton
-                        restaurant={selectedRestaurant ?? null}
-                        closeDrawer={closeDrawer}
+                        restaurant={selectedRestaurant}
+                        afterDelete={() => {
+                          closeDrawer();
+                          setPage(1);
+                        }}
                       />
                     </Stack>
-                  }
+                  )}
                 />
               </Grid.Col>
             </Grid>

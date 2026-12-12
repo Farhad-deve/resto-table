@@ -1,7 +1,7 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "../config/consants";
+import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "../config/constants";
 import { refreshTokenRequest } from "./refreshTokenRequest";
-import { API_URL } from "../config/consants";
+import { API_URL } from "../config/constants";
 
 export const baseApi = axios.create({
   baseURL: API_URL,
@@ -31,7 +31,7 @@ const refreshAccessToken = async () => {
   localStorage.setItem(ACCESS_TOKEN_KEY, res.access);
   return res.access;
 };
- 
+
 baseApi.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
@@ -57,7 +57,7 @@ baseApi.interceptors.response.use(
       });
 
       await refreshPromise;
-      
+
       return baseApi(original);
     } catch (err) {
       localStorage.removeItem(ACCESS_TOKEN_KEY);

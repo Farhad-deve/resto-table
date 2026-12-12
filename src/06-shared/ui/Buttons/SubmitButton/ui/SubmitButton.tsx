@@ -6,13 +6,14 @@ interface ChangeButtonProps {
   leftSection?: ReactNode;
   isSubmitLoading: boolean;
   isDisabled?: boolean;
+  isRedButton?: boolean;
 }
 
-export const SubmitButton = ({ children, isSubmitLoading, isDisabled, leftSection } : ChangeButtonProps) => {
+export const SubmitButton = ({ children, isSubmitLoading, isDisabled, leftSection, isRedButton } : ChangeButtonProps) => {
   return (
     <Button
       type="submit"
-      color="teal.7"
+      color={`${isRedButton ? "red.7" : "teal.7"}`}
       size="sm"
       loading={isSubmitLoading}
       disabled={isDisabled}

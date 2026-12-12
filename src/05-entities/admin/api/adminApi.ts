@@ -41,10 +41,8 @@ export const updateAdminRequest = async (
   return res.data;
 };
 
-export const updatePasswordAdminRequest = async (
-  id: number,
-  data: UpdatePasswordType,
-): Promise<RestaurantAdmin> => {
-  const res = await baseApi.patch<RestaurantAdmin>(`/admins/${id}`, data);
+export const updatePasswordAdminRequest = async (data: UpdatePasswordType) => {
+  const newData = { ...data, phone_number: addCountryCode(data.phone_number) }
+  const res = await baseApi.post<RestaurantAdmin>(`/users/reset-password`, newData);
   return res.data;
 };

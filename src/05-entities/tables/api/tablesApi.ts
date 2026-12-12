@@ -1,9 +1,8 @@
 import type { PaginatedResponse } from "@/06-shared/model";
 import type {
-  CreateTable,
+  CreateUpdateTable,
   Table,
   TableParams,
-  UpdateTable,
 } from "../model/types";
 import { baseApi } from "@/06-shared/api";
 
@@ -20,15 +19,16 @@ export const getTablesRequest = async (
 
 export const createTableRequest = async (
   id: number,
-  data: CreateTable,
+  data: CreateUpdateTable,
 ): Promise<Table> => {
-  const res = await baseApi.post<Table>(`/restaurants/${id}/tables`, data);
+  const newData = { number: Number(data.number), seats: Number(data.seats) }
+  const res = await baseApi.post<Table>(`/restaurants/${id}/tables`, newData);
   return res.data;
 };
 
 export const updateTableRequest = async (
   id: number,
-  data: Partial<UpdateTable>,
+  data: Partial<CreateUpdateTable>,
 ): Promise<Table> => {
   const newData = { ...data, number: Number(data.number) };
   const res = await baseApi.patch(`/tables/${id}`, newData);

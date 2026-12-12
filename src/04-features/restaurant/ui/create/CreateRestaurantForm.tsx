@@ -1,10 +1,10 @@
-import { PhoneInput } from "@/06-shared/ui";
-import { Alert, Group, Stack, Text, TextInput } from "@mantine/core";
+import { ErrorAlert, PhoneInput } from "@/06-shared/ui";
+import { Group, Stack, TextInput } from "@mantine/core";
 import { TimePicker } from "@mantine/dates";
 import { Controller, useForm } from "react-hook-form";
 import { restaurantSchema, type RestaurantFormData } from "../../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import type { ReactNode } from "react";
 
 interface CreateRestaurantFormProps {
@@ -95,14 +95,7 @@ export const CreateRestaurantForm = ({ onFormSubmit, children, errorMessage }: C
           </Group>
 
           {errorMessage && (
-            <Alert variant="light" color="red">
-              <Group gap={10}>
-                <AlertCircle size={16} color="#C92A2A" />
-                <Text c={"#C92A2A"} fw={500} size="sm">
-                  {errorMessage}
-                </Text>
-              </Group>
-            </Alert>
+            <ErrorAlert message={errorMessage} />
           )}
         </Stack>
 

@@ -1,0 +1,1 @@
+export { DeleteStaffButton } from './DeleteStaffButton';

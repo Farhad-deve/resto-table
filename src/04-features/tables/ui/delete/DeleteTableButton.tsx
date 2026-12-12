@@ -7,12 +7,11 @@ import { toast } from "react-toastify";
 
 interface DeleteTableButtonProps {
   table: Table;
-  closeDrawer: () => void;
   afterDelete: () => void;
   isDisabled: boolean;
 }
 
-export const DeleteTableButton = ({ table, closeDrawer, afterDelete, isDisabled }: DeleteTableButtonProps) => {
+export const DeleteTableButton = ({ table, afterDelete, isDisabled }: DeleteTableButtonProps) => {
   const [confirmModalOpened, { open: openConfirmModal, close: closeConfirmModal }] = useDisclosure();
   const { mutate: deleteTable, isPending: isDeletePending } = useDeleteTable();
 
@@ -33,7 +32,6 @@ export const DeleteTableButton = ({ table, closeDrawer, afterDelete, isDisabled 
           deleteTable(table.id, {
             onSuccess: () => {
               closeConfirmModal();
-              closeDrawer();
               afterDelete();
               toast.success(`Стол ${table.number} удалён.`);
             }

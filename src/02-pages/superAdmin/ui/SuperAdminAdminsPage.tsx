@@ -100,7 +100,6 @@ export const SuperAdminAdminsPage = () => {
             emptyStateText="Выберите администратора, чтобы увидеть детали."
             drawerTitle="Администратор"
             isDrawerOpen={drawerOpened}
-            onDrawerOpen={openDrawer}
             onDrawerClose={closeDrawer}
             content={
               <Stack gap={0}>
@@ -170,17 +169,20 @@ export const SuperAdminAdminsPage = () => {
               </Stack>
             }
             actions={
-              <Stack p={"xs"} gap={"xs"}>
+              <Stack p="xs" gap="xs">
                 {selectedAdmin &&
                   <UpdateAdminButton oldData={selectedAdmin} />
                 }
 
                 {selectedAdmin &&
-                  <UpdatePasswordAdminButton adminId={selectedAdmin.id} adminName={selectedAdmin.first_name + " " + selectedAdmin.last_name} />
+                  <UpdatePasswordAdminButton admin={selectedAdmin} />
                 }
 
                 {selectedAdmin && (
-                  <DeleteAdminButton admin={selectedAdmin} closeDrawer={closeDrawer} />
+                  <DeleteAdminButton admin={selectedAdmin} afterDelete={() => {
+                    closeDrawer();
+                    setPage(1);
+                  }} />
                 )}
               </Stack>
             }

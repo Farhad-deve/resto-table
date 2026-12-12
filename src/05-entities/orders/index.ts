@@ -1,2 +1,2 @@
-export { useOrders } from './model/hooks';
-export type { Order, OrderItem } from './model/types';
+export { useOrders, useDeleteOrder, useSetOrderStatus } from './model/hooks';
+export type { Order, OrderItem, OrderParams } from './model/types';

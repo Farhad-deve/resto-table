@@ -1,5 +1,5 @@
-import { CancelButton, ChangeModal, SubmitButton } from "@/06-shared/ui";
-import { Button, Group } from "@mantine/core";
+import { ChangeModal, ModalFooter} from "@/06-shared/ui";
+import { Button } from "@mantine/core";
 import { CreateAdminForm } from "./CreateAdminForm";
 import { Plus } from "lucide-react";
 import { useDisclosure } from "@mantine/hooks";
@@ -26,7 +26,7 @@ export const CreateAdminButton = () => {
   function handleClose() {
     closeChangeModal();
     resetCreate();
-  }
+  };
 
   return (
     <>
@@ -43,26 +43,13 @@ export const CreateAdminButton = () => {
           <CreateAdminForm
             errorMessage={isCreateError ? getErrorMessage(createError) : ""}
             children={
-              <Group
-                bg={"#f8f9fa"}
-                gap={12}
-                py={16}
-                px={24}
-                className="border-t border-[#e9ecef]"
-              >
-                <Group justify="flex-end" w={"100%"}>
-                  <CancelButton
-                    children="Отмена"
-                    onCancel={handleClose}
-                    cancelDisabled={isCreatePending}
-                  />
-                  <SubmitButton
-                    children="Создать администратора"
-                    isSubmitLoading={isCreatePending}
-                    isDisabled={restaurantsWithoutAdmin?.length === 0}
-                  />
-                </Group>
-              </Group>
+              <ModalFooter
+                onClose={handleClose}
+                cancelLabel="Отмена"
+                submitLabel="Создать администратора"
+                isSubmitPending={isCreatePending}
+                isSubmitDisabled={restaurantsWithoutAdmin?.length === 0}
+              />
             }
             onFormSubmit={(data) => {
               createAdmin(data, {

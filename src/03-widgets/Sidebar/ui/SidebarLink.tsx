@@ -9,9 +9,10 @@ interface SidebarLinkProps {
   collapsed?: boolean;
   icon: LucideIcon;
   badge?: ReactNode;
+  onLinkClick: () => void;
 }
 
-export const SidebarLink = ({ path, label, collapsed, icon: Icon, badge } : SidebarLinkProps) => {
+export const SidebarLink = ({ path, label, collapsed, icon: Icon, badge, onLinkClick } : SidebarLinkProps) => {
   return (
     <NavLink
       to={path}
@@ -20,6 +21,7 @@ export const SidebarLink = ({ path, label, collapsed, icon: Icon, badge } : Side
           ? "bg-[#099268] text-white rounded-lg"
           : "hover:bg-teal-50 rounded-lg text-[#495057]"
       }
+      onClick={onLinkClick}
     >
       <Group justify={`${!collapsed ? "space-between" : "center"}`} style={{ position: "relative" }} px="xs" py="sm">
         <Group gap={12}>

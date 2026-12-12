@@ -4,6 +4,7 @@ const generalRussianError = "Что-то пошло не так";
 
 export const getErrorMessage = (error: unknown): string => {
   if (!axios.isAxiosError(error) || !error.response) return generalRussianError;
+  if (error.response.status >= 500) return "Ошибка сервера. Попробуйте позже.";
   const data: unknown = error.response.data;
 
   if (typeof data === "object" && data !== null) {

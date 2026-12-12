@@ -1,5 +1,5 @@
-import { CancelButton, ChangeModal, SubmitButton } from "@/06-shared/ui";
-import { Button, Group } from "@mantine/core";
+import { ChangeModal, ModalFooter } from "@/06-shared/ui";
+import { Button } from "@mantine/core";
 import { Plus } from "lucide-react";
 import { CreateRestaurantForm } from "./CreateRestaurantForm";
 import { useDisclosure } from "@mantine/hooks";
@@ -12,11 +12,17 @@ export const CreateRestaurantButton = () => {
     isPending: isCreatePending,
     isError: isCreateError,
     error: createError,
+    reset: resetCreate
   } = useCreateRestaurant();
   const [
     changeModalOpened,
     { open: openChangeModal, close: closeChangeModal },
   ] = useDisclosure();
+
+  function handleClose() {
+    closeChangeModal();
+    resetCreate();
+  };
 
   return (
     <>
@@ -40,25 +46,12 @@ export const CreateRestaurantButton = () => {
             }}
             errorMessage={isCreateError ? getErrorMessage(createError) : ""}
             children={
-              <Group
-                bg={"#f8f9fa"}
-                gap={12}
-                py={16}
-                px={24}
-                className="border-t border-[#e9ecef]"
-              >
-                <Group justify="flex-end" w={"100%"}>
-                  <CancelButton
-                    children="Отмена"
-                    onCancel={closeChangeModal}
-                    cancelDisabled={isCreatePending}
-                  />
-                  <SubmitButton
-                    children="Создать ресторан"
-                    isSubmitLoading={isCreatePending}
-                  />
-                </Group>
-              </Group>
+              <ModalFooter
+                cancelLabel="Отмена"
+                submitLabel="Создать ресторан"
+                isSubmitPending={isCreatePending}
+                onClose={handleClose}
+              />
             }
           />
         }

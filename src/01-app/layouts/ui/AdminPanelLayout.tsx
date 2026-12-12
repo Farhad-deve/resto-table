@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { BreadCrumbHeader } from "@/03-widgets/Header";
 
 export const AdminPanelLayout = () => {
-  const [opened, { toggle }] = useDisclosure();
+  const [sidebarOpened, { open: openSidebar, close: closeSidebar }] = useDisclosure();
   const [collapsed, { close, open }] = useDisclosure();
   const collapseOnSm = useMediaQuery("(min-width: 769px)");
   const doNotCollapseOnMobile = useMediaQuery("(min-width: 576px)");
@@ -26,17 +26,17 @@ export const AdminPanelLayout = () => {
         navbar={{
           width: collapsed ? 80 : 250,
           breakpoint: "xs",
-          collapsed: { mobile: !opened },
+          collapsed: { mobile: !sidebarOpened },
         }}
         padding="sm"
-        bg={"#f8f9fa"}
+        bg="#f8f9fa"
       >
         <AppShell.Header>
           <Group h="100%" px="md">
             <div className="border rounded-md p-0.5 border-[#dee2e6] xs:hidden">
               <Burger
-                opened={opened}
-                onClick={toggle}
+                opened={sidebarOpened}
+                onClick={openSidebar}
                 hiddenFrom="xs"
                 size="xs"
                 color="gray"
@@ -47,11 +47,11 @@ export const AdminPanelLayout = () => {
         </AppShell.Header>
 
         <AppShell.Navbar p="xs" className={`max-xs:w-[85%]! max-xs:shadow-2xl`}>
-          <Burger opened={opened} onClick={toggle} hiddenFrom="xs" size="sm" />
-          <Sidebar collapsed={doNotCollapseOnMobile && collapsed} />
+          <Burger opened={sidebarOpened} onClick={closeSidebar} hiddenFrom="xs" size="sm" />
+          <Sidebar collapsed={doNotCollapseOnMobile && collapsed} onSLinkClick={closeSidebar} />
         </AppShell.Navbar>
 
-        <AppShell.Main>
+        <AppShell.Main onClick={closeSidebar}>
           <Outlet />
         </AppShell.Main>
       </AppShell>

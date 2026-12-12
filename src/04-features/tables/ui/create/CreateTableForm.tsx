@@ -1,9 +1,9 @@
-import { Alert, Group, Stack, Text, TextInput } from "@mantine/core";
+import { Group, Stack, TextInput } from "@mantine/core";
 import type { ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { tableSchema, type TableFormData } from "../../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle } from "lucide-react";
+import { ErrorAlert } from "@/06-shared/ui";
 
 interface CreateTableFormProps {
   onFormSubmit: (values: TableFormData) => void;
@@ -24,7 +24,7 @@ export const CreateTableForm = ({
     resolver: zodResolver(tableSchema),
     defaultValues: {
       number: "",
-      seats: 4,
+      seats: "4",
     },
   });
 
@@ -39,30 +39,20 @@ export const CreateTableForm = ({
               label="Номер"
               {...register("number")}
               error={errors.number?.message}
-              maw={180}
+              flex={1}
             />
             <TextInput
               inputMode="numeric"
               placeholder="4"
               label="Мест"
-              {...register("seats", { valueAsNumber: true })}
+              {...register("seats")}
               error={errors.seats?.message}
-              maw={180}
+              flex={1}
             />
           </Group>
-          <Text c="gray" size="xs">
-            Если номер не указан, будет выбран следующий свободный.
-          </Text>
 
           {errorMessage && (
-            <Alert variant="light" color="red">
-              <Group gap={10}>
-                <AlertCircle size={16} color="#C92A2A" />
-                <Text c={"#C92A2A"} fw={500} size="sm">
-                  {errorMessage}
-                </Text>
-              </Group>
-            </Alert>
+            <ErrorAlert message={errorMessage} />
           )}
         </Stack>
 

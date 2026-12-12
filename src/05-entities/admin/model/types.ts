@@ -12,5 +12,6 @@ export interface RestaurantAdminParameters {
 }
 
 export interface UpdatePasswordType {
-  password: string;
+  phone_number: string;
+  new_password: string;
 }

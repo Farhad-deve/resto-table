@@ -31,7 +31,7 @@ export const ToggleActiveRestaurantButton = ({
   isActive,
   onSave,
 }: ToggleActiveRestaurantButtonProps) => {
-  const { mutate, isPending } = useUpdateRestaurant();
+  const { mutate: updateRestaurant, isPending: isUpdatePending } = useUpdateRestaurant();
 
   const CurrentButton = buttonLook[isActive ? "true" : "false"];
 
@@ -44,16 +44,16 @@ export const ToggleActiveRestaurantButton = ({
           c={CurrentButton.color}
           color={CurrentButton.color}
           size="xs"
-          loading={isPending}
+          loading={isUpdatePending}
           onClick={() => {
-            mutate(
+            updateRestaurant(
               { id: restaurantId, data: { is_active: !isActive } },
               {
                 onSuccess: () => {
+                  onSave();
                   toast.success(
                     `«${restaurantName}» ${isActive ? "деактивирован" : "снова активен"}`,
                   );
-                  onSave();
                 },
               },
             );
@@ -64,7 +64,7 @@ export const ToggleActiveRestaurantButton = ({
           </Text>
         </Button>
         {CurrentButton.hint && (
-          <Text ta={"center"} size={"xs"} c={"gray"}>
+          <Text ta={"center"} size="xs" c="gray">
             {CurrentButton.hint}
           </Text>
         )}

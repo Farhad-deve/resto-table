@@ -4,6 +4,6 @@ import type { Table } from "@/05-entities/tables";
 export const tableToFormValues = (table: Table): Partial<TableFormData> => {
   return {
     number: String(table.number),
-    seats: table.seats,
+    seats: String(table.seats),
   };
 };

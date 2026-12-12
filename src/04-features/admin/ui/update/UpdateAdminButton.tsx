@@ -1,5 +1,5 @@
-import { CancelButton, ChangeModal, SubmitButton } from "@/06-shared/ui";
-import { Button, Group, Text } from "@mantine/core";
+import { ChangeModal, ModalFooter } from "@/06-shared/ui";
+import { Button, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { Edit2 } from "lucide-react";
 import { UpdateAdminForm } from "./UpdateAdminForm";
@@ -19,16 +19,23 @@ export const UpdateAdminButton = ({ oldData }: UpdateAdminButtonProps) => {
     isPending: isUpdatePending,
     isError: isUpdateError,
     error: updateError,
+    reset: resetUpdate
   } = useUpdateAdmin();
+
+  function handleClose() {
+    updateClose();
+    resetUpdate();
+  };
 
   return (
     <>
       <Button
         leftSection={<Edit2 size={14} />}
         variant="outline"
-        c={"gray.7"}
+        c="gray.7"
         color="gray"
         size="xs"
+        loading={isUpdatePending}
         onClick={updateOpen}
       >
         <Text size="xs" fw={600}>
@@ -37,7 +44,7 @@ export const UpdateAdminButton = ({ oldData }: UpdateAdminButtonProps) => {
       </Button>
 
       <ChangeModal
-        title={"Редактировать администратора"}
+        title="Редактировать администратора"
         opened={updateOpened}
         closeModal={updateClose}
         content={
@@ -45,25 +52,12 @@ export const UpdateAdminButton = ({ oldData }: UpdateAdminButtonProps) => {
             errorMessage={isUpdateError ? getErrorMessage(updateError) : ""}
             defaultData={adminToFormValues(oldData)}
             children={
-              <Group
-                bg={"#f8f9fa"}
-                gap={12}
-                py={16}
-                px={24}
-                className="border-t border-[#e9ecef]"
-              >
-                <Group justify="flex-end" w={"100%"}>
-                  <CancelButton
-                    children="Отмена"
-                    onCancel={updateClose}
-                    cancelDisabled={isUpdatePending}
-                  />
-                  <SubmitButton
-                    children="Сохранить"
-                    isSubmitLoading={isUpdatePending}
-                  />
-                </Group>
-              </Group>
+              <ModalFooter
+                cancelLabel="Отмена"
+                submitLabel="Сохранить"
+                onClose={handleClose}
+                isSubmitPending={isUpdatePending}
+              />
             }
             onFormSubmit={(data) => {
               updateAdmin(

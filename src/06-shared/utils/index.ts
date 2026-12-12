@@ -9,3 +9,8 @@ export { getStartOfToday } from './getStartOfToday';
 export { getTodayDate } from './getTodayDate';
 export { getCurrentTime } from './getCurrentTime';
 export { getGivenTime } from './getGivenTime';
+export { getGivenDate } from './getGivenDate';
+export { getTomorrowDate } from './getTomorrowDate';
+export { getWeekDay } from './getWeekDay';
+export { replaceCommaWithDot } from './replaceCommaWithDot';
+export { sanitizeDecimalInput } from './sanitizeDecimalInput';

@@ -9,7 +9,7 @@ import {
 } from "@mantine/core";
 import type { Table } from "../model/types";
 import { BellRing } from "lucide-react";
-import { tableLook } from "../config/constans";
+import { tableLook } from "../config/constants";
 import { getTableDisplayState } from "../utils/getTableDisplayState";
 
 interface TableCardProps {
@@ -22,6 +22,7 @@ interface TableCardProps {
   reservationTime: string;
   guestsCount: number;
   clientName: string;
+  isSelected?: boolean;
 }
 
 export const TableCard = ({
@@ -33,7 +34,8 @@ export const TableCard = ({
   isReserved,
   reservationTime,
   clientName,
-  guestsCount
+  guestsCount,
+  isSelected,
 }: TableCardProps) => {
   const tableState = getTableDisplayState(table.status, isReserved);
   const look = tableLook[tableState];
@@ -50,24 +52,36 @@ export const TableCard = ({
         return (
           <Stack gap={0}>
             <Text fw={600}>{totalPrice} сум</Text>
-            <Text fw={500} c="gray" size="xs">{waiterName} · {elapsedTime}</Text>
+            <Text fw={500} c="gray" size="xs">
+              {waiterName} · {elapsedTime}
+            </Text>
           </Stack>
         );
       case "reserved":
         return (
           <Stack gap={0}>
-            <Text size="sm" fw={500}>{reservationTime}</Text>
+            <Text size="sm" fw={500}>
+              {reservationTime}
+            </Text>
             <Text c="gray" size="xs" fw={500}>
               {guestsCount} гост · {clientName}
             </Text>
           </Stack>
-        )
+        );
     }
   }
 
   return (
-    <UnstyledButton w={"100%"} h={130}>
-      <Card p="sm" withBorder h="100%" className="cursor-pointer">
+    <UnstyledButton w="100%" h={130}>
+      <Card
+        p="sm"
+        withBorder
+        h="100%"
+        className={`
+          cursor-pointer transition-all outline-2! 
+          ${isSelected ? " outline-teal-700!" : "outline-transparent!"}
+        `}
+      >
         <Stack h="100%" justify="space-between">
           <Group justify="space-between" align="flex-start">
             <Group gap={10}>
@@ -99,9 +113,7 @@ export const TableCard = ({
             )}
           </Group>
 
-          <Stack>
-            {renderTableCardLook()}
-          </Stack>
+          <Stack>{renderTableCardLook()}</Stack>
         </Stack>
       </Card>
     </UnstyledButton>

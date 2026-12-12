@@ -20,7 +20,8 @@ export const updateAdminSchema = z.object({
 });
 
 export const updatePasswordAdminSchema = z.object({
-  password: z.string().trim().min(8, "Не менее 8 символов"),
+  phone_number: z.string().trim().min(1, "Обязательное поле").regex(/^\d{9}$/, "Введите 9 цифр."),
+  new_password: z.string().trim().min(8, "Не менее 8 символов"),
 });
 
 export type CreateAdminFormData = z.infer<typeof createAdminSchema>;

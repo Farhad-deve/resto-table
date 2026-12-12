@@ -5,10 +5,10 @@ export interface Order {
   waiter_name: string;
   table: number;
   table_number: number;
-  status: string;
+  status: OrderStatus;
   payment_method: string;
   created_at: string;
-  closed_at: string;
+  closed_at: string | null;
   order_items: OrderItem[];
   total_order_price: string;
 }
@@ -25,9 +25,10 @@ export interface OrderItem {
 }
 
 export interface OrderParams {
-  status?: "open" | "closed";
+  status?: OrderStatus;
   table?: number;
   page?: number;
   mine?: boolean;
 }
 
+export type OrderStatus = "open" | "closed";
