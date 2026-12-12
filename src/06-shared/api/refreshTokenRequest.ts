@@ -1,5 +1,5 @@
 import axios from "axios";
-import { API_URL } from "../config/constants";
+import { API_URL } from "../config/consants";
 
 const refreshTokenApi = axios.create({
   baseURL: API_URL,

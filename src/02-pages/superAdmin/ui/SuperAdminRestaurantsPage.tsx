@@ -296,7 +296,7 @@ export const SuperAdminRestaurantsPage = () => {
                     closeDrawer();
                     setSelectedRestaurantId(null);
                   }}
-                  content={selectedRestaurant && selectedRestaurant.admin && (
+                  content={selectedRestaurant && (
                     <Stack gap={0}>
                       <Stack
                         p="xs"

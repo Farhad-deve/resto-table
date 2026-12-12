@@ -100,27 +100,30 @@ export const SuperAdminAdminsPage = () => {
             emptyStateText="Выберите администратора, чтобы увидеть детали."
             drawerTitle="Администратор"
             isDrawerOpen={drawerOpened}
-            onDrawerClose={closeDrawer}
-            content={
+            onDrawerClose={() => {
+              closeDrawer();
+              setSelectedAdminId(null);
+            }}
+            content={selectedAdmin && (
               <Stack gap={0}>
                 <Stack
                   p={"xs"}
                   gap={10}
                   style={{ borderBottom: "1px solid #efefef" }}
                 >
-                  <Group justify="space-between">
+                  <Group wrap="nowrap" justify="space-between">
                     <Group gap={10}>
-                      <Avatar variant="light" color="teal.1" size={"lg"}>
-                        <Text fw={600} size="lg">
-                          {selectedAdmin?.first_name.charAt(0).toUpperCase()}
-                          {selectedAdmin?.last_name.charAt(0).toUpperCase()}
+                      <Avatar variant="light" color="teal.1" size="lg">
+                        <Text fw={700}>
+                          {selectedAdmin.first_name.charAt(0)}
+                          {selectedAdmin.last_name.charAt(0)}
                         </Text>
                       </Avatar>
                       <Stack gap={0}>
-                        <Text fw={600}>
-                          {selectedAdmin?.first_name} {selectedAdmin?.last_name}
+                        <Text fw={600} size="sm">
+                          {selectedAdmin.first_name} {selectedAdmin.last_name}
                         </Text>
-                        <Text size="xs" c={"gray"}>
+                        <Text size="xs" c="gray">
                           Администратор ресторана
                         </Text>
                       </Stack>
@@ -144,48 +147,42 @@ export const SuperAdminAdminsPage = () => {
                 </Stack>
 
                 <Group
-                  p={"xs"}
+                  p="xs"
                   style={{ borderBottom: "1px solid #efefef" }}
-                  gap={"lg"}
+                  gap="lg"
                 >
                   <Stack gap={0}>
-                    <Text size="xs" c={"gray"}>
+                    <Text size="xs" c="gray">
                       Телефон (логин)
                     </Text>
-                    <Text size="xs" fw={500} c={"dark"}>
-                      {formatPhoneNumber(selectedAdmin?.phone_number ?? "")}
+                    <Text size="xs" fw={500} c="dark">
+                      {formatPhoneNumber(selectedAdmin.phone_number)}
                     </Text>
                   </Stack>
 
                   <Stack gap={0}>
-                    <Text size="xs" c={"gray"}>
+                    <Text size="xs" c="gray">
                       Ресторан
                     </Text>
-                    <Text size="xs" fw={500} c={"dark"}>
-                      {selectedAdmin?.restaurant_name}
+                    <Text size="xs" fw={500} c="dark">
+                      {selectedAdmin.restaurant_name}
                     </Text>
                   </Stack>
                 </Group>
               </Stack>
-            }
-            actions={
-              <Stack p="xs" gap="xs">
-                {selectedAdmin &&
-                  <UpdateAdminButton oldData={selectedAdmin} />
-                }
+            )}
+            actions={selectedAdmin && (
+              <Stack p="xs" gap="xs">     
+                <UpdateAdminButton oldData={selectedAdmin} />
+                
+                <UpdatePasswordAdminButton admin={selectedAdmin} />
 
-                {selectedAdmin &&
-                  <UpdatePasswordAdminButton admin={selectedAdmin} />
-                }
-
-                {selectedAdmin && (
-                  <DeleteAdminButton admin={selectedAdmin} afterDelete={() => {
-                    closeDrawer();
-                    setPage(1);
-                  }} />
-                )}
+                <DeleteAdminButton admin={selectedAdmin} afterDelete={() => {
+                  closeDrawer();
+                  setPage(1);
+                }} />
               </Stack>
-            }
+            )}
           />
         </Grid.Col>
       </Grid>

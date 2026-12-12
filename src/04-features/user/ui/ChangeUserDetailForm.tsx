@@ -83,6 +83,7 @@ export const ChangeUserDetailForm = ({
             placeholder="name@mail.com"
             {...register("email")}
             size="sm"
+            error={errors.email?.message}
           />
         </Stack>
 

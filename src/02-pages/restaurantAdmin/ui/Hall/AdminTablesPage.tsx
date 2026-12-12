@@ -70,8 +70,7 @@ export const AdminTablesPage = () => {
     { status: "open" },
   );
 
-  const [drawerOpened, { open: openDrawer, close: closeDrawer }] =
-    useDisclosure();
+  const [drawerOpened, { open: openDrawer, close: closeDrawer }] = useDisclosure();
   const isLgScreen = useMediaQuery("(min-width: 1200px)");
 
   const statsTables = restAdminStats?.tables;
@@ -87,13 +86,13 @@ export const AdminTablesPage = () => {
 
   const openOrder: Record<
     number,
-    | {
-        waiterName: string;
-        elapsedTime: string;
-        totalOrderPrice: string;
-        openUntil: string;
-        orderItems: OrderItem[];
-      }
+    {
+      waiterName: string;
+      elapsedTime: string;
+      totalOrderPrice: string;
+      openUntil: string;
+      orderItems: OrderItem[];
+    }
     | undefined
   > = Object.fromEntries(
     openOrders?.results.map((order) => [

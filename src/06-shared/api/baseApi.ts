@@ -1,7 +1,7 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "../config/constants";
+import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "../config/consants";
 import { refreshTokenRequest } from "./refreshTokenRequest";
-import { API_URL } from "../config/constants";
+import { API_URL } from "../config/consants";
 
 export const baseApi = axios.create({
   baseURL: API_URL,

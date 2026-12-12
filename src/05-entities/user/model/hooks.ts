@@ -6,7 +6,6 @@ import type { ChangePassword, UpdateMe } from "./types";
 
 export const useMe = () => {
   const accessToken = useSelector(selectAccessToken);
-
   return useQuery({
     enabled: Boolean(accessToken),
     retry: false,

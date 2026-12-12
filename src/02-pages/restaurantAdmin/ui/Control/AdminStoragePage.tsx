@@ -48,11 +48,8 @@ export const AdminStoragePage = () => {
   const [stockPage, setStockPage] = useState(1);
   const [transactionPage, setTransactionPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [selectedIngredientId, setSelectedIngredientId] = useState<
-    number | null
-  >(null);
-  const [drawerOpened, { open: openDrawer, close: closeDrawer }] =
-    useDisclosure();
+  const [selectedIngredientId, setSelectedIngredientId] = useState<number | null>(null);
+  const [drawerOpened, { open: openDrawer, close: closeDrawer }] = useDisclosure();
   const isLgScreen = useMediaQuery("(min-width: 1200px)");
 
   const restId = useMyRestaurantId();
@@ -60,12 +57,9 @@ export const AdminStoragePage = () => {
     restId,
     true,
   );
-  const { data: ingredients } =
-    useIngredients(restId);
-  const { data: allIngredients, isPending: isAllIngredientsPending } =
-    useAllIngredients(restId);
-  const { data: transactions, isPending: isTransactionsPending } =
-    useTransactions(restId, { page: transactionPage });
+  const { data: ingredients } = useIngredients(restId);
+  const { data: allIngredients, isPending: isAllIngredientsPending } = useAllIngredients(restId);
+  const { data: transactions, isPending: isTransactionsPending } = useTransactions(restId, { page: transactionPage });
 
   const stockOrder: Record<StockStatus, number> = {
     out: 0,
@@ -108,20 +102,15 @@ export const AdminStoragePage = () => {
   const selectedIngredient = pagedIngredients?.find(
     (ingredient) => ingredient.id === selectedIngredientId,
   );
-  const selectedIngStockStatus =
-    selectedIngredient && getIngredientsStockStatus(selectedIngredient);
-  const selectedStockLook =
-    selectedIngStockStatus && stockLook[selectedIngStockStatus];
+  const selectedIngStockStatus = selectedIngredient && getIngredientsStockStatus(selectedIngredient);
+  const selectedStockLook = selectedIngStockStatus && stockLook[selectedIngStockStatus];
 
   const selectedIngMinStock = Number(selectedIngredient?.min_stock);
   const selectedIngCurrentStock = Number(selectedIngredient?.current_stock);
 
   const selectedIngProgressValue =
     selectedIngMinStock > 0
-      ? Math.min(
-          100,
-          (selectedIngCurrentStock / (selectedIngMinStock * 2)) * 100,
-        )
+      ? Math.min(100, (selectedIngCurrentStock / (selectedIngMinStock * 2)) * 100)
       : 0;
 
   const stockTableBodyRows = pagedIngredients?.map((ingredient) => {
@@ -232,7 +221,7 @@ export const AdminStoragePage = () => {
     const transactionKind = getTransactionKind(transaction);
     const TranLook = transactionLook[transactionKind];
     return (
-      <Table.Tr>
+      <Table.Tr className="border-b! border-b-gray-200!">
         <Table.Td>
           <Group>
             <ThemeIcon color={TranLook.bgColor}>
@@ -310,9 +299,7 @@ export const AdminStoragePage = () => {
         <CreateIngredientButton />
       </Group>
 
-      <Group
-        justify={`${activePageTab === "stock" ? "space-between" : "flex-end"}`}
-      >
+      <Group justify={`${activePageTab === "stock" ? "space-between" : "flex-end"}`}>
         {activePageTab === "stock" && (
           <TextInput
             placeholder="Найти ингредиент"
@@ -398,10 +385,20 @@ export const AdminStoragePage = () => {
         <Grid>
           <Grid.Col span={{ base: 12, lg: 8.5 }}>
             <InfoTable
-              emptyStateIcon={<ShelvingUnit size={24} />}
-              emptyStateText="Ингредиентов нет"
-              emptyStateDescription="Добавьте ингредиенты, затем свяжите их с блюдами в рецептах меню."
-              emptyStateButton={<CreateIngredientButton />}
+              emptyStateIcon={<ShelvingUnit color="gray" size={24} />}
+              emptyStateText={
+                allIngredients?.length === 0
+                  ? "Ингредиентов пока нет"
+                  : filteredAllIngredients?.length === 0
+                    ? "Ничего не найдено"
+                    : "Ингредиентов нет"
+              }
+              emptyStateDescription={
+                allIngredients?.length === 0
+                  ? "Добавьте ингредиенты, затем свяжите их с блюдами в рецептах меню."
+                  : ""
+              }
+              emptyStateButton={allIngredients?.length === 0 && <CreateIngredientButton />}
               bodyRows={stockTableBodyRows}
               headerRowsArray={IngredientsTableHeaderData}
               currentPage={stockPage}

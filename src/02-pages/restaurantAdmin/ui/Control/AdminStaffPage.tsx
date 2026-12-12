@@ -242,9 +242,15 @@ export const AdminStaffPage = () => {
             <Grid.Col span={{ base: 12, lg: 8.5 }}>
               <InfoTable
                 emptyStateIcon={<IdCard size={24} color="gray" />}
-                emptyStateText="Сотрудников нет"
-                emptyStateDescription="Добавьте официантов, поваров и кладовщиков — они войдут по телефону и паролю."
-                emptyStateButton={<CreateStaffButton />}
+                emptyStateText={
+                  allStaffList?.length === 0
+                    ? "Сотрудников пока нет"
+                    : filteredAllStaffList?.length === 0 
+                      ? "Ничего не найдено"
+                      : "Сотрудников нет"
+                  }
+                emptyStateDescription={allStaffList?.length === 0 ? "Добавьте официантов, поваров и кладовщиков — они войдут по телефону и паролю." : ""}
+                emptyStateButton={allStaffList?.length === 0 && <CreateStaffButton />}
                 headerRowsArray={StaffTableHeaderData}
                 bodyRows={tableBodyRows}
                 currentPage={page}
@@ -269,7 +275,7 @@ export const AdminStaffPage = () => {
                 emptyStateText="Выберите сотрудника, чтобы увидеть детали и действия"
                 isDrawerOpen={drawerOpened}
                 onDrawerClose={closeDrawer}
-                content={
+                content={selectedStaff && (
                   <Stack>
                     <Group
                       p="md"
@@ -279,17 +285,17 @@ export const AdminStaffPage = () => {
                       <Group gap={12}>
                         <Avatar variant="light" color="teal.1" size="lg">
                           <Text fw={600} size="lg">
-                            {selectedStaff?.first_name.charAt(0).toUpperCase()}
-                            {selectedStaff?.last_name.charAt(0).toUpperCase()}
+                            {selectedStaff?.first_name.charAt(0)}
+                            {selectedStaff?.last_name.charAt(0)}
                           </Text>
                         </Avatar>
 
                         <Stack gap={3}>
                           <Text fw={600} c={"dark"}>
-                            {selectedStaff?.first_name}{" "}
-                            {selectedStaff?.last_name}
+                            {selectedStaff.first_name}{" "}
+                            {selectedStaff.last_name}
                           </Text>
-                          {selectedStaff?.role === "waiter" ? (
+                          {selectedStaff.role === "waiter" ? (
                             <Badge bg="#e7f5ff" size="sm">
                               <Text
                                 tt="capitalize"
@@ -300,7 +306,7 @@ export const AdminStaffPage = () => {
                                 Официант
                               </Text>
                             </Badge>
-                          ) : selectedStaff?.role === "cook" ? (
+                          ) : selectedStaff.role === "cook" ? (
                             <Badge bg="#fff4e6" size="sm">
                               <Text
                                 tt="capitalize"
@@ -354,19 +360,19 @@ export const AdminStaffPage = () => {
                         </Text>
                         <Text size="sm" fw={500}>
                           {selectedStaff &&
-                            formatPhoneNumber(selectedStaff?.phone_number)}
+                            formatPhoneNumber(selectedStaff.phone_number)}
                         </Text>
                       </Stack>
 
                       <Group justify="space-between">
                         <Stack gap={0}>
                           <Text size="sm" fw={500}>
-                            {selectedStaff?.is_active
+                            {selectedStaff.is_active
                               ? "Работает"
                               : "Отключён от системы"}
                           </Text>
                           <Text c="gray" size="xs">
-                            {selectedStaff?.is_active
+                            {selectedStaff.is_active
                               ? "Может входить в систему"
                               : "Войти не сможет, история сохранится"}
                           </Text>
@@ -404,7 +410,7 @@ export const AdminStaffPage = () => {
                       </Group>
                     </Stack>
                   </Stack>
-                }
+                )}
                 actions={selectedStaff && (
                   <Stack p="md" gap="sm">
                     <UpdateStaffButton oldData={selectedStaff} />

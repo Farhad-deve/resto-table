@@ -255,7 +255,7 @@ export const AdminMenuPage = () => {
                 <Group justify="space-between">
                   <Group gap="xs">
                     <Text fw={600} size="lg">
-                      {selectedCategory?.name}
+                      {selectedCategory.name}
                     </Text>
 
                     <Text fw={500} c="gray" size="sm">
@@ -304,7 +304,13 @@ export const AdminMenuPage = () => {
                     <Stack h="100%" gap={10} align="center" justify="center">
                       <Soup size={24} color="gray" />
                       <Text fw={500} size="sm">
-                        {filteredDishes.length === 0 ? "Ничего не найдено" : "Нет блюд"}
+                        {
+                          selectedCategory.dishes.length === 0
+                            ? "В категории пока нет блюд"
+                            : filteredDishes.length === 0
+                            ? "В этой категории таких блюд нет"
+                            : "Нет блюд"
+                        }
                       </Text>
 
                       <CreateMenuDishButton categoryId={selectedCategory.id} />

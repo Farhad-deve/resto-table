@@ -1,13 +1,13 @@
 import type { Reservation } from "../model/types";
 import { hasReservationEnded } from "./hasReservationEnded";
 
-export const getNextReservationByTable = (
-  todaysReservations: Reservation[],
+export const getNextReservationByTable = (todaysReservations: Reservation[]
 ): Record<number, Reservation | undefined> => {
   const activeReservations = todaysReservations.filter(
     (reservation) =>
       reservation.status !== "cancelled" &&
       reservation.status !== "completed" &&
+      reservation.status !== "expired" &&
       !hasReservationEnded(reservation),
   );
   activeReservations.sort((a, b) =>
