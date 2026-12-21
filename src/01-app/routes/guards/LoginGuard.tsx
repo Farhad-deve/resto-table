@@ -13,5 +13,9 @@ export const LoginGuard = () => {
 
   if (isError) return <Outlet />;
 
-  if (user?.role) return <Navigate to={homeByRole[user.role]} replace />;
+  const home = user?.role ? homeByRole[user.role] : undefined;
+
+  if (home) return <Navigate to={home} replace />;
+
+  return <Outlet />;
 };
