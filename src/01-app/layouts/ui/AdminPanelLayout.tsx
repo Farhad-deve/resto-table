@@ -40,6 +40,7 @@ export const AdminPanelLayout = () => {
                 hiddenFrom="xs"
                 size="xs"
                 color="gray"
+                aria-label="Menu"
               />
             </div>
             <BreadCrumbHeader />
@@ -47,7 +48,7 @@ export const AdminPanelLayout = () => {
         </AppShell.Header>
 
         <AppShell.Navbar p="xs" className={`max-xs:w-[85%]! max-xs:shadow-2xl`}>
-          <Burger opened={sidebarOpened} onClick={closeSidebar} hiddenFrom="xs" size="sm" />
+          <Burger opened={sidebarOpened} onClick={closeSidebar} hiddenFrom="xs" size="sm" aria-label="Menu" />
           <Sidebar collapsed={doNotCollapseOnMobile && collapsed} onSLinkClick={closeSidebar} />
         </AppShell.Navbar>
 
