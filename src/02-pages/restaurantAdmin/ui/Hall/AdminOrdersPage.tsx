@@ -1,3 +1,4 @@
+import { IconCash, IconBellRinging, IconCheck, IconChecks, IconClock, IconCreditCard, IconReceipt, IconRefresh, IconSoup, IconX } from "@tabler/icons-react";
 import { useOrders, type OrderParams } from "@/05-entities/orders";
 import { useMyRestaurantId } from "@/05-entities/user";
 import { DetailDrawer, InfoTable } from "@/06-shared/ui";
@@ -13,18 +14,7 @@ import {
   Tabs,
   Text,
 } from "@mantine/core";
-import {
-  Banknote,
-  BellRing,
-  Check,
-  CheckCheck,
-  Clock,
-  CreditCard,
-  ReceiptText,
-  RefreshCcw,
-  Soup,
-  X,
-} from "lucide-react";
+
 import { useState } from "react";
 import { OrdersTableHeaderData } from "../../config/TablesData";
 import {
@@ -93,7 +83,7 @@ export const AdminOrdersPage = () => {
                 color="green.1"
                 c="teal.9"
                 size="xs"
-                leftSection={<BellRing size={10} />}
+                leftSection={<IconBellRinging size={10} />}
               >
                 {readyOrderItemsCount}
               </Badge>
@@ -116,14 +106,14 @@ export const AdminOrdersPage = () => {
         <Table.Td>
           {order.payment_method === "cash" ? (
             <Group gap={5} align="center">
-              <Banknote color="gray" size={14} />
+              <IconCash color="gray" size={14} />
               <Text c="gray" size="xs">
                 Наличные
               </Text>
             </Group>
           ) : order.payment_method === "card" ? (
             <Group gap={5}>
-              <CreditCard color="gray" size={14} />
+              <IconCreditCard color="gray" size={14} />
               <Text c="gray" size="xs">
                 Карта
               </Text>
@@ -197,7 +187,7 @@ export const AdminOrdersPage = () => {
           <Group>
             <Button color="gray.4" bg="white" c="dark" variant="outline" disabled={isOrdersFetching} onClick={() => { ordersRefetch() }}>
               <Group gap={10}>
-                <div className={`${isOrdersFetching ? "animate-spin" : ""}`}><RefreshCcw size={18} /></div>
+                <div className={`${isOrdersFetching ? "animate-spin" : ""}`}><IconRefresh size={18} /></div>
                 Обновить
               </Group>
             </Button>
@@ -239,7 +229,7 @@ export const AdminOrdersPage = () => {
           <Grid.Col span={{ base: 12, lg: 8.5 }}>
             <InfoTable
               emptyStateText="Заказов нет"
-              emptyStateIcon={<ReceiptText color="gray" size={18} />}
+              emptyStateIcon={<IconReceipt color="gray" size={18} />}
               currentPage={page}
               headerRowsArray={OrdersTableHeaderData}
               isContentLoading={isOrdersPending}
@@ -259,7 +249,7 @@ export const AdminOrdersPage = () => {
 
           <Grid.Col span={{ base: 12, lg: 3.5 }}>
             <DetailDrawer
-              EmptyStateIcon={ReceiptText}
+              EmptyStateIcon={IconReceipt}
               emptyStateText="Выберите заказ, чтобы увидеть блюда и детали"
               isDrawerOpen={drawerOpened}
               onDrawerClose={closeDrawer}
@@ -313,7 +303,7 @@ export const AdminOrdersPage = () => {
                           setSelectedOrderId(null);
                         }}
                       >
-                        <X size={16} />
+                        <IconX size={16} />
                       </ActionIcon>
                     )}
                   </Group>
@@ -390,14 +380,14 @@ export const AdminOrdersPage = () => {
                                   {item.status === "ready" ? (
                                     <Badge
                                       color="green.1"
-                                      rightSection={<Check size={10} />}
+                                      rightSection={<IconCheck size={10} />}
                                     >
                                       <Text c="teal.9" size="sm" tt="capitalize">Готов</Text>
                                     </Badge>
                                   ) : item.status === "served" ? (
                                     <Badge
                                       color="green.3"
-                                      rightSection={<CheckCheck size={10} />}
+                                      rightSection={<IconChecks size={10} />}
                                     >
                                       <Text c="teal.9" size="sm" tt="capitalize">Подан</Text>
                                     </Badge>
@@ -407,7 +397,7 @@ export const AdminOrdersPage = () => {
                                       tt="capitalize"
                                       color="blue.1"
                                       c="blue.9"
-                                      rightSection={<Clock size={10} />}
+                                      rightSection={<IconClock size={10} />}
                                     >
                                       <span>На</span>{" "}
                                       <span className="lowercase">кухне</span>
@@ -428,7 +418,7 @@ export const AdminOrdersPage = () => {
                             gap={0}
                             h={140}
                           >
-                            <Soup color="gray" size={22} />
+                            <IconSoup color="gray" size={22} />
                             <Text c="gray" size="sm" ta="center">
                               Блюд нет
                             </Text>

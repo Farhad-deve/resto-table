@@ -1,6 +1,7 @@
+import { IconPencil } from "@tabler/icons-react";
 import { Button, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Edit2 } from "lucide-react";
+
 import { UpdateRestaurantForm } from "./UpdateRestaurantForm";
 import {
   useUpdateRestaurant,
@@ -36,7 +37,7 @@ export const UpdateRestaurantButton = ({
   return (
     <>
       <Button
-        leftSection={<Edit2 size={14} />}
+        leftSection={<IconPencil size={14} />}
         variant="outline"
         c="gray.7"
         color="gray"

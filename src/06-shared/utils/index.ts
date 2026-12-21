@@ -12,5 +12,6 @@ export { getGivenTime } from './getGivenTime';
 export { getGivenDate } from './getGivenDate';
 export { getTomorrowDate } from './getTomorrowDate';
 export { getWeekDay } from './getWeekDay';
+export { getDayState } from './getDayState'
 export { replaceCommaWithDot } from './replaceCommaWithDot';
 export { sanitizeDecimalInput } from './sanitizeDecimalInput';

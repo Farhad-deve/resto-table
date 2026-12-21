@@ -4,11 +4,10 @@ import {
   Box,
   Group,
   Indicator,
-  ScrollArea,
   Stack,
   Text,
 } from "@mantine/core";
-import { Globe, ShelvingUnit, Store } from "lucide-react";
+import { IconWorld, IconBuildingWarehouse, IconBuildingStore } from "@tabler/icons-react";
 import {
   RestaurantAdminLinks,
   StoreKeeperLinks,
@@ -16,13 +15,14 @@ import {
 } from "../config/LinksData";
 import { SidebarLink } from "./SidebarLink";
 import { LogoutButton } from "@/04-features/auth";
-import { useMe } from "@/05-entities/user";
+import { useMe, useMyRestaurantId } from "@/05-entities/user";
 import { ProfileButton } from "@/06-shared/ui";
 import { useSuperAStats } from "@/05-entities/restaurant";
 import { useDisclosure } from "@mantine/hooks";
 import { CancelButton, ChangeModal } from "@/06-shared/ui";
 import { ChangePasswordForm, ChangeUserDetailForm } from "@/04-features/user";
 import { useRestAdminStats } from "@/05-entities/review";
+import { getIngredientsStockStatus, useAllIngredients } from "@/05-entities/ingredients";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -31,13 +31,15 @@ interface SidebarProps {
 
 export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
   const { data: user } = useMe();
+  const restId = useMyRestaurantId();
   const runInSuperA = user?.role === "superadmin";
   const runInRestAdmin = user?.role === "restaurant_admin";
   const { data: stats } = useSuperAStats(runInSuperA);
   const { data: restAdminStats } = useRestAdminStats(
-    user?.restaurant?.id,
+    restId,
     runInRestAdmin,
   );
+  const { data: allIngredients } = useAllIngredients(restId);
   const [
     changeModalOpened,
     { open: openChangeModal, close: closeChangeModal },
@@ -50,12 +52,10 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
     (link) => link.category === "Управление",
   );
 
-  const showBadge = ({
-    indicatorColor,
-    badgeContent,
-    contentColor,
-    bgColor,
-  }: {
+  const lowIngredients = allIngredients?.filter((i) => getIngredientsStockStatus(i) === "low") ?? [];
+  const lowIngredientsCount = lowIngredients.length;
+
+  const showBadge = ({ indicatorColor, badgeContent, contentColor, bgColor }: {
     indicatorColor: string;
     badgeContent: string;
     contentColor: string;
@@ -67,7 +67,7 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
           color={indicatorColor}
           size={6}
           processing
-          style={{ position: "absolute", top: "0.5rem", right: "1.3rem" }}
+          style={{ position: "absolute", top: "0.5rem", right: "0.8rem" }}
         >
           <span></span>
         </Indicator>
@@ -76,7 +76,7 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
 
     return (
       <Badge color={bgColor} size="sm">
-        <Text c={contentColor} fw={600} size="xs" tt={"lowercase"}>
+        <Text c={contentColor} fw={600} size="xs" tt="lowercase">
           {badgeContent}
         </Text>
       </Badge>
@@ -113,11 +113,11 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
           >
             <Box bg={"gray.1"} c={"gray.5"} p={8} bdrs={"sm"}>
               {user?.role === "superadmin" ? (
-                <Globe size={14} />
+                <IconWorld size={18} />
               ) : user?.role === "restaurant_admin" ? (
-                <Store size={14} />
+                <IconBuildingStore size={18} />
               ) : (
-                <ShelvingUnit size={14} />
+                <IconBuildingWarehouse size={18} />
               )}
             </Box>
 
@@ -138,8 +138,8 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
           </Group>
         </Stack>
 
-        <Stack gap={"xs"}>
-          <Text c={"gray.5"} fw={600} size="xs" lts={"1px"} hidden={collapsed}>
+        <Stack gap="xs">
+          <Text c="gray.5" fw={600} size="xs" lts="1px" hidden={collapsed}>
             {user?.role === "superadmin"
               ? "ПЛАТФОРМА"
               : user?.role === "restaurant_admin"
@@ -147,7 +147,7 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
                 : "СКЛАД"}
           </Text>
 
-          <Stack gap={4}>
+          <Stack gap={5}>
             {user?.role === "superadmin" ? (
               SuperAdminLinks.map((link) => (
                 <SidebarLink
@@ -170,7 +170,7 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
                 />
               ))
             ) : user?.role === "restaurant_admin" ? (
-              <Stack gap={4}>
+              <Stack gap={5}>
                 {RestaurantAdminHallLinks.map((link) => (
                   <SidebarLink
                     key={link.id}
@@ -180,21 +180,23 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
                     collapsed={collapsed}
                     onLinkClick={onSLinkClick}
                     badge={
-                      restAdminStats ? link.id === 2
-                        ? showBadge({
-                            indicatorColor: "#79C790",
-                            bgColor: "#79C790",
-                            badgeContent: `${restAdminStats.tables.occupied}/${restAdminStats.tables.total}`,
-                            contentColor: "white",
-                          })
-                        : link.id === 4 && restAdminStats.reservations.pending > 0
+                      restAdminStats
+                        ? link.id === 2
                           ? showBadge({
-                              indicatorColor: "#5f3dc4",
-                              bgColor: "#f3f0ff",
-                              badgeContent: `${restAdminStats?.reservations.pending}`,
-                              contentColor: "#5f3dc4",
+                              indicatorColor: "#79C790",
+                              bgColor: "#79C790",
+                              badgeContent: `${restAdminStats.tables.occupied}/${restAdminStats.tables.total}`,
+                              contentColor: "white",
                             })
-                          : null
+                          : link.id === 4 &&
+                              restAdminStats.reservations.pending > 0
+                            ? showBadge({
+                                indicatorColor: "#5f3dc4",
+                                bgColor: "#f3f0ff",
+                                badgeContent: `${restAdminStats?.reservations.pending}`,
+                                contentColor: "#5f3dc4",
+                              })
+                            : null
                         : null
                     }
                   />
@@ -238,6 +240,13 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
                   icon={link.icon}
                   collapsed={collapsed}
                   onLinkClick={onSLinkClick}
+                  badge={lowIngredientsCount > 0 && link.id === 2 ? showBadge({
+                      indicatorColor: "#c92a2a",
+                      contentColor: "#c92a2a",
+                      bgColor: "#fff5f5",
+                      badgeContent: `${lowIngredientsCount}`
+                    }) : null
+                  }
                 />
               ))
             )}
@@ -276,9 +285,10 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
       <ChangeModal
         title="Профиль"
         opened={changeModalOpened}
+        modalSize="lg"
         closeModal={closeChangeModal}
         content={
-          <ScrollArea>
+          <Stack>
             {user && (
               <ChangeUserDetailForm
                 onSave={closeChangeModal}
@@ -300,7 +310,7 @@ export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
                 <CancelButton children="Закрыть" onCancel={closeChangeModal} />
               </Group>
             </Group>
-          </ScrollArea>
+          </Stack>
         }
       />
     </Stack>

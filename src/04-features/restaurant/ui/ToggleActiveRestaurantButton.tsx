@@ -1,6 +1,7 @@
+import { IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react";
 import { useUpdateRestaurant } from "@/05-entities/restaurant";
 import { Button, Stack, Text } from "@mantine/core";
-import { Pause, Play } from "lucide-react";
+
 import { toast } from "react-toastify";
 
 interface ToggleActiveRestaurantButtonProps {
@@ -13,13 +14,13 @@ interface ToggleActiveRestaurantButtonProps {
 const buttonLook = {
   false: {
     label: "Активировать",
-    icon: Play,
+    icon: IconPlayerPlay,
     color: "teal",
     hint: "Неактивный ресторан не доступен для бронирования",
   },
   true: {
     label: "Деактивировать",
-    icon: Pause,
+    icon: IconPlayerPause,
     color: "red.8",
     hint: undefined,
   },

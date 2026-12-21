@@ -1,6 +1,7 @@
+import { IconPlus } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
-import { Plus } from "lucide-react";
+
 import { CreateRestaurantForm } from "./CreateRestaurantForm";
 import { useDisclosure } from "@mantine/hooks";
 import { useCreateRestaurant } from "@/05-entities/restaurant";
@@ -26,7 +27,7 @@ export const CreateRestaurantButton = () => {
 
   return (
     <>
-      <Button onClick={openChangeModal} leftSection={<Plus size={18} />}>
+      <Button onClick={openChangeModal} leftSection={<IconPlus size={18} />}>
         Новый ресторан
       </Button>
 

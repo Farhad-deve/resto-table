@@ -1,5 +1,6 @@
+import type { TablerIcon } from "@tabler/icons-react";
 import { Group, Text } from "@mantine/core";
-import type { LucideIcon } from "lucide-react";
+
 import type { ReactNode } from "react";
 import { NavLink } from "react-router";
 
@@ -7,7 +8,7 @@ interface SidebarLinkProps {
   path: string; 
   label: string;
   collapsed?: boolean;
-  icon: LucideIcon;
+  icon: TablerIcon;
   badge?: ReactNode;
   onLinkClick: () => void;
 }
@@ -25,7 +26,7 @@ export const SidebarLink = ({ path, label, collapsed, icon: Icon, badge, onLinkC
     >
       <Group justify={`${!collapsed ? "space-between" : "center"}`} style={{ position: "relative" }} px="xs" py="sm">
         <Group gap={12}>
-          <Icon size={16} />
+          <Icon size={18} />
           {!collapsed && (
             <Text size="xs" fw={600}>
               {label}

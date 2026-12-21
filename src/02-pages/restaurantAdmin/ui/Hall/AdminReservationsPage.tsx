@@ -1,3 +1,4 @@
+import { IconCalendarEvent, IconCheck, IconCopy, IconPhone, IconX } from "@tabler/icons-react";
 import {
   formatDurationHours,
   formatReservationDate,
@@ -23,7 +24,7 @@ import {
   Text,
 } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
-import { Calendar, Check, Copy, Phone, X } from "lucide-react";
+
 import { useState } from "react";
 import { ReservationsTableHeaderData } from "../../config/TablesData";
 import { toast } from "react-toastify";
@@ -250,7 +251,7 @@ export const AdminReservationsPage = () => {
       <Grid>
         <Grid.Col span={{ base: 12, lg: 8.5 }}>
           <InfoTable
-            emptyStateIcon={<Calendar color="gray" size={18} />}
+            emptyStateIcon={<IconCalendarEvent color="gray" size={18} />}
             emptyStateText="Броней нет"
             headerRowsArray={ReservationsTableHeaderData}
             bodyRows={tableBodyRows}
@@ -271,7 +272,7 @@ export const AdminReservationsPage = () => {
 
         <Grid.Col span={{ base: 12, lg: 3.5 }}>
           <DetailDrawer
-            EmptyStateIcon={Calendar}
+            EmptyStateIcon={IconCalendarEvent}
             emptyStateText="Выберите бронь, чтобы увидеть детали и действия"
             isDrawerOpen={drawerOpened}
             onDrawerClose={closeDrawer}
@@ -357,7 +358,7 @@ export const AdminReservationsPage = () => {
                         setSelectedResId(null);
                       }}
                     >
-                      <X size={16} />
+                      <IconX size={16} />
                     </ActionIcon>
                   )}
                 </Group>
@@ -394,7 +395,7 @@ export const AdminReservationsPage = () => {
                         c="gray"
                         color="gray.4"
                       >
-                        <Phone size={14} />
+                        <IconPhone size={14} />
                       </ActionIcon>
 
                       {isLgScreen && (
@@ -406,9 +407,9 @@ export const AdminReservationsPage = () => {
                           color="gray.4"
                         >
                           {phoneCopied ? (
-                            <Check size={14} />
+                            <IconCheck size={14} />
                           ) : (
-                            <Copy size={14} />
+                            <IconCopy size={14} />
                           )}
                         </ActionIcon>
                       )}

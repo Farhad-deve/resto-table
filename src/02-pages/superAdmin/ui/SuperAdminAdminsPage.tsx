@@ -1,7 +1,8 @@
+import { IconShield, IconUserX, IconX } from "@tabler/icons-react";
 import { ActionIcon, Avatar, Grid, Group, Stack, Table, Text } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { useState } from "react";
-import { Shield, UserX, X } from "lucide-react";
+
 import { CreateAdminButton, DeleteAdminButton, UpdateAdminButton, UpdatePasswordAdminButton } from "@/04-features/admin";
 import { useAdmins } from "@/05-entities/admin";
 import { formatPhoneNumber, calculatePageItems, } from "@/06-shared/utils";
@@ -89,14 +90,14 @@ export const SuperAdminAdminsPage = () => {
             currentPage={page}
             onPageChange={setPage}
             isContentLoading={isAdminsPending}
-            emptyStateIcon={<UserX color="gray" size={20} />}
+            emptyStateIcon={<IconUserX color="gray" size={20} />}
             emptyStateText="Нет администраторов"
           />
         </Grid.Col>
 
         <Grid.Col span={{ base: 12, lg: 3.5 }}>
           <DetailDrawer
-            EmptyStateIcon={Shield}
+            EmptyStateIcon={IconShield}
             emptyStateText="Выберите администратора, чтобы увидеть детали."
             drawerTitle="Администратор"
             isDrawerOpen={drawerOpened}
@@ -140,7 +141,7 @@ export const SuperAdminAdminsPage = () => {
                           setSelectedAdminId(null);
                         }}
                       >
-                        <X size={16} />
+                        <IconX size={16} />
                       </ActionIcon>
                     )}
                   </Group>

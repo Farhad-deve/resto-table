@@ -24,7 +24,7 @@ export const AdminPanelLayout = () => {
         layout="alt"
         header={{ height: 60 }}
         navbar={{
-          width: collapsed ? 80 : 250,
+          width: collapsed ? 65 : 250,
           breakpoint: "xs",
           collapsed: { mobile: !sidebarOpened },
         }}

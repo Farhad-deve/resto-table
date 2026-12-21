@@ -1,7 +1,8 @@
+import { IconBan, IconUser } from "@tabler/icons-react";
 import { useMe } from "@/05-entities/user";
 import { Button, Drawer, Group, Stack, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Ban, User } from "lucide-react";
+
 import { Link } from "react-router";
 
 export const KitchenHeader = () => {
@@ -54,10 +55,10 @@ export const KitchenHeader = () => {
 
           <Group>
             <Text size="xl">14:17</Text>
-            <Button onClick={open} leftSection={<Ban size={18} />}>
+            <Button onClick={open} leftSection={<IconBan size={18} />}>
               Стоп лист
             </Button>
-            <Button leftSection={<User size={18} />}>
+            <Button leftSection={<IconUser size={18} />}>
               Профиль
             </Button>
           </Group>

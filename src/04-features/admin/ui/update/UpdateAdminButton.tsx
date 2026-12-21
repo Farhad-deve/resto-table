@@ -1,7 +1,8 @@
+import { IconPencil } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Edit2 } from "lucide-react";
+
 import { UpdateAdminForm } from "./UpdateAdminForm";
 import { useUpdateAdmin, type RestaurantAdmin } from "@/05-entities/admin";
 import { getErrorMessage } from "@/06-shared/utils";
@@ -30,7 +31,7 @@ export const UpdateAdminButton = ({ oldData }: UpdateAdminButtonProps) => {
   return (
     <>
       <Button
-        leftSection={<Edit2 size={14} />}
+        leftSection={<IconPencil size={14} />}
         variant="outline"
         c="gray.7"
         color="gray"

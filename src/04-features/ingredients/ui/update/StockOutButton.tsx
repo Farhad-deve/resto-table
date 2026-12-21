@@ -1,3 +1,4 @@
+import { IconArrowUpFromArc } from "@tabler/icons-react";
 import {
   formatStock,
   useIngredientStockOut,
@@ -6,7 +7,7 @@ import {
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { LayerArrowUp } from "lucide-react";
+
 import { StockOutForm } from "./StockOutForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { toast } from "react-toastify";
@@ -39,7 +40,7 @@ export const StockOutButton = ({ ingredient }: StockOutButtonProps) => {
         variant="outline"
         color="gray"
         c="gray.7"
-        leftSection={<LayerArrowUp size={16} />}
+        leftSection={<IconArrowUpFromArc size={16} />}
         onClick={openStockOutModal}
         loading={isStockOutPending}
       >

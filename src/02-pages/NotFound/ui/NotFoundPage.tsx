@@ -1,5 +1,6 @@
+import { IconArrowLeft } from "@tabler/icons-react";
 import { Button, Group, Text, Title } from "@mantine/core";
-import { ArrowLeft } from "lucide-react";
+
 import { useNavigate } from "react-router";
 
 export const NotFoundPage = () => {
@@ -18,7 +19,7 @@ export const NotFoundPage = () => {
       </Text>
       <Button onClick={() => navigate("/")}>
         <Group gap={10}>
-          <ArrowLeft size={16} />
+          <IconArrowLeft size={16} />
           <span>На главную</span>
         </Group>
       </Button>

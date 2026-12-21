@@ -1,8 +1,9 @@
+import { IconPlus } from "@tabler/icons-react";
 import { useCreateStaff } from "@/05-entities/staff";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Plus } from "lucide-react";
+
 import { CreateStaffForm } from "./CreateStaffForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { useMyRestaurantId } from "@/05-entities/user";
@@ -32,7 +33,7 @@ export const CreateStaffButton = () => {
       <Button
         color="teal.7"
         onClick={openChangeModal}
-        leftSection={<Plus size={18} />}
+        leftSection={<IconPlus size={18} />}
       >
         Сотрудник
       </Button>

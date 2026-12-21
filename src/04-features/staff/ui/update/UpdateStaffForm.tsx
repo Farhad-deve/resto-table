@@ -1,3 +1,4 @@
+import { IconChefHat, IconBuildingWarehouse, IconUser } from "@tabler/icons-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -7,7 +8,7 @@ import {
 import { useState, type ReactNode } from "react";
 import { Group, Stack, Tabs, Text, TextInput } from "@mantine/core";
 import { ErrorAlert, PhoneInput } from "@/06-shared/ui";
-import { ChefHat, ShelvingUnit, User } from "lucide-react";
+
 import type { StaffRole } from "@/05-entities/staff";
 
 interface UpdateStaffFormProps {
@@ -94,7 +95,7 @@ export const UpdateStaffForm = ({ children, defaultData, errorMessage, onFormSub
                     flex={1}
                   >
                     <Stack align="center" justify="center" gap={3}>
-                      <User color="blue" />
+                      <IconUser color="blue" />
                       <Text fw={600} c="dark" size="sm">
                         Официант
                       </Text>
@@ -108,7 +109,7 @@ export const UpdateStaffForm = ({ children, defaultData, errorMessage, onFormSub
                     mx={4}
                   >
                     <Stack align="center" justify="center" gap={3}>
-                      <ChefHat color="red" />
+                      <IconChefHat color="red" />
                       <Text fw={600} c="dark" size="sm">
                         Повар
                       </Text>
@@ -121,7 +122,7 @@ export const UpdateStaffForm = ({ children, defaultData, errorMessage, onFormSub
                     flex={1}
                   >
                     <Stack align="center" justify="center" gap={3}>
-                      <ShelvingUnit color="purple" />
+                      <IconBuildingWarehouse color="purple" />
                       <Text fw={600} c="dark" size="sm">
                         Склад
                       </Text>

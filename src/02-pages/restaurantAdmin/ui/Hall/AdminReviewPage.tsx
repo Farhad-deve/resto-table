@@ -1,8 +1,9 @@
+import { IconArmchair, IconBan, IconCash, IconBellRinging, IconCalendarCheck, IconCalendarQuestion, IconChevronRight, IconCircleCheck, IconPackage, IconReceipt, IconAlertTriangle } from "@tabler/icons-react";
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import { useRestAdminStats } from "@/05-entities/review";
 import { useOrders } from "@/05-entities/orders";
 import { useMe, useMyRestaurantId } from "@/05-entities/user";
-import { formatPrice, formatToElapsedTime } from "@/06-shared/utils";
+import { formatPrice, formatToElapsedTime, getDayState } from "@/06-shared/utils";
 import {
   Badge,
   Box,
@@ -16,29 +17,14 @@ import {
   ThemeIcon,
   Title,
 } from "@mantine/core";
-import {
-  Armchair,
-  Ban,
-  Banknote,
-  BellRing,
-  CalendarCheck2Icon,
-  CalendarClock,
-  ChevronRight,
-  CircleCheck,
-  Package,
-  ReceiptText,
-  TriangleAlert,
-} from "lucide-react";
 import { Link, useNavigate } from "react-router";
 
 export const AdminReviewPage = () => {
   const { data: user } = useMe();
   const restId = useMyRestaurantId();
-  const { data: restAdminStats, isPending: isRestAdminStatsPending } =
-    useRestAdminStats(restId, true);
+  const { data: restAdminStats, isPending: isRestAdminStatsPending } = useRestAdminStats(restId, true);
   const { data: openOrders, isPending: isOpenOrdersPending } = useOrders(
-    restId,
-    { status: "open", page: 1 },
+    restId, { status: "open", page: 1 },
   );
   const navigate = useNavigate();
 
@@ -47,13 +33,6 @@ export const AdminReviewPage = () => {
     day: "numeric",
     month: "long",
   });
-  const dayState =
-    new Date().getHours() < 5 ? "Доброй ночи" :
-    new Date().getHours() < 10
-      ? "Доброе утро"
-      : new Date().getHours() >= 18
-        ? "Добрый вечер"
-        : "Добрый день";
 
   const restTables = restAdminStats?.tables;
   const restOrders = restAdminStats?.orders;
@@ -69,14 +48,10 @@ export const AdminReviewPage = () => {
   const revenueCard = Number(restOrders?.revenue_card ?? 0);
   const otherRevenue = Number(revenueToday - (revenueCash + revenueCard));
 
-  const tablePercentage =
-    totalTables > 0 ? (occupiedTables / totalTables) * 100 : 0;
-  const percentageCash =
-    revenueToday > 0 ? (revenueCash / revenueToday) * 100 : 0;
-  const percentageCard =
-    revenueToday > 0 ? (revenueCard / revenueToday) * 100 : 0;
-  const percentageOther =
-    revenueToday > 0 ? (otherRevenue / revenueToday) * 100 : 0;
+  const tablePercentage = totalTables > 0 ? (occupiedTables / totalTables) * 100 : 0;
+  const percentageCash = revenueToday > 0 ? (revenueCash / revenueToday) * 100 : 0;
+  const percentageCard = revenueToday > 0 ? (revenueCard / revenueToday) * 100 : 0;
+  const percentageOther = revenueToday > 0 ? (otherRevenue / revenueToday) * 100 : 0;
 
   const isEverythingOK =
     restReservations?.pending === 0 &&
@@ -95,7 +70,7 @@ export const AdminReviewPage = () => {
       <Group justify="space-between">
         <Stack gap={0}>
           <Text size="xl" fw={600}>
-            {dayState}, {user?.first_name}
+            {getDayState()}, {user?.first_name}
           </Text>
           <Group c={"gray"} gap={5}>
             <Text size="sm">
@@ -119,9 +94,9 @@ export const AdminReviewPage = () => {
                 className="cursor-pointer hover:border-gray-300!"
               >
                 <Stack gap="sm" justify="space-between" h="100%">
-                  <Group gap={10}>
+                  <Group gap={10} wrap="nowrap">
                     <ThemeIcon size="lg" color="#fff0f0" c="red.9">
-                      <Armchair size={18} />
+                      <IconArmchair size={18} />
                     </ThemeIcon>
 
                     <Text c="gray" size="sm" fw={500}>
@@ -151,9 +126,9 @@ export const AdminReviewPage = () => {
             <Grid.Col span={{ base: 12, xs: 6, md: 3 }}>
               <Card withBorder h={"100%"}>
                 <Stack gap="sm" justify="space-between" h="100%">
-                  <Group gap={10}>
+                  <Group gap={10} wrap="nowrap">
                     <ThemeIcon size="lg" color="#e6fcf5" c="teal.9">
-                      <Banknote size={18} />
+                      <IconCash size={18} />
                     </ThemeIcon>
 
                     <Text c="gray" size="sm" fw={500}>
@@ -201,9 +176,9 @@ export const AdminReviewPage = () => {
                 className="cursor-pointer hover:border-gray-300!"
               >
                 <Stack gap="sm" justify="space-between" h="100%">
-                  <Group gap={10}>
+                  <Group gap={10} wrap="nowrap">
                     <ThemeIcon size="lg" color="#e7f5ff" c="#1c7ed6">
-                      <ReceiptText size={18} />
+                      <IconReceipt size={18} />
                     </ThemeIcon>
 
                     <Text c="gray" size="sm" fw={500}>
@@ -235,9 +210,9 @@ export const AdminReviewPage = () => {
                 className="cursor-pointer hover:border-gray-300!"
               >
                 <Stack>
-                  <Group gap={10}>
+                  <Group gap={10} wrap="nowrap">
                     <ThemeIcon size="lg" color="#f3f0ff" c="#7048e8">
-                      <CalendarCheck2Icon size={18} />
+                      <IconCalendarCheck size={18} />
                     </ThemeIcon>
 
                     <Text c="gray" size="sm" fw={500}>
@@ -265,8 +240,8 @@ export const AdminReviewPage = () => {
           <Grid>
             <Grid.Col span={{ base: 12, md: 6 }}>
               <Box
-                bg={"white"}
-                bdrs={"md"}
+                bg="white"
+                bdrs="md"
                 mih={295}
                 className="border border-gray-200"
               >
@@ -282,18 +257,14 @@ export const AdminReviewPage = () => {
 
                 {isEverythingOK ? (
                   <Stack h={295} gap={5} justify="center" align="center">
-                    <CircleCheck size={18} color="green" />
+                    <IconCircleCheck size={18} color="green" />
                     <Text c="gray" size="sm" ta={"center"}>
                       Всё спокойно
                     </Text>
                   </Stack>
                 ) : (
                   <Table.ScrollContainer h={295} minWidth={550}>
-                    <Table
-                      highlightOnHover
-                      verticalSpacing={3}
-                      horizontalSpacing={5}
-                    >
+                    <Table highlightOnHover verticalSpacing={3} horizontalSpacing={5}>
                       <Table.Tbody>
                         {(restReservations?.pending ?? 0) > 0 && (
                           <Table.Tr
@@ -308,7 +279,7 @@ export const AdminReviewPage = () => {
                                     color="#fff9db"
                                     c="yellow.9"
                                   >
-                                    <CalendarClock size={18} />
+                                    <IconCalendarQuestion size={18} />
                                   </ThemeIcon>
 
                                   <Stack gap={0}>
@@ -322,7 +293,7 @@ export const AdminReviewPage = () => {
                                   </Stack>
                                 </Group>
 
-                                <ChevronRight color="gray" size={18} />
+                                <IconChevronRight color="gray" size={18} />
                               </Group>
                             </Table.Td>
                           </Table.Tr>
@@ -340,7 +311,7 @@ export const AdminReviewPage = () => {
                                     color="#fff0f0"
                                     c="red.9"
                                   >
-                                    <Package size={18} />
+                                    <IconPackage size={18} />
                                   </ThemeIcon>
 
                                   <Stack gap={0}>
@@ -354,7 +325,7 @@ export const AdminReviewPage = () => {
                                   </Stack>
                                 </Group>
 
-                                <ChevronRight color="gray" size={18} />
+                                <IconChevronRight color="gray" size={18} />
                               </Group>
                             </Table.Td>
                           </Table.Tr>
@@ -372,7 +343,7 @@ export const AdminReviewPage = () => {
                                     color="#fff9db"
                                     c="yellow.9"
                                   >
-                                    <TriangleAlert size={18} />
+                                    <IconAlertTriangle size={18} />
                                   </ThemeIcon>
 
                                   <Stack gap={0}>
@@ -386,7 +357,7 @@ export const AdminReviewPage = () => {
                                   </Stack>
                                 </Group>
 
-                                <ChevronRight color="gray" size={18} />
+                                <IconChevronRight color="gray" size={18} />
                               </Group>
                             </Table.Td>
                           </Table.Tr>
@@ -400,7 +371,7 @@ export const AdminReviewPage = () => {
                               <Group justify="space-between" p={"sm"}>
                                 <Group>
                                   <ThemeIcon size="lg" color="gray.2" c="dark">
-                                    <Ban size={18} />
+                                    <IconBan size={18} />
                                   </ThemeIcon>
 
                                   <Stack gap={0}>
@@ -413,7 +384,7 @@ export const AdminReviewPage = () => {
                                   </Stack>
                                 </Group>
 
-                                <ChevronRight color="gray" size={18} />
+                                <IconChevronRight color="gray" size={18} />
                               </Group>
                             </Table.Td>
                           </Table.Tr>
@@ -487,14 +458,12 @@ export const AdminReviewPage = () => {
                                 </Group>
 
                                 <Group gap={10}>
-                                  {order.order_items.filter(
-                                    (o) => o.status === "ready",
-                                  ).length > 0 && (
+                                  {order.order_items.filter((o) => o.status === "ready").length > 0 && (
                                     <Badge
                                       color="green.1"
                                       c="teal.9"
                                       size="xs"
-                                      leftSection={<BellRing size={10} />}
+                                      leftSection={<IconBellRinging size={10} />}
                                     >
                                       {
                                         order.order_items.filter(
@@ -504,9 +473,7 @@ export const AdminReviewPage = () => {
                                     </Badge>
                                   )}
                                   <Text size="xs" fw={500}>
-                                    {formatPrice(
-                                      Number(order.total_order_price),
-                                    )}{" "}
+                                    {formatPrice(Number(order.total_order_price))}{" "}
                                     сум
                                   </Text>
                                 </Group>

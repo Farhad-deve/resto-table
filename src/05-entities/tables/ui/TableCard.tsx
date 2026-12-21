@@ -1,3 +1,4 @@
+import { IconBellRinging } from "@tabler/icons-react";
 import {
   Badge,
   Card,
@@ -8,7 +9,7 @@ import {
   UnstyledButton,
 } from "@mantine/core";
 import type { Table } from "../model/types";
-import { BellRing } from "lucide-react";
+
 import { tableLook } from "../config/constants";
 import { getTableDisplayState } from "../utils/getTableDisplayState";
 
@@ -106,7 +107,7 @@ export const TableCard = ({
                 color="green.1"
                 c="teal.9"
                 size="xs"
-                leftSection={<BellRing size={10} />}
+                leftSection={<IconBellRinging size={10} />}
               >
                 {readyDishesNumber}
               </Badge>

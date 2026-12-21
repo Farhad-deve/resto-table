@@ -1,3 +1,4 @@
+import { IconPlus, IconX } from "@tabler/icons-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ActionIcon,
@@ -10,7 +11,7 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
-import { Plus, X } from "lucide-react";
+
 import type { ReactNode } from "react";
 import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
 import {
@@ -208,7 +209,7 @@ export const UpdateMenuDishForm = ({
           onClick={() => remove(index)}
           disabled={fields.length === 1}
         >
-          <X color="red" size={16} />
+          <IconX color="red" size={16} />
         </ActionIcon>
       </Group>
     );
@@ -278,7 +279,7 @@ export const UpdateMenuDishForm = ({
                       })
                     }
                     size="xs"
-                    leftSection={<Plus size={16} />}
+                    leftSection={<IconPlus size={16} />}
                   >
                     Добавить ингредиент
                   </Button>

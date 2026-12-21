@@ -1,7 +1,8 @@
+import { IconPencil } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Pencil } from "lucide-react";
+
 import { useUpdateTable, type Table } from "@/05-entities/tables";
 import { UpdateTableForm } from "./UpdateTableForm";
 import { tableToFormValues } from "./utils/tableToFormValues";
@@ -34,7 +35,7 @@ export const UpdateTableButton = ({ oldData }: UpdateTableButtonProps) => {
     <>
       <Button
         size="sm"
-        leftSection={<Pencil size={16} />}
+        leftSection={<IconPencil size={16} />}
         variant="outline"
         color="gray"
         c="gray.7"

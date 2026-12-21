@@ -1,8 +1,9 @@
+import { IconTrash } from "@tabler/icons-react";
 import { useDeleteMenuDish, type MenuDish } from "@/05-entities/menu";
 import { ConfirmModal } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Trash } from "lucide-react";
+
 import { toast } from "react-toastify";
 
 interface DeleteMenuDishButtonProps {
@@ -27,7 +28,7 @@ export const DeleteMenuDishButton = ({
         variant="outline"
         bd={0}
         color="red"
-        leftSection={<Trash size={14} />}
+        leftSection={<IconTrash size={14} />}
         loading={isDeletePending}
         className="border-l! border-l-gray-200!"
         onClick={openConfirmModal}

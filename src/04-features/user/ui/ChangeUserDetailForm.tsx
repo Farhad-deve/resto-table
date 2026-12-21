@@ -1,6 +1,7 @@
+import { IconDeviceFloppy } from "@tabler/icons-react";
 import { ErrorAlert, PhoneInput, SubmitButton } from "@/06-shared/ui";
 import { Group, Stack, Text, TextInput } from "@mantine/core";
-import { Save } from "lucide-react";
+
 import { Controller, useForm } from "react-hook-form";
 import { userSchema, type UpdateUserFormData } from "../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -94,7 +95,7 @@ export const ChangeUserDetailForm = ({
         <Group justify="flex-end">
           <SubmitButton
             children="Сохранить"
-            leftSection={<Save size={16} />}
+            leftSection={<IconDeviceFloppy size={16} />}
             isDisabled={!isDirty}
             isSubmitLoading={isUpdatePending}
           />

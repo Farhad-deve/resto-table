@@ -1,3 +1,4 @@
+import { IconArmchair, IconCheck, IconChecks, IconClock, IconX } from "@tabler/icons-react";
 import {
   Group,
   ColorSwatch,
@@ -14,7 +15,7 @@ import {
 } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { useState } from "react";
-import { Armchair, Check, CheckCheck, Clock, X } from "lucide-react";
+
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import {
   CreateTableButton,
@@ -294,7 +295,7 @@ export const AdminTablesPage = () => {
 
             <Grid.Col span={{ base: 12, lg: 3.5 }}>
               <DetailDrawer
-                EmptyStateIcon={Armchair}
+                EmptyStateIcon={IconArmchair}
                 emptyStateText="Выберите стол, чтобы увидеть заказ и детали"
                 content={
                   <Stack p={0}>
@@ -363,7 +364,7 @@ export const AdminTablesPage = () => {
                             setSelectedTableId(null);
                           }}
                         >
-                          <X size={16} />
+                          <IconX size={16} />
                         </ActionIcon>
                       )}
                     </Group>
@@ -440,7 +441,7 @@ export const AdminTablesPage = () => {
                                         c="teal.9"
                                         size="sm"
                                         tt="capitalize"
-                                        rightSection={<Check size={10} />}
+                                        rightSection={<IconCheck size={10} />}
                                       >
                                         Готов
                                       </Badge>
@@ -450,7 +451,7 @@ export const AdminTablesPage = () => {
                                         c="teal.9"
                                         size="sm"
                                         tt="capitalize"
-                                        rightSection={<CheckCheck size={10} />}
+                                        rightSection={<IconChecks size={10} />}
                                       >
                                         Подан
                                       </Badge>
@@ -460,7 +461,7 @@ export const AdminTablesPage = () => {
                                         tt="capitalize"
                                         color="blue.1"
                                         c="blue.9"
-                                        rightSection={<Clock size={10} />}
+                                        rightSection={<IconClock size={10} />}
                                       >
                                         <span>На</span>{" "}
                                         <span className="lowercase">кухне</span>
@@ -482,7 +483,7 @@ export const AdminTablesPage = () => {
                           align="center"
                           justify="center" gap={0}
                         >
-                          <Armchair color="gray" />
+                          <IconArmchair color="gray" />
                           <Text size="sm" fw={600} c="#7950f2" ta="center">
                             Бронь на{" "}
                             {selectedTableReservation?.reservation_time.slice(0, 5)}
@@ -503,7 +504,7 @@ export const AdminTablesPage = () => {
                           align="center"
                           justify="center" gap={0}
                         >
-                          <Armchair color="gray" />
+                          <IconArmchair color="gray" />
                           <Text size="sm" fw={500} c="gray" ta={"center"}>
                             Стол свободен. Официант откроет заказ, когда посадит
                             гостей.

@@ -1,3 +1,4 @@
+import { IconArrowDownToArc } from "@tabler/icons-react";
 import {
   formatStock,
   useIngredientStockIn,
@@ -6,7 +7,7 @@ import {
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { LayerArrowDown } from "lucide-react";
+
 import { StockInForm } from "./StockInForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { toast } from "react-toastify";
@@ -39,7 +40,7 @@ export const StockInButton = ({ ingredient }: StockInButtonProps) => {
         variant="outline"
         c="teal.9"
         bg="teal.1"
-        leftSection={<LayerArrowDown size={16} />}
+        leftSection={<IconArrowDownToArc size={16} />}
         onClick={openStockInModal}
         loading={isStockInPending}
       >

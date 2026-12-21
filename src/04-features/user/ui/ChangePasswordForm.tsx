@@ -1,3 +1,4 @@
+import { IconLock } from "@tabler/icons-react";
 import { Group, PasswordInput, Stack, Text } from "@mantine/core";
 import { useForm } from "react-hook-form";
 import {
@@ -6,7 +7,7 @@ import {
 } from "../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ErrorAlert, SubmitButton } from "@/06-shared/ui";
-import { Lock } from "lucide-react";
+
 import { useChangePasswordMe } from "@/05-entities/user";
 import { getErrorMessage } from "@/06-shared/utils";
 
@@ -61,7 +62,7 @@ export const ChangePasswordForm = ({ onSave }: ChangePasswordFormProps) => {
         <Group justify="flex-end">
           <SubmitButton
             children="Изменить пароль"
-            leftSection={<Lock size={16} />}
+            leftSection={<IconLock size={16} />}
             isDisabled={!isDirty}
             isSubmitLoading={isChangePending}
           />

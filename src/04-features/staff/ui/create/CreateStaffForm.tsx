@@ -1,3 +1,4 @@
+import { IconChefHat, IconBuildingWarehouse, IconUser } from "@tabler/icons-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Group, Stack, Tabs, Text, TextInput } from "@mantine/core";
 import { useState, type ReactNode } from "react";
@@ -8,7 +9,7 @@ import {
 } from "../../model/schemas";
 import { ErrorAlert, PhoneInput } from "@/06-shared/ui";
 import type { StaffRole } from "@/05-entities/staff";
-import { ChefHat, ShelvingUnit, User } from "lucide-react";
+
 
 interface CreateStaffFormProps {
   onFormSubmit: (values: CreateStaffFormData) => void;
@@ -101,7 +102,7 @@ export const CreateStaffForm = ({
                     flex={1}
                   >
                     <Stack align="center" justify="center" gap={3}>
-                      <User color="blue" />
+                      <IconUser color="blue" />
                       <Text fw={600} c="dark" size="sm">
                         Официант
                       </Text>
@@ -115,7 +116,7 @@ export const CreateStaffForm = ({
                     mx={4}
                   >
                     <Stack align="center" justify="center" gap={3}>
-                      <ChefHat color="red" />
+                      <IconChefHat color="red" />
                       <Text fw={600} c="dark" size="sm">
                         Повар
                       </Text>
@@ -128,7 +129,7 @@ export const CreateStaffForm = ({
                     flex={1}
                   >
                     <Stack align="center" justify="center" gap={3}>
-                      <ShelvingUnit color="purple" />
+                      <IconBuildingWarehouse color="purple" />
                       <Text fw={600} c="dark" size="sm">
                         Склад
                       </Text>

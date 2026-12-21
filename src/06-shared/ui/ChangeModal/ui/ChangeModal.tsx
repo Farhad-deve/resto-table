@@ -1,3 +1,4 @@
+import { IconX } from "@tabler/icons-react";
 import {
   ActionIcon,
   Group,
@@ -6,7 +7,7 @@ import {
   Stack,
   Text,
 } from "@mantine/core";
-import { X } from "lucide-react";
+
 import type { ReactNode } from "react";
 
 interface ChangeModalProps {
@@ -59,7 +60,7 @@ export const ChangeModal = ({
             onClick={closeModal}
             disabled={isChangeLoading}
           >
-            <X size={20} />
+            <IconX size={20} />
           </ActionIcon>
         </Group>
 

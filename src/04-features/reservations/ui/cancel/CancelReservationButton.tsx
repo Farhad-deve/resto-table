@@ -1,3 +1,4 @@
+import { IconX } from "@tabler/icons-react";
 import {
   useSetReservationStatus,
   type Reservation,
@@ -6,7 +7,7 @@ import { ConfirmModal } from "@/06-shared/ui";
 import { getGivenDate } from "@/06-shared/utils";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { X } from "lucide-react";
+
 import { toast } from "react-toastify";
 
 interface CancelReservationButtonProps {
@@ -30,7 +31,7 @@ export const CancelReservationButton = ({
           variant="outline"
           loading={isCancelPending}
           color="red"
-          leftSection={<X size={18} />}
+          leftSection={<IconX size={18} />}
           onClick={openConfirm}
         >
           Отменить бронь

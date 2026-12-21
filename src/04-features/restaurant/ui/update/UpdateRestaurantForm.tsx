@@ -1,10 +1,11 @@
+import { IconClock } from "@tabler/icons-react";
 import { ErrorAlert, PhoneInput } from "@/06-shared/ui";
 import { Group, Stack, TextInput } from "@mantine/core";
 import { TimePicker } from "@mantine/dates";
 import { Controller, useForm } from "react-hook-form";
 import { restaurantSchema, type RestaurantFormData } from "../../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Clock } from "lucide-react";
+
 import type { ReactNode } from "react";
 
 interface UpdateRestaurantFormProps {
@@ -77,7 +78,7 @@ export const UpdateRestaurantForm = ({
                   flex={1}
                   label="Открывается"
                   format="24h"
-                  rightSection={<Clock size={16} />}
+                  rightSection={<IconClock size={16} />}
                   {...field}
                   error={errors.start_time?.message}
                 />
@@ -92,7 +93,7 @@ export const UpdateRestaurantForm = ({
                   flex={1}
                   label="Закрывается"
                   format="24h"
-                  rightSection={<Clock size={16} />}
+                  rightSection={<IconClock size={16} />}
                   {...field}
                   error={errors.end_time?.message}
                 />

@@ -75,6 +75,32 @@ export const useIngredientStockIn = () => {
   });
 };
 
+export const useIngredientStockInMany = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ items, reason }: {
+      items: { id: number; quantity: string }[];
+      reason?: string;
+    }) => {
+      let succeeded = 0;
+
+      for (const item of items) {
+        await ingredientStockInRequest(item.id, {
+          quantity: item.quantity,
+          ...(reason ? { reason } : {}),
+        });
+        succeeded += 1;
+      }
+
+      return succeeded;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["allIngredients"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"] });
+    },
+  });
+};
+
 export const useIngredientStockOut = () => {
   const queryClient = useQueryClient();
   return useMutation({

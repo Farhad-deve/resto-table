@@ -1,3 +1,4 @@
+import { IconIdBadge2, IconSearch, IconX } from "@tabler/icons-react";
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import {
   CreateStaffButton,
@@ -23,7 +24,7 @@ import {
   TextInput,
 } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
-import { IdCard, Search, X } from "lucide-react";
+
 import { useMemo, useState } from "react";
 import { StaffTableHeaderData } from "../../config/TablesData";
 import { calculatePageItems, formatPhoneNumber } from "@/06-shared/utils";
@@ -188,7 +189,7 @@ export const AdminStaffPage = () => {
             <TextInput
               placeholder="Имя или телефон"
               w={300}
-              leftSection={<Search size={16} />}
+              leftSection={<IconSearch size={16} />}
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -241,7 +242,7 @@ export const AdminStaffPage = () => {
           <Grid>
             <Grid.Col span={{ base: 12, lg: 8.5 }}>
               <InfoTable
-                emptyStateIcon={<IdCard size={24} color="gray" />}
+                emptyStateIcon={<IconIdBadge2 size={24} color="gray" />}
                 emptyStateText={
                   allStaffList?.length === 0
                     ? "Сотрудников пока нет"
@@ -271,7 +272,7 @@ export const AdminStaffPage = () => {
             <Grid.Col span={{ base: 12, lg: 3.5 }}>
               <DetailDrawer
                 drawerTitle="Сотрудник"
-                EmptyStateIcon={IdCard}
+                EmptyStateIcon={IconIdBadge2}
                 emptyStateText="Выберите сотрудника, чтобы увидеть детали и действия"
                 isDrawerOpen={drawerOpened}
                 onDrawerClose={closeDrawer}
@@ -343,7 +344,7 @@ export const AdminStaffPage = () => {
                             setSelectedStaffId(null);
                           }}
                         >
-                          <X size={16} />
+                          <IconX size={16} />
                         </ActionIcon>
                       )}
                     </Group>

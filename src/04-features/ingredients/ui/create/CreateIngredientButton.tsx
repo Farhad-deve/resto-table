@@ -1,7 +1,8 @@
+import { IconPlus } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Plus } from "lucide-react";
+
 import { CreateIngredientForm } from "./CreateIngredientForm";
 import { useCreateIngredient } from "@/05-entities/ingredients";
 import { useMyRestaurantId } from "@/05-entities/user";
@@ -32,7 +33,7 @@ export const CreateIngredientButton = () => {
       <Button
         onClick={openChangeModal}
         color="teal.8"
-        leftSection={<Plus size={16} />}
+        leftSection={<IconPlus size={16} />}
         loading={isCreatePending}
       >
         Ингредиент

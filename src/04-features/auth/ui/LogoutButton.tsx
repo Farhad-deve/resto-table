@@ -1,7 +1,8 @@
+import { IconLogout } from "@tabler/icons-react";
 import { ConfirmModal } from "@/06-shared/ui";
 import { ActionIcon, Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { LogOut } from "lucide-react";
+
 import { useLogout } from "../model/hooks";
 
 interface LogoutButtonProps {
@@ -15,12 +16,12 @@ export const LogoutButton = ({ logoutWithText } : LogoutButtonProps) => {
   return (
     <>
       {logoutWithText ? (
-        <Button onClick={open} variant="outline" bdrs={"sm"} color="red" leftSection={<LogOut size={16} />}>
+        <Button onClick={open} variant="outline" bdrs={"sm"} color="red" leftSection={<IconLogout size={16} />}>
           Выйти из аккаунта
         </Button>
       ) : (
         <ActionIcon onClick={(e) => { open(); e.stopPropagation(); }} variant="transparent" color="#868E96" className="group">
-          <LogOut size={16} className="group-hover:text-red-500" />
+          <IconLogout size={16} className="group-hover:text-red-500" />
         </ActionIcon>
       )}
 

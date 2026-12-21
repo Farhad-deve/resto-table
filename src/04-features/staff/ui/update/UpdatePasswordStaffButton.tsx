@@ -1,8 +1,9 @@
+import { IconKey } from "@tabler/icons-react";
 import { useUpdateStaff, type Staff } from "@/05-entities/staff";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Key } from "lucide-react";
+
 import { UpdatePasswordStaffForm } from "./UpdatePasswordStaffForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { toast } from "react-toastify";
@@ -37,7 +38,7 @@ export const UpdatePasswordStaffButton = ({
         onClick={openChangeModal}
         loading={isUpdatePending}
         size="xs"
-        leftSection={<Key size={16} />}
+        leftSection={<IconKey size={16} />}
         color="gray"
         variant="outline"
         c="gray.7"

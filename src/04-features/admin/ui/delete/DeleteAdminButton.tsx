@@ -1,8 +1,9 @@
+import { IconTrash } from "@tabler/icons-react";
 import { useDeleteAdmin, type RestaurantAdmin } from "@/05-entities/admin";
 import { ConfirmModal } from "@/06-shared/ui";
 import { Button, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Trash } from "lucide-react";
+
 
 interface DeleteAdminButtonProps {
   admin: RestaurantAdmin;
@@ -19,7 +20,7 @@ export const DeleteAdminButton = ({ admin, afterDelete }: DeleteAdminButtonProps
   return (
     <>
       <Button
-        leftSection={<Trash size={14} />}
+        leftSection={<IconTrash size={14} />}
         color="red.8"
         variant="outline"
         c="red.8"

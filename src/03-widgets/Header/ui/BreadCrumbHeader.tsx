@@ -1,7 +1,8 @@
+import { IconChevronRight } from "@tabler/icons-react";
 import { useMatches } from "react-router"
 import { isRouteHandle } from '../utils/isRouteHandle';
 import { Breadcrumbs, Text } from "@mantine/core";
-import { ChevronRight } from "lucide-react";
+
 
 
 export const BreadCrumbHeader = () => {
@@ -19,7 +20,7 @@ export const BreadCrumbHeader = () => {
   
   return (
     <div>
-      <Breadcrumbs separator={<ChevronRight className="hidden xs:block" color="#ced4da" size={18} />}>
+      <Breadcrumbs separator={<IconChevronRight className="hidden xs:block" color="#ced4da" size={18} />}>
         <Text size="sm" c="#868e96" className="hidden xs:block">
           {theLastRouteHandle?.category}
         </Text>

@@ -1,11 +1,12 @@
+import type { TablerIcon } from "@tabler/icons-react";
 import { Card, Drawer, Stack, Text } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { type LucideIcon } from "lucide-react";
+
 import type { ReactNode } from "react";
 
 interface DetailDrawerProps {
   emptyStateText: string;
-  EmptyStateIcon: LucideIcon;
+  EmptyStateIcon: TablerIcon;
   content: ReactNode;
   actions: ReactNode;
   drawerTitle?: string;

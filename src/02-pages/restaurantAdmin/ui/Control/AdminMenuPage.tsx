@@ -1,3 +1,4 @@
+import { IconSearch, IconSoup, IconToolsKitchen2 } from "@tabler/icons-react";
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import {
   CreateMenuCategoryButton,
@@ -23,7 +24,7 @@ import {
   UnstyledButton,
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { Search, Soup, Utensils } from "lucide-react";
+
 import { useMemo, useState } from "react";
 import { toast } from "react-toastify";
 
@@ -212,7 +213,7 @@ export const AdminMenuPage = () => {
                     placeholder="Найти блюдо в категории"
                     w={300}
                     value={search}
-                    leftSection={<Search size={16} />}
+                    leftSection={<IconSearch size={16} />}
                     onChange={(e) => {
                       setSearch(e.target.value);
                     }}
@@ -302,7 +303,7 @@ export const AdminMenuPage = () => {
                 ) : (
                   <Card withBorder h={200}>
                     <Stack h="100%" gap={10} align="center" justify="center">
-                      <Soup size={24} color="gray" />
+                      <IconSoup size={24} color="gray" />
                       <Text fw={500} size="sm">
                         {
                           selectedCategory.dishes.length === 0
@@ -324,7 +325,7 @@ export const AdminMenuPage = () => {
       ) : (
         <Card h={200}>
           <Stack h="100%" gap={10} align="center" justify="center">
-            <Utensils size={24} color="gray" />
+            <IconToolsKitchen2 size={24} color="gray" />
             <Text fw={600}>
               Меню пока пустое
             </Text>

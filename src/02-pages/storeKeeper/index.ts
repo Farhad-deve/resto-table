@@ -1,3 +1,3 @@
 export { StorageReviewPage } from './ui/StorageReviewPage';
-export { StorageIncomePage } from './ui/StorageIncomePage'
+export { StorageStockInPage } from './ui/StorageStockInPage'
 export { StorageRemainsPage } from './ui/StorageRemainsPage'

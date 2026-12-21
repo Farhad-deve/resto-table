@@ -1,3 +1,4 @@
+import { IconPlus, IconX } from "@tabler/icons-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ActionIcon,
@@ -16,7 +17,7 @@ import {
   createMenuDishSchema,
   type CreateMenuDishFormData,
 } from "../../model/schemas";
-import { Plus, X } from "lucide-react";
+
 import { type Ingredient } from "@/05-entities/ingredients";
 import { sanitizeDecimalInput } from "@/06-shared/utils";
 import { MENU_DISH_UNIT, type MenuDishUnit } from "@/05-entities/menu";
@@ -191,7 +192,7 @@ export const CreateMenuDishForm = ({
           onClick={() => remove(index)}
           disabled={fields.length === 1}
         >
-          <X color="red" size={16} />
+          <IconX color="red" size={16} />
         </ActionIcon>
       </Group>
     );
@@ -261,7 +262,7 @@ export const CreateMenuDishForm = ({
                       })
                     }
                     size="xs"
-                    leftSection={<Plus size={16} />}
+                    leftSection={<IconPlus size={16} />}
                   >
                     Добавить ингредиент
                   </Button>

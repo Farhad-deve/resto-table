@@ -1,3 +1,4 @@
+import { IconHistory, IconSearch, IconBuildingWarehouse, IconX } from "@tabler/icons-react";
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import {
   CreateIngredientButton,
@@ -35,7 +36,7 @@ import {
   ThemeIcon,
 } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
-import { RotateCcwClock, Search, ShelvingUnit, X } from "lucide-react";
+
 import { useMemo, useState } from "react";
 import { IngredientsTableHeaderData } from "../../config/TablesData";
 
@@ -304,7 +305,7 @@ export const AdminStoragePage = () => {
           <TextInput
             placeholder="Найти ингредиент"
             w={300}
-            leftSection={<Search size={16} />}
+            leftSection={<IconSearch size={16} />}
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -385,7 +386,7 @@ export const AdminStoragePage = () => {
         <Grid>
           <Grid.Col span={{ base: 12, lg: 8.5 }}>
             <InfoTable
-              emptyStateIcon={<ShelvingUnit color="gray" size={24} />}
+              emptyStateIcon={<IconBuildingWarehouse color="gray" size={24} />}
               emptyStateText={
                 allIngredients?.length === 0
                   ? "Ингредиентов пока нет"
@@ -418,7 +419,7 @@ export const AdminStoragePage = () => {
 
           <Grid.Col span={{ base: 12, lg: 3.5 }}>
             <DetailDrawer
-              EmptyStateIcon={ShelvingUnit}
+              EmptyStateIcon={IconBuildingWarehouse}
               emptyStateText="Выберите ингредиент, чтобы увидеть остаток и действия"
               isDrawerOpen={drawerOpened}
               onDrawerClose={closeDrawer}
@@ -489,7 +490,7 @@ export const AdminStoragePage = () => {
                               setSelectedIngredientId(null);
                             }}
                           >
-                            <X size={16} />
+                            <IconX size={16} />
                           </ActionIcon>
                         )}
                       </Group>
@@ -562,7 +563,7 @@ export const AdminStoragePage = () => {
         </Grid>
       ) : (
         <InfoTable
-          emptyStateIcon={<RotateCcwClock color="gray" size={24} />}
+          emptyStateIcon={<IconHistory color="gray" size={24} />}
           emptyStateText="Операций нет"
           tableHeight={500}
           currentPage={transactionPage}

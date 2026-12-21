@@ -1,7 +1,8 @@
+import { IconPlus } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Plus } from "lucide-react";
+
 import { CreateTableForm } from "./CreateTableForm";
 import { useCreateTable } from "@/05-entities/tables";
 import { useMyRestaurantId } from "@/05-entities/user";
@@ -31,7 +32,7 @@ export const CreateTableButton = () => {
     <>
       <Button
         onClick={openCreateModal}
-        leftSection={<Plus size={16} />}
+        leftSection={<IconPlus size={16} />}
         color="teal.8"
       >
         Добавить стол

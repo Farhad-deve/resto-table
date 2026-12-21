@@ -16,7 +16,7 @@ import {
   AdminTablesPage,
 
   // Storekeeper
-  StorageIncomePage, StorageRemainsPage, StorageReviewPage,
+  StorageStockInPage, StorageRemainsPage, StorageReviewPage,
 
   // Waiter
   WaiterOneTablePage, WaiterTablesPage,
@@ -161,7 +161,7 @@ export const router = createBrowserRouter([
               },
               {
                 path: "income",
-                element: <StorageIncomePage />,
+                element: <StorageStockInPage />,
                 handle: { category: "Склад", breadcrumb: "Приход" } satisfies RouteHandle,
               },
             ],

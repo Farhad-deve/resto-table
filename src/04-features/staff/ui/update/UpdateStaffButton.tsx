@@ -1,8 +1,9 @@
+import { IconPencil } from "@tabler/icons-react";
 import { useUpdateStaff, type Staff } from "@/05-entities/staff";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Edit2 } from "lucide-react";
+
 import { UpdateStaffForm } from "./UpdateStaffForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { staffToFormValues } from "./utils/staffToFormValues";
@@ -35,7 +36,7 @@ export const UpdateStaffButton = ({ oldData }: UpdateStaffButtonProps) => {
       <Button
         onClick={openChangeModal}
         size="xs"
-        leftSection={<Edit2 size={16} />}
+        leftSection={<IconPencil size={16} />}
         variant="outline"
         color="gray"
         c="gray.7"

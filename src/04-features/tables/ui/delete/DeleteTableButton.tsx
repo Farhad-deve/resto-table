@@ -1,8 +1,9 @@
+import { IconTrash } from "@tabler/icons-react";
 import { useDeleteTable, type Table } from "@/05-entities/tables"
 import { ConfirmModal } from "@/06-shared/ui"
 import { Button } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks";
-import { Trash2 } from "lucide-react"
+
 import { toast } from "react-toastify";
 
 interface DeleteTableButtonProps {
@@ -18,7 +19,7 @@ export const DeleteTableButton = ({ table, afterDelete, isDisabled }: DeleteTabl
   return (
     <>
       <Button disabled={isDisabled} color="red" size="compact-lg" variant="outline" onClick={openConfirmModal}>
-        <Trash2 size={18} />
+        <IconTrash size={18} />
       </Button>
 
       <ConfirmModal

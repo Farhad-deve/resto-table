@@ -1,8 +1,9 @@
+import { IconTrash } from "@tabler/icons-react";
 import { useDeleteStaff, type Staff } from "@/05-entities/staff";
 import { ConfirmModal } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Trash } from "lucide-react";
+
 import { toast } from "react-toastify";
 
 interface DeleteStaffButtonProps {
@@ -27,7 +28,7 @@ export const DeleteStaffButton = ({
       <Button
         onClick={openConfirm}
         size="xs"
-        leftSection={<Trash size={16} />}
+        leftSection={<IconTrash size={16} />}
         color="red"
         variant="outline"
         loading={isDeletePending}

@@ -52,4 +52,6 @@ export interface Transaction {
 
 export interface TransactionParams {
   page?: number;
+  page_size?: number;
+  date?: string;
 }

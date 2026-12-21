@@ -1,3 +1,4 @@
+import { IconPencil } from "@tabler/icons-react";
 import { useAllIngredients } from "@/05-entities/ingredients";
 import {
   useMenuDish,
@@ -9,7 +10,7 @@ import { useMyRestaurantId } from "@/05-entities/user";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button, Center, Loader } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Pencil } from "lucide-react";
+
 import { UpdateMenuDishForm } from "./UpdateMenuDishForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { toast } from "react-toastify";
@@ -58,7 +59,7 @@ export const UpdateMenuDishButton = ({ dish }: UpdateMenuDishButtonProps) => {
         variant="outline"
         bd={0}
         color="gray.7"
-        leftSection={<Pencil size={14} />}
+        leftSection={<IconPencil size={14} />}
         loading={isUpdatePending}
         onClick={openUpdateModal}
       >

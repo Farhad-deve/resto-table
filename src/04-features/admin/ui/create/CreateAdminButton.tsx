@@ -1,7 +1,8 @@
+import { IconPlus } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter} from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { CreateAdminForm } from "./CreateAdminForm";
-import { Plus } from "lucide-react";
+
 import { useDisclosure } from "@mantine/hooks";
 import { useCreateAdmin } from "@/05-entities/admin";
 import { getErrorMessage } from "@/06-shared/utils";
@@ -30,7 +31,7 @@ export const CreateAdminButton = () => {
 
   return (
     <>
-      <Button onClick={openChangeModal} leftSection={<Plus size={18} />}>
+      <Button onClick={openChangeModal} leftSection={<IconPlus size={18} />}>
         Новый администратор
       </Button>
 

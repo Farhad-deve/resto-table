@@ -1,7 +1,8 @@
+import { IconKey } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Key } from "lucide-react";
+
 import { UpdatePasswordAdminForm } from "./UpdatePasswordAdminForm";
 import { useUpdatePasswordAdmin, type RestaurantAdmin } from "@/05-entities/admin";
 import { getErrorMessage } from "@/06-shared/utils";
@@ -35,7 +36,7 @@ export const UpdatePasswordAdminButton = ({
   return (
     <>
       <Button
-        leftSection={<Key size={14} />}
+        leftSection={<IconKey size={14} />}
         variant="outline"
         color="gray"
         c="gray.7"

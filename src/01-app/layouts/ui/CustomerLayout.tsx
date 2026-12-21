@@ -1,6 +1,7 @@
+import { IconCalendarEvent, IconBuildingStore } from "@tabler/icons-react";
 import { Header } from "@/03-widgets/Header"
 import { AppShell, Group, Tabs, Text } from "@mantine/core"
-import { Calendar, Store } from "lucide-react"
+
 import { Link, Outlet } from "react-router"
 
 export const CustomerLayout = () => {
@@ -26,7 +27,7 @@ export const CustomerLayout = () => {
                   <Link to={"restaurants"}>
                     <Tabs.Tab value="restaurants" fw={600} px={"sm"}>
                       <Group gap={12}>
-                        <Store size={18}  />
+                        <IconBuildingStore size={18}  />
                         Рестораны
                       </Group>
                     </Tabs.Tab>
@@ -35,7 +36,7 @@ export const CustomerLayout = () => {
                   <Link to={"reservations"}>
                     <Tabs.Tab value="reservations" fw={600} px={"sm"}>
                       <Group gap={12}>
-                        <Calendar size={18} />
+                        <IconCalendarEvent size={18} />
                         Брони
                       </Group>
                     </Tabs.Tab>

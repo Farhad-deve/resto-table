@@ -1,3 +1,4 @@
+import { IconCircleCheck, IconPlayerPause, IconSearch, IconBuildingStore, IconUserExclamation, IconX } from "@tabler/icons-react";
 import { useState } from "react";
 import {
   ActionIcon,
@@ -19,7 +20,7 @@ import {
   useDisclosure,
   useMediaQuery,
 } from "@mantine/hooks";
-import { CircleCheck, Pause, Search, Store, UserRoundX, X } from "lucide-react";
+
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import {
   CreateRestaurantButton,
@@ -77,7 +78,7 @@ export const SuperAdminRestaurantsPage = () => {
       <Table.Td>
         <Group gap={10}>
           <ThemeIcon color="gray.1" c={"gray.5"} size={"lg"}>
-            <Store size={18} />
+            <IconBuildingStore size={18} />
           </ThemeIcon>
 
           <Stack gap={0}>
@@ -175,7 +176,7 @@ export const SuperAdminRestaurantsPage = () => {
               <Card withBorder h="100%">
                 <Stack gap={8}>
                   <Group gap={10}>
-                    <Store size={16} />
+                    <IconBuildingStore size={16} />
                     <Text size="xs" c={"gray"} fw={500}>
                       Всего ресторанов
                     </Text>
@@ -189,7 +190,7 @@ export const SuperAdminRestaurantsPage = () => {
               <Card withBorder h={"100%"}>
                 <Stack gap={8}>
                   <Group gap={10}>
-                    <CircleCheck size={16} color="teal" />
+                    <IconCircleCheck size={16} color="teal" />
                     <Text size="xs" c={"gray"} fw={500}>
                       Активные
                     </Text>
@@ -205,7 +206,7 @@ export const SuperAdminRestaurantsPage = () => {
               <Card withBorder h={"100%"}>
                 <Stack gap={8}>
                   <Group gap={10}>
-                    <Pause size={16} />
+                    <IconPlayerPause size={16} />
                     <Text size="xs" c={"gray"} fw={500}>
                       Неактивные
                     </Text>
@@ -223,7 +224,7 @@ export const SuperAdminRestaurantsPage = () => {
               <TextInput
                 placeholder="Название или адрес"
                 w={300}
-                leftSection={<Search size={16} />}
+                leftSection={<IconSearch size={16} />}
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -281,14 +282,14 @@ export const SuperAdminRestaurantsPage = () => {
                     setSelectedRestaurantId(null);
                   }}
                   isContentLoading={isRestaurantsPending}
-                  emptyStateIcon={<Store color="gray" size={20} />}
+                  emptyStateIcon={<IconBuildingStore color="gray" size={20} />}
                   emptyStateText="Ничего не найдено"
                 />
               </Grid.Col>
 
               <Grid.Col span={{ base: 12, lg: 3.5 }}>
                 <DetailDrawer
-                  EmptyStateIcon={Store}
+                  EmptyStateIcon={IconBuildingStore}
                   emptyStateText="Выберите ресторан, чтобы увидеть детали и администратора"
                   isDrawerOpen={drawerOpened}
                   drawerTitle="Ресторан"
@@ -310,7 +311,7 @@ export const SuperAdminRestaurantsPage = () => {
                             variant="transparent"
                             c="gray.5"
                           >
-                            <Store size={20} />
+                            <IconBuildingStore size={20} />
                           </ThemeIcon>
 
                           {isLgScreen && (
@@ -324,7 +325,7 @@ export const SuperAdminRestaurantsPage = () => {
                                 setSelectedRestaurantId(null);
                               }}
                             >
-                              <X size={16} />
+                              <IconX size={16} />
                             </ActionIcon>
                           )}
                         </Group>
@@ -431,7 +432,7 @@ export const SuperAdminRestaurantsPage = () => {
                               borderColor: "#ffa8a8",
                             }}
                           >
-                            <UserRoundX size={15} />
+                            <IconUserExclamation size={15} />
                           </Avatar>
 
                           <Stack gap={0}>

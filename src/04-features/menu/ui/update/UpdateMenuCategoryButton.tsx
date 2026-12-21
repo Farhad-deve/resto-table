@@ -1,8 +1,9 @@
+import { IconPencil } from "@tabler/icons-react";
 import { useUpdateMenuCategory, type MenuCategory } from "@/05-entities/menu";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Pencil } from "lucide-react";
+
 import { UpdateMenuCategoryForm } from "./UpdateMenuCategoryForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { toast } from "react-toastify";
@@ -38,7 +39,7 @@ export const UpdateMenuCategoryButton = ({
         variant="outline"
         bg="white"
         color="gray.7"
-        leftSection={<Pencil size={14} />}
+        leftSection={<IconPencil size={14} />}
         size="xs"
         onClick={openUpdateModal}
         loading={isUpdatePending}

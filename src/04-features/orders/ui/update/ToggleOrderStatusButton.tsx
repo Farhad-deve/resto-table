@@ -1,6 +1,7 @@
+import { IconReceipt, IconRefresh } from "@tabler/icons-react";
 import { useSetOrderStatus, type Order } from "@/05-entities/orders";
 import { Button } from "@mantine/core";
-import { Receipt, RefreshCcw } from "lucide-react";
+
 import { toast } from "react-toastify";
 
 interface ToggleOrderStatusButtonProps {
@@ -19,7 +20,7 @@ export const ToggleOrderStatusButton = ({
       {order.status === "open" ? (
         <Button
           loading={isTogglePending}
-          leftSection={<Receipt size={16} />}
+          leftSection={<IconReceipt size={16} />}
           onClick={() => {
             toggleOrder({ id: order.id, data: "closed" }, {
               onSuccess: () => {
@@ -37,7 +38,7 @@ export const ToggleOrderStatusButton = ({
           loading={isTogglePending}
           c="gray.7"
           color="gray"
-          leftSection={<RefreshCcw size={16} />}
+          leftSection={<IconRefresh size={16} />}
           onClick={() => {
             toggleOrder({ id: order.id, data: "open" }, {
               onSuccess: () => {

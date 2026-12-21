@@ -1,9 +1,10 @@
+import { IconCheck, IconCircleCheck } from "@tabler/icons-react";
 import {
   useSetReservationStatus,
   type Reservation,
 } from "@/05-entities/reservations";
 import { Button } from "@mantine/core";
-import { Check, CircleCheckBig } from "lucide-react";
+
 import { toast } from "react-toastify";
 
 interface ToggleResStatusButtonProps {
@@ -23,7 +24,7 @@ export const ToggleResStatusButton = ({
       {reservation.status === "pending" ? (
         <Button
           color="teal.7"
-          leftSection={<Check size={16} />}
+          leftSection={<IconCheck size={16} />}
           loading={isTogglePending}
           onClick={() => {
             toggleStatus(
@@ -45,7 +46,7 @@ export const ToggleResStatusButton = ({
           loading={isTogglePending}
           c="teal.9"
           bg="teal.1"
-          leftSection={<CircleCheckBig size={16} />}
+          leftSection={<IconCircleCheck size={16} />}
           onClick={() => {
             toggleStatus(
               { id: reservation.id, data: "completed" },

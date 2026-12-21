@@ -1,7 +1,8 @@
+import { IconPencil } from "@tabler/icons-react";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Pencil } from "lucide-react";
+
 import { UpdateIngredientForm } from "./UpdateIngredientForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import {
@@ -39,7 +40,7 @@ export const UpdateIngredientButton = ({
     <>
       <Button
         size="xs"
-        leftSection={<Pencil size={16} />}
+        leftSection={<IconPencil size={16} />}
         variant="outline"
         color="gray"
         c="gray.7"

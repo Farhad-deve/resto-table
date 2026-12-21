@@ -1,8 +1,9 @@
+import { IconPlus } from "@tabler/icons-react";
 import { useCreateMenuDish } from "@/05-entities/menu";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Plus } from "lucide-react";
+
 import { CreateMenuDishForm } from "./CreateMenuDishForm";
 import { useMyRestaurantId } from "@/05-entities/user";
 import { useAllIngredients } from "@/05-entities/ingredients";
@@ -40,7 +41,7 @@ export const CreateMenuDishButton = ({
       <Button
         onClick={openCreateModal}
         color="teal.8"
-        leftSection={<Plus size={16} />}
+        leftSection={<IconPlus size={16} />}
       >
         Добавить блюдо
       </Button>

@@ -1,5 +1,6 @@
+import { IconX } from "@tabler/icons-react";
 import { ActionIcon, Button, Group, Modal, Stack, Text } from "@mantine/core";
-import { X } from "lucide-react";
+
 
 interface ConfirmModalProps {
   title: string;
@@ -44,7 +45,7 @@ export const ConfirmModal = ({
             onClick={closeModal}
             disabled={isConfirmLoading}
           >
-            <X size={20} />
+            <IconX size={20} />
           </ActionIcon>
         </Group>
 

@@ -1,3 +1,4 @@
+import { IconBan } from "@tabler/icons-react";
 import {
   Badge,
   Card,
@@ -7,7 +8,7 @@ import {
   Text,
 } from "@mantine/core";
 import type { MenuDish } from "../model/types";
-import { Ban } from "lucide-react";
+
 import { formatPrice } from "@/06-shared/utils";
 import type { ReactNode } from "react";
 
@@ -33,7 +34,7 @@ export const DishCard = ({ dish, deleteMenuDishButton, updateMenuDishButton, isS
 
             {!dish.is_available && (
               <Badge
-                leftSection={<Ban size={10} color="red" />}
+                leftSection={<IconBan size={10} color="red" />}
                 tt="capitalize"
                 size="xs"
                 c="red"

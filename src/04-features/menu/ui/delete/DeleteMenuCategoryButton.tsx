@@ -1,8 +1,9 @@
+import { IconTrash } from "@tabler/icons-react";
 import { useDeleteMenuCategory, type MenuCategory } from "@/05-entities/menu";
 import { ConfirmModal } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Trash } from "lucide-react";
+
 import { toast } from "react-toastify";
 
 interface DeleteMenuCategoryButtonProps {
@@ -34,7 +35,7 @@ export const DeleteMenuCategoryButton = ({
         loading={isDeletePending}
         color="red"
         onClick={openConfirmModal}
-        leftSection={<Trash size={14} />}
+        leftSection={<IconTrash size={14} />}
         size="xs"
       >
         Удалить
