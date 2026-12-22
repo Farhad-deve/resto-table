@@ -19,3 +19,8 @@ html {
   scrollbar-color: #cdcdcd #f8f9fa;
   scrollbar-width: thin;
 }
+
+.app-input:focus,
+.app-input:focus-within {
+  box-shadow: 0 0 0 3px #12b88634;
+}
