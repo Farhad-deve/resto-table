@@ -25,10 +25,11 @@ export const useIngredients = (id: number, params?: IngredientParams) => {
   });
 };
 
-export const useAllIngredients = (id: number) => {
+export const useAllIngredients = (id: number | undefined, enabled = true) => {
   return useQuery({
     queryKey: ["allIngredients", id],
-    queryFn: () => getAllIngredientsRequest(id),
+    enabled: enabled && id !== undefined,
+    queryFn: () => getAllIngredientsRequest(id as number),
   });
 };
 

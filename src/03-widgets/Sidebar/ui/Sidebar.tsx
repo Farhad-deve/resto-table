@@ -15,7 +15,7 @@ import {
 } from "../config/LinksData";
 import { SidebarLink } from "./SidebarLink";
 import { LogoutButton } from "@/04-features/auth";
-import { useMe, useMyRestaurantId } from "@/05-entities/user";
+import { useMe } from "@/05-entities/user";
 import { ProfileButton } from "@/06-shared/ui";
 import { useSuperAStats } from "@/05-entities/restaurant";
 import { useDisclosure } from "@mantine/hooks";
@@ -31,15 +31,16 @@ interface SidebarProps {
 
 export const Sidebar = ({ collapsed, onSLinkClick }: SidebarProps) => {
   const { data: user } = useMe();
-  const restId = useMyRestaurantId();
   const runInSuperA = user?.role === "superadmin";
   const runInRestAdmin = user?.role === "restaurant_admin";
+  const runInStorage = user?.role === "storekeeper";
+  const restId = user?.restaurant?.id;
   const { data: stats } = useSuperAStats(runInSuperA);
   const { data: restAdminStats } = useRestAdminStats(
     restId,
     runInRestAdmin,
   );
-  const { data: allIngredients } = useAllIngredients(restId);
+  const { data: allIngredients } = useAllIngredients(restId, runInStorage);
   const [
     changeModalOpened,
     { open: openChangeModal, close: closeChangeModal },
