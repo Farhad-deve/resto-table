@@ -1,4 +1,3 @@
-import { IconPencil } from "@tabler/icons-react";
 import { useAllIngredients } from "@/05-entities/ingredients";
 import {
   useMenuDish,
@@ -10,7 +9,7 @@ import { useMyRestaurantId } from "@/05-entities/user";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button, Center, Loader } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-
+import { IconPencil } from "@tabler/icons-react";
 import { UpdateMenuDishForm } from "./UpdateMenuDishForm";
 import { getErrorMessage } from "@/06-shared/utils";
 import { toast } from "react-toastify";
@@ -29,16 +28,14 @@ export const UpdateMenuDishButton = ({ dish }: UpdateMenuDishButtonProps) => {
     dish.id,
     updateModalOpened,
   );
-  const { data: menuDishRecipeItems, isPending: isMenuDishRecipeItemsPending } =
-    useMenuDishRecipeItems(dish.id, updateModalOpened);
-  const { data: allIngredients, isPending: isAllIngredientsPending } =
-    useAllIngredients(restId);
+  const { data: menuDishRecipeItems, isPending: isMenuDishRecipeItemsPending } = useMenuDishRecipeItems(dish.id, updateModalOpened);
+  const { data: allIngredients, isPending: isAllIngredientsPending } = useAllIngredients(restId);
   const {
     mutate: updateMenuDish,
     isPending: isUpdatePending,
     isError: isUpdateError,
     error: updateError,
-    reset: resetUpdate
+    reset: resetUpdate,
   } = useUpdateMenuDish();
 
   const isAnyRequestPending =
@@ -91,12 +88,16 @@ export const UpdateMenuDishButton = ({ dish }: UpdateMenuDishButtonProps) => {
                 />
               }
               onFormSubmit={(data) => {
-                updateMenuDish({ dishId: menuDish.id, data: data }, {
-                  onSuccess: () => {
-                    handleClose();
-                    toast.success("Блюдо обновлено");
-                  }
-                })
+                const description = data.description?.trim()
+                updateMenuDish(
+                  { dishId: dish.id, data: {...data, description: description ? description : null} },
+                  {
+                    onSuccess: () => {
+                      handleClose();
+                      toast.success("Блюдо обновлено");
+                    },
+                  },
+                );
               }}
             />
           ) : null

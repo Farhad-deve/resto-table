@@ -57,7 +57,7 @@ export interface CreateMenuDish {
 export interface UpdateMenuDish {
   name: string;
   price: string;
-  description?: string;
+  description?: string | null;
 }
 
 export interface ToggleAvailability {
