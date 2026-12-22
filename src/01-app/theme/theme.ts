@@ -1,4 +1,4 @@
-import { createTheme } from "@mantine/core";
+import { createTheme, Input, Select } from "@mantine/core";
 
 export const theme = createTheme({
     primaryColor: "teal",
@@ -17,5 +17,17 @@ export const theme = createTheme({
         md: "12px",
         lg: "16px",
     },
-    defaultRadius: "sm"
+    defaultRadius: "sm",
+    components: {
+    Input: Input.extend({
+      classNames: { input: "app-input" }
+    }),
+    Select: Select.extend({
+      defaultProps: {
+        comboboxProps: {
+          shadow: "lg"
+        }
+      }
+    })
+  },
 })
