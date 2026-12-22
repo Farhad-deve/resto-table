@@ -176,9 +176,9 @@ export const AdminTablesPage = () => {
 
             <Tabs
               color="white"
-              bg={"gray.1"}
+              bg="gray.1"
               p={4}
-              bdrs={"sm"}
+              bdrs="sm"
               variant="pills"
               value={activeTab}
               onChange={(tab) => {

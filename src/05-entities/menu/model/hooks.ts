@@ -60,7 +60,8 @@ export const useUpdateMenuDish = () => {
   return useMutation({
     mutationFn: ({ dishId, data }: { dishId: number; data: UpdateMenuDish }) => updateMenuDishRequest(dishId, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["menu"] })
+      queryClient.invalidateQueries({ queryKey: ["menu"] });
+      queryClient.invalidateQueries({ queryKey: ["menuDishRecipeItems"] });
     }
   });
 };
@@ -91,7 +92,8 @@ export const useDeleteMenuDish = () => {
   return useMutation({
     mutationFn: (id: number) => deleteMenuDishRequest(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["menu"] })
+      queryClient.invalidateQueries({ queryKey: ["menu"] });
+      queryClient.invalidateQueries({ queryKey: ["restAdminStats"] })
     }
   });
 };

@@ -49,7 +49,7 @@ export interface CreateMenuDishRecipeItem {
 export interface CreateMenuDish {
   name: string;
   price: string;
-  description?: string;
+  description?: string | null;
   is_available?: boolean;
   recipe_items: CreateMenuDishRecipeItem[];
 }

@@ -46,8 +46,7 @@ export const useCreateIngredient = (id: number) => {
 export const useUpdateIngredient = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateIngredient }) =>
-      updateIngredientRequest(id, data),
+    mutationFn: ({ id, data }: { id: number; data: UpdateIngredient }) => updateIngredientRequest(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["allIngredients"] });
     },

@@ -1,9 +1,8 @@
-import { IconPlus } from "@tabler/icons-react";
 import { useCreateMenuDish } from "@/05-entities/menu";
 import { ChangeModal, ModalFooter } from "@/06-shared/ui";
 import { Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-
+import { IconPlus } from "@tabler/icons-react";
 import { CreateMenuDishForm } from "./CreateMenuDishForm";
 import { useMyRestaurantId } from "@/05-entities/user";
 import { useAllIngredients } from "@/05-entities/ingredients";
@@ -42,6 +41,7 @@ export const CreateMenuDishButton = ({
         onClick={openCreateModal}
         color="teal.8"
         leftSection={<IconPlus size={16} />}
+        loading={isCreatePending}
       >
         Добавить блюдо
       </Button>
@@ -51,8 +51,7 @@ export const CreateMenuDishButton = ({
         opened={createModalOpened}
         title="Новое блюдо"
         modalSize="lg"
-        content={
-          allIngredients && (
+        content={allIngredients && (
             <CreateMenuDishForm
               allIngredients={allIngredients}
               isAllIngredientsPending={isAllIngredientsPending}
@@ -66,12 +65,16 @@ export const CreateMenuDishButton = ({
                 />
               }
               onFormSubmit={(data) => {
-                createMenuDish(data, {
-                  onSuccess: () => {
-                    handleClose();
-                    toast.success(`Блюдо «${data.name}» добавлено`);
+                const description = data.description?.trim();
+                createMenuDish(
+                  { ...data, description: description ? description : null },
+                  {
+                    onSuccess: () => {
+                      handleClose();
+                      toast.success(`Блюдо «${data.name}» добавлено`);
+                    },
                   },
-                });
+                );
               }}
             />
           )

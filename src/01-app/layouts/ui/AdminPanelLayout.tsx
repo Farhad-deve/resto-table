@@ -8,14 +8,14 @@ import { BreadCrumbHeader } from "@/03-widgets/Header";
 
 export const AdminPanelLayout = () => {
   const [sidebarOpened, { open: openSidebar, close: closeSidebar }] = useDisclosure();
-  const [collapsed, { close, open }] = useDisclosure();
+  const [collapsed, { close: collapseSidebar, open: doNotCollapseSidebar }] = useDisclosure();
   const collapseOnSm = useMediaQuery("(min-width: 769px)");
   const doNotCollapseOnMobile = useMediaQuery("(min-width: 576px)");
 
   // If breakpoint reaches 768px, sidebar collapses.
   // If it is bigger than 768px, it opens.
   useEffect(() => {
-    collapseOnSm ? close() : open();
+    collapseOnSm ? collapseSidebar() : doNotCollapseSidebar();
   }, [collapseOnSm]);
 
   return (
