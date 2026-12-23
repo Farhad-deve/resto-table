@@ -212,7 +212,7 @@ export const StorageReviewPage = () => {
                   </Stack>
 
                   {lowIngredients.length > 0 && (
-                    <Button onClick={() => navigate("/storage/remains")} size="xs" color="teal.8" leftSection={<IconArrowDownToArc size={14} />}>
+                    <Button onClick={() => navigate("/storage/stock-in?prefill=needed")} size="xs" color="teal.8" leftSection={<IconArrowDownToArc size={14} />}>
                       Всё в приход
                     </Button>
                   )}
@@ -288,7 +288,7 @@ export const StorageReviewPage = () => {
                     Последние операции
                   </Text>
                   
-                  <Button variant="transparent" onClick={() => navigate("/storage/remains")} size="xs" color="teal.8">
+                  <Button variant="transparent" onClick={() => navigate("/storage/remains?tab=transactions")} size="xs" color="teal.8">
                     Вся история
                   </Button>
                 </Group>

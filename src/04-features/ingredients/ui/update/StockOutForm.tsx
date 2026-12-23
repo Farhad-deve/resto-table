@@ -4,7 +4,7 @@ import { Stack, Tabs, TextInput } from "@mantine/core";
 import { type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import {
-  ingredientStockOutSchema,
+  createIngredientStockOutSchema,
   type IngredientStockOutFormData,
 } from "../../model/schemas";
 import type { Ingredient } from "@/05-entities/ingredients";
@@ -33,7 +33,7 @@ export const StockOutForm = ({
     setValue,
     watch,
   } = useForm<IngredientStockOutFormData>({
-    resolver: zodResolver(ingredientStockOutSchema),
+    resolver: zodResolver(createIngredientStockOutSchema(ingredient.current_stock, ingredient.unit)),
     defaultValues: {
       quantity: "",
       reason: "Порча",

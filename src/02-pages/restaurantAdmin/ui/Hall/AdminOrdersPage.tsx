@@ -14,7 +14,6 @@ import {
   Tabs,
   Text,
 } from "@mantine/core";
-
 import { useState } from "react";
 import { OrdersTableHeaderData } from "../../config/TablesData";
 import {

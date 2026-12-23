@@ -46,13 +46,16 @@ import {
 } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { IngredientsTableHeaderData } from "../config/TablesData";
+import { useSearchParams } from "react-router";
 
 type IngredientTabs = "all" | StockStatus;
 type PageTabs = "stock" | "transactions";
 
 export const StorageRemainsPage = () => {
+  const [searchParams] = useSearchParams();
+  const shouldSwitch = searchParams.get("tab") === "transactions";
   const [activeTab, setActiveTab] = useState<IngredientTabs>("all");
-  const [activePageTab, setActivePagTab] = useState<PageTabs>("stock");
+  const [activePageTab, setActivePageTab] = useState<PageTabs>(() => shouldSwitch ? "transactions" : "stock");
   const [stockPage, setStockPage] = useState(1);
   const [transactionPage, setTransactionPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -373,7 +376,7 @@ export const StorageRemainsPage = () => {
             variant="pills"
             value={activePageTab}
             onChange={(tab) => {
-              setActivePagTab(tab as PageTabs);
+              setActivePageTab(tab as PageTabs);
               closeDrawer();
               setTransactionPage(1);
               setStockPage(1);

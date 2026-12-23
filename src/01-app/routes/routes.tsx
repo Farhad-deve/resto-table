@@ -160,7 +160,7 @@ export const router = createBrowserRouter([
                 handle: { category: "Склад", breadcrumb: "Остатки" } satisfies RouteHandle,
               },
               {
-                path: "income",
+                path: "stock-in",
                 element: <StorageStockInPage />,
                 handle: { category: "Склад", breadcrumb: "Приход" } satisfies RouteHandle,
               },

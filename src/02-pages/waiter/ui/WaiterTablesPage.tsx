@@ -1,6 +1,5 @@
 import { TableCard, useTables } from "@/05-entities/tables";
 import { useMyRestaurantId } from "@/05-entities/user";
-import { getCurrentTime, getTodayDate } from "@/06-shared/utils";
 import {
   Badge,
   ColorSwatch,
@@ -16,14 +15,15 @@ import { IconBellRinging } from "@tabler/icons-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
+type TablesTabs = "free" | "occupied" | "reserved" | "all";
+
 export const WaiterTablesPage = () => {
+  const [activeTab, setActiveTab] = useState<TablesTabs>("all");
   const [tablesPage, setTablesPage] = useState(1);
   const navigate = useNavigate();
   const restId = useMyRestaurantId();
   const { data: tables, isPending: isTablesPending } = useTables(restId, {
     page: tablesPage,
-    date: getTodayDate(),
-    time: getCurrentTime()
   });
 
   return (

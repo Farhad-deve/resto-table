@@ -54,8 +54,7 @@ export const AdminReservationsPage = () => {
     if (tab === "today") return { date: getTodayDate() };
     return { status: statusByTab[tab] };
   };
-  const { data: reservations, isPending: isReservationsPending } =
-    useReservations({ ...getResFilters(activeTab), page: page });
+  const { data: reservations, isPending: isReservationsPending } = useReservations({ ...getResFilters(activeTab), page: page });
 
   const selectedReservation = reservations?.results.find(
     (res) => res.id === selectedResId,
@@ -67,6 +66,7 @@ export const AdminReservationsPage = () => {
       className={`cursor-pointer border-b! border-b-gray-200! 
         ${res.status === "completed" ? "opacity-50" : ""}
         ${res.status === "cancelled" ? "opacity-50" : ""}
+        ${res.status === "expired" ? "opacity-50" : ""}
         ${selectedReservation?.id === res.id ? "bg-teal-50!" : ""}
       `}
       onClick={() => {

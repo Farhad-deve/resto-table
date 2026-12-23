@@ -15,7 +15,6 @@ import {
 } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { useState } from "react";
-
 import { SkeletonLoading } from "@/03-widgets/SkeletonLoading";
 import {
   CreateTableButton,
@@ -61,6 +60,7 @@ export const AdminTablesPage = () => {
   const { data: tables, isPending: isTablesPending } = useTables(restId, {
     page: page,
     status: isActiveByTab[activeTab],
+    page_size: 12,
   });
   const { data: onlyReservedTables, isPending: isOnlyReservedPending } = useTables(restId, { status: "reserved" });
   const { data: reservations, isPending: isReservationsPending } =

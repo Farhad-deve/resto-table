@@ -19,5 +19,5 @@ export const RestaurantAdminLinks = [
 export const StoreKeeperLinks = [
   { id: 1, label: "Обзор", path: "/storage/review", icon: IconLayoutDashboard },
   { id: 2, label: "Остатки", path: "/storage/remains", icon: IconBuildingWarehouse },
-  { id: 3, label: "Приход", path: "/storage/income", icon: IconArrowDownToArc },
+  { id: 3, label: "Приход", path: "/storage/stock-in", icon: IconArrowDownToArc },
 ];

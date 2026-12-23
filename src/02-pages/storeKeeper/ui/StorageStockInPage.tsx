@@ -1,4 +1,4 @@
-import { formatStock, useAllIngredients, useIngredientStockInMany, type Ingredient } from "@/05-entities/ingredients";
+import { formatStock, getIngredientsStockStatus, getSuggestedQuantity, useAllIngredients, useIngredientStockInMany, type Ingredient } from "@/05-entities/ingredients";
 import { useMyRestaurantId } from "@/05-entities/user";
 import { getErrorMessage, sanitizeDecimalInput } from "@/06-shared/utils";
 import {
@@ -15,7 +15,8 @@ import {
 } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconCheck, IconPlus, IconSearch, IconX } from "@tabler/icons-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
 import { toast } from "react-toastify";
 
 interface StockInItem extends Ingredient {
@@ -36,6 +37,31 @@ export const StorageStockInPage = () => {
     mutate: stockInMany,
     isPending: isStockInManyPending,
   } = useIngredientStockInMany();
+  const [searchParams] = useSearchParams();
+  const shouldPrefill = searchParams.get("prefill") === "needed";
+  const didPrefill = useRef(false);
+
+  useEffect(() => {
+    if (!shouldPrefill || didPrefill.current || !allIngredients) return;
+
+    didPrefill.current = true;
+
+    const prefilled = allIngredients
+      .filter((i) => ["low", "out"].includes(getIngredientsStockStatus(i)))
+      .map((i) => {
+        const quantity = getSuggestedQuantity(i);
+        return Number(quantity) > 0
+          ? {
+              ...i,
+              quantity,
+              becomes: String(Number(i.current_stock) + Number(quantity)),
+            }
+          : null;
+      })
+      .filter((i): i is NonNullable<typeof i> => i !== null);
+
+      setAddedItems(prefilled);
+  }, [shouldPrefill, allIngredients]);
 
   const addedIngredients = new Set(addedItems.map((i) => i.id));
 

@@ -35,7 +35,7 @@ export const CreateTableForm = ({
           <Group>
             <TextInput
               inputMode="numeric"
-              placeholder="авто"
+              placeholder="Номер"
               label="Номер"
               {...register("number")}
               error={errors.number?.message}
