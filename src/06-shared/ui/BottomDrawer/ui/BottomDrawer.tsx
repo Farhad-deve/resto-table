@@ -4,8 +4,8 @@ import { useRef, useState, type ReactNode } from "react";
 interface BottomDrawerProps {
   drawerOpened: boolean;
   onDrawerClose: () => void;
-  content: ReactNode;
-  actions: ReactNode;
+  content?: ReactNode;
+  actions?: ReactNode;
 }
 
 export const BottomDrawer = ({

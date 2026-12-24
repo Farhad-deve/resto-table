@@ -186,7 +186,7 @@ export const router = createBrowserRouter([
                 element: <WaiterTablesPage />
               },
               {
-                path: "tables/:id",
+                path: "order/:id",
                 element: <WaiterOneTablePage />
               }
             ]

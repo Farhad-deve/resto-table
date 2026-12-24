@@ -1,5 +1,5 @@
 import { CreateOrderButton } from "@/04-features/orders";
-import { useOrders, type OrderItem } from "@/05-entities/orders";
+import { useAllOpenOrders, type Order, type OrderItem } from "@/05-entities/orders";
 import {
   getNextReservationByTable,
   useReservations,
@@ -9,7 +9,7 @@ import {
   TableCard,
   useTables,
 } from "@/05-entities/tables";
-import { useMyRestaurantId } from "@/05-entities/user";
+import { useMe, useMyRestaurantId } from "@/05-entities/user";
 import { BottomDrawer } from "@/06-shared/ui";
 import {
   calculatePageItems,
@@ -34,7 +34,7 @@ import {
   Title,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { IconBellRinging } from "@tabler/icons-react";
+import { IconBellRinging, IconCalendarEvent } from "@tabler/icons-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -48,18 +48,14 @@ export const WaiterTablesPage = () => {
   const [drawerOpened, { open: openDrawer, close: closeDrawer }] =
     useDisclosure();
 
+  const { data: user } = useMe();
   const restId = useMyRestaurantId();
   const { data: tables, isPending: isTablesPending } = useTables(restId, {
     page: tablesPage,
   });
-  const { data: openOrders, isPending: isOpenOrdersPending } = useOrders(
-    restId,
-    { status: "open" },
-  );
-  const { data: onlyReservedTables, isPending: isOnlyReservedPending } =
-    useTables(restId, { status: "reserved" });
-  const { data: reservations, isPending: isReservationsPending } =
-    useReservations({ date: getTodayDate() });
+  const { data: allOpenOrders, isPending: isOpenOrdersPending } = useAllOpenOrders(restId);
+  const { data: onlyReservedTables, isPending: isOnlyReservedPending } = useTables(restId, { status: "reserved" });
+  const { data: reservations, isPending: isReservationsPending } = useReservations({ date: getTodayDate() });
 
   const isAnyRequestPending =
     isTablesPending ||
@@ -70,6 +66,8 @@ export const WaiterTablesPage = () => {
   const openOrder: Record<
     number,
     | {
+        id: number;
+        waiterId: number;
         waiterName: string;
         elapsedTime: string;
         totalOrderPrice: string;
@@ -78,9 +76,11 @@ export const WaiterTablesPage = () => {
       }
     | undefined
   > = Object.fromEntries(
-    openOrders?.results.map((order) => [
+    allOpenOrders?.map((order) => [
       order.table,
       {
+        id: order.id,
+        waiterId: order.waiter,
         waiterName: order.waiter_name,
         elapsedTime: formatToElapsedTime(order.created_at),
         totalOrderPrice: formatPrice(Number(order.total_order_price)),
@@ -100,7 +100,14 @@ export const WaiterTablesPage = () => {
   const selectedTable = tables?.results.find(
     (table) => table.id === selectedTableId,
   );
+  const isSelectedTableReserved = selectedTable && reservedTableIds.has(selectedTable?.id)
   // const openOrderInSelectedTable = openOrder[selectedTableId ?? 0];
+  const nextReservationInSelectedTable = selectedTable && nextReservationByTable[selectedTable?.id];
+  const ordersWithReadyDishes = (allOpenOrders ?? []).filter((order) =>
+    order.order_items.some((item) => item.status === "ready"),
+  );
+
+  const readyDishesCount = (order: Order) => order.order_items.filter((item) => item.status === "ready").length;
 
   const { TotalPages, fromItemsIndex, toItemsIndex } = calculatePageItems(
     tablesPage,
@@ -125,29 +132,34 @@ export const WaiterTablesPage = () => {
           </Text>
         </Group>
 
-        <ScrollArea.Autosize scrollbars="x" scrollbarSize={3}>
-          <Group wrap="nowrap" gap="sm">
-            <Group
-              onClick={() => navigate("/waiter/tables/1")}
-              miw={95}
-              justify="center"
-              c="white"
-              bdrs="sm"
-              bg="#ffffff38"
-              p="xs"
-              align="center"
-              gap={8}
-              className="cursor-pointer"
-            >
-              <Text size="sm" fw={600}>
-                Стол 1
-              </Text>
-              <Badge bg="white" c="teal.8" size="sm">
-                3
-              </Badge>
+        {ordersWithReadyDishes.length > 0 && (
+          <ScrollArea.Autosize scrollbars="x" scrollbarSize={3}>
+            <Group wrap="nowrap" gap="sm">
+              {ordersWithReadyDishes.map((o) => (
+                <Group
+                  onClick={() => navigate(`/waiter/order/${o.id}`)}
+                  key={o.id}
+                  miw={95}
+                  justify="center"
+                  c="white"
+                  bdrs="sm"
+                  bg="#ffffff38"
+                  p="xs"
+                  align="center"
+                  gap={8}
+                  className="cursor-pointer"
+                >
+                  <Text size="sm" fw={600}>
+                    Стол {o.table_number}
+                  </Text>
+                  <Badge bg="white" c="teal.8" size="sm">
+                    {readyDishesCount(o)}
+                  </Badge>
+                </Group>
+              ))}
             </Group>
-          </Group>
-        </ScrollArea.Autosize>
+          </ScrollArea.Autosize>
+        )}
       </Group>
 
       <Group justify="space-between">
@@ -210,7 +222,7 @@ export const WaiterTablesPage = () => {
             miw={300}
             justify="space-between"
             p="md"
-            className="border border-gray-200 bg-white rounded shadow-md"
+            className="border border-gray-200 bg-white rounded-2xl shadow-md"
           >
             <Text size="xs" c={"gray"}>
               <span>{fromItemsIndex}</span>-<span>{toItemsIndex}</span> из{" "}
@@ -318,13 +330,23 @@ export const WaiterTablesPage = () => {
           <>
             {tables?.results.map((table) => {
               const order = openOrder[table.id];
+              const isMyOrder = order && order.waiterId === user?.id;
               const isReservedTable = reservedTableIds.has(table.id);
               const nextReservation = nextReservationByTable[table.id];
               return (
-                <Grid.Col span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}>
+                <Grid.Col
+                  key={table.id}
+                  span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+                >
                   <Box
                     onClick={() => {
-                      (openDrawer(), setSelectedTableId(table.id));
+                      if (isMyOrder) {
+                        navigate(`/waiter/order/${order.id}`);
+                        return;
+                      }
+
+                      openDrawer();
+                      setSelectedTableId(table.id);
                     }}
                   >
                     <TableCard
@@ -332,7 +354,8 @@ export const WaiterTablesPage = () => {
                       elapsedTime={order?.elapsedTime}
                       totalPrice={order?.totalOrderPrice}
                       readyDishesNumber={
-                        order?.orderItems.filter((o) => o.status === "ready").length
+                        order?.orderItems.filter((o) => o.status === "ready")
+                          .length
                       }
                       orderItemsLength={order?.orderItems.length}
                       guestsCount={nextReservation?.guests_count}
@@ -353,12 +376,18 @@ export const WaiterTablesPage = () => {
               }}
               content={
                 selectedTable && (
-                  <Stack gap={0}>
+                  <Stack gap={5}>
                     <Title>Открыть стол {selectedTable?.number}</Title>
                     <Text c="gray" size="sm">
                       до {selectedTable?.seats}{" "}
                       {formatTableSeatsName(selectedTable?.seats)}
                     </Text>
+                    {nextReservationInSelectedTable && (
+                      <Group gap={10} bdrs="md" p="sm" bg="#f3f0ff">
+                        <IconCalendarEvent size={16} color="#6741d9" />
+                        <Text c="#6741d9" size="xs" fw={600}>Бронь на {nextReservationInSelectedTable.reservation_time.slice(0, 5)} · {nextReservationInSelectedTable.client.first_name} {nextReservationInSelectedTable.client.last_name} · {nextReservationInSelectedTable.guests_count} гост.</Text>
+                      </Group>
+                    )}
                   </Stack>
                 )
               }

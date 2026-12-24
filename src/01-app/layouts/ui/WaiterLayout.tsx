@@ -1,12 +1,13 @@
-import { IconArrowLeft, IconCalendarEvent } from "@tabler/icons-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 import { Header } from "@/03-widgets/Header";
-import { ActionIcon, AppShell, Button, Group, Text } from "@mantine/core";
+import { ActionIcon, AppShell, Group, Text } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { Outlet, useMatch } from "react-router";
+import { TodayReservationsButton } from "@/05-entities/reservations";
 
 export const WaiterLayout = () => {
   const [opened] = useDisclosure();
-  const isTableDetails = Boolean(useMatch("/waiter/tables/:id"));
+  const isTableDetails = Boolean(useMatch("/waiter/order/:id"));
   const isSmScreen = useMediaQuery("(min-width: 768px)");
 
   return (
@@ -46,22 +47,7 @@ export const WaiterLayout = () => {
                   Столы
                 </Text>
               }
-              tabs={
-                isSmScreen ? (
-                  <Button variant="outline" bdrs="sm" color="#dee2e6" c="dark" px="sm">
-                    <Group gap={7} align="center">
-                      <IconCalendarEvent size={18} />
-                      <Text size="sm" fw={500}>
-                        Брони сегодня
-                      </Text>
-                    </Group>
-                  </Button>
-                ) : (
-                  <ActionIcon variant="outline" bdrs="sm" color="#dee2e6" c="dark" size="lg" aria-label="Брони сегодня">
-                    <IconCalendarEvent size={16} />
-                  </ActionIcon>
-                )
-              }
+              tabs={<TodayReservationsButton iconButton={!isSmScreen} />}
             />
           </Group>
         )}

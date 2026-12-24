@@ -21,7 +21,7 @@ export const CreateOrderButton = ({ table }: CreateOrderButtonProps) => {
       onClick={() => {
         createOrder({ table: table.id }, {
           onSuccess: (createdOrder) => {
-            navigate(`/waiter/tables/${createdOrder.id}`)
+            navigate(`/waiter/order/${createdOrder.id}`)
           }
         })
       }}

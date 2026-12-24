@@ -13,6 +13,21 @@ export const getOrdersRequest = async (
   return res.data;
 };
 
+export const getAllOpenOrdersRequest = async (restId: number): Promise<Order[]> => {
+  let allOpenOrders: Order[] = [];
+  let page = 1;
+
+  while (true) {
+    const res = await getOrdersRequest(restId, { page: page, status: "open" });
+    allOpenOrders.push(...res.results);
+
+    if (!res.next) break;
+    page += 1
+  }
+
+  return allOpenOrders;
+};
+
 export const createOrderRequest = async (restId: number, data: CreateOrder): Promise<Order> => {
   const res = await baseApi.post<Order>(`/restaurants/${restId}/orders`, data);
   return res.data;

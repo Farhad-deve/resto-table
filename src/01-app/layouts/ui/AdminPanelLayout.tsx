@@ -18,6 +18,14 @@ export const AdminPanelLayout = () => {
     collapseOnSm ? collapseSidebar() : doNotCollapseSidebar();
   }, [collapseOnSm]);
 
+  useEffect(() => {
+    if (!sidebarOpened) return;
+    
+    const handleScroll = () => closeSidebar();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [sidebarOpened, closeSidebar]);
+
   return (
     <>
       <AppShell

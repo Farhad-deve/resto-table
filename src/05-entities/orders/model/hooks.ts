@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createOrderRequest,
   deleteOrderRequest,
+  getAllOpenOrdersRequest,
   getOrdersRequest,
   setOrderStatusRequest,
   updateOrderRequest,
@@ -12,6 +13,13 @@ export const useOrders = (id: number, orderParams?: OrderParams) => {
   return useQuery({
     queryKey: ["orders", id, orderParams],
     queryFn: () => getOrdersRequest(id, orderParams),
+  });
+};
+
+export const useAllOpenOrders = (restId: number) => {
+  return useQuery({
+    queryKey: ["orders", "allOpenOrders", restId],
+    queryFn: () => getAllOpenOrdersRequest(restId)
   });
 };
 

@@ -26,6 +26,7 @@ interface TableCardProps {
   guestsCount?: number;
   clientName?: string;
   isSelected?: boolean;
+  isMyOrder?: boolean;
 }
 
 export const TableCard = ({
@@ -40,6 +41,7 @@ export const TableCard = ({
   clientName = "",
   guestsCount = 0,
   isSelected,
+  isMyOrder
 }: TableCardProps) => {
   const tableState = getTableDisplayState(table.status, isReserved);
   const look = tableLook[tableState];
@@ -75,7 +77,7 @@ export const TableCard = ({
       case "reserved":
         return (
           <Stack gap={0}>
-            <Text size="sm" fw={500}>
+            <Text fw={600}>
               {reservationTime}
             </Text>
             <Text c="gray" size="xs" fw={500}>

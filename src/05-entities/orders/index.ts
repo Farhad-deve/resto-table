@@ -1,5 +1,6 @@
 export {
   useOrders,
+  useAllOpenOrders,
   useDeleteOrder,
   useSetOrderStatus,
   useCreateOrder,
