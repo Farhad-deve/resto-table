@@ -1,16 +1,39 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  createOrderRequest,
   deleteOrderRequest,
   getOrdersRequest,
   setOrderStatusRequest,
+  updateOrderRequest,
 } from "../api/ordersApi";
-import type { OrderParams, OrderStatus } from "./types";
+import type { CreateOrder, OrderParams, OrderStatus, UpdateOrder } from "./types";
 
 export const useOrders = (id: number, orderParams?: OrderParams) => {
   return useQuery({
     queryKey: ["orders", id, orderParams],
     queryFn: () => getOrdersRequest(id, orderParams),
   });
+};
+
+export const useCreateOrder = (restId: number) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CreateOrder) => createOrderRequest(restId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tables"] });
+      queryClient.invalidateQueries({ queryKey: ["orders"] });
+    }
+  })
+};
+
+export const useUpdateOrder = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ orderId, data }: { orderId: number; data: UpdateOrder }) => updateOrderRequest(orderId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["orders"] });
+    }
+  })
 };
 
 export const useDeleteOrder = () => {

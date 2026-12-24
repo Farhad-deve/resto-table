@@ -63,9 +63,7 @@ export const AdminTablesPage = () => {
     page_size: 12,
   });
   const { data: onlyReservedTables, isPending: isOnlyReservedPending } = useTables(restId, { status: "reserved" });
-  const { data: reservations, isPending: isReservationsPending } =
-    useReservations({ date: getTodayDate() });
-
+  const { data: reservations, isPending: isReservationsPending } = useReservations({ date: getTodayDate() });
   const { data: openOrders, isPending: isOpenOrdersPending } = useOrders(
     restId,
     { status: "open" },
@@ -141,7 +139,7 @@ export const AdminTablesPage = () => {
       {isAnyRequestPending ? (
         <SkeletonLoading />
       ) : (
-        <Stack gap={"lg"}>
+        <Stack gap="lg">
           <Group justify="space-between" align="flex-end">
             <Stack gap={0}>
               <Text size="xl" fw={600}>

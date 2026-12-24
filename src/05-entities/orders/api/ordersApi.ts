@@ -1,5 +1,5 @@
 import type { PaginatedResponse } from "@/06-shared/model";
-import type { Order, OrderParams, OrderStatus } from "../model/types";
+import type { CreateOrder, Order, OrderParams, OrderStatus, UpdateOrder } from "../model/types";
 import { baseApi } from "@/06-shared/api";
 
 export const getOrdersRequest = async (
@@ -12,6 +12,16 @@ export const getOrdersRequest = async (
   );
   return res.data;
 };
+
+export const createOrderRequest = async (restId: number, data: CreateOrder): Promise<Order> => {
+  const res = await baseApi.post<Order>(`/restaurants/${restId}/orders`, data);
+  return res.data;
+};
+
+export const updateOrderRequest = async (orderId: number, data: UpdateOrder): Promise<Order> => {
+  const res = await baseApi.patch<Order>(`/orders/${orderId}`, data);
+  return res.data;
+}
 
 export const deleteOrderRequest = async (id: number) => {
   const res = await baseApi.delete(`/orders/${id}`);

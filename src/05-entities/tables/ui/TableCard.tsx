@@ -12,17 +12,19 @@ import type { Table } from "../model/types";
 
 import { tableLook } from "../config/constants";
 import { getTableDisplayState } from "../utils/getTableDisplayState";
+import { formatTableSeatsName } from "../utils/formatTableSeatsName";
 
 interface TableCardProps {
   table: Table;
   totalPrice?: string;
   waiterName?: string;
+  orderItemsLength?: number;
   elapsedTime?: string;
   readyDishesNumber?: number;
-  isReserved: boolean;
-  reservationTime: string;
-  guestsCount: number;
-  clientName: string;
+  isReserved?: boolean;
+  reservationTime?: string;
+  guestsCount?: number;
+  clientName?: string;
   isSelected?: boolean;
 }
 
@@ -30,12 +32,13 @@ export const TableCard = ({
   table,
   totalPrice,
   waiterName,
+  orderItemsLength,
   elapsedTime,
   readyDishesNumber,
-  isReserved,
-  reservationTime,
-  clientName,
-  guestsCount,
+  isReserved = false,
+  reservationTime = "",
+  clientName = "",
+  guestsCount = 0,
   isSelected,
 }: TableCardProps) => {
   const tableState = getTableDisplayState(table.status, isReserved);
@@ -49,15 +52,26 @@ export const TableCard = ({
             Можно посадить
           </Text>
         );
-      case "occupied":
+      case "occupied": {
+        const occupiedParts = [
+          waiterName,
+          elapsedTime,
+          orderItemsLength !== undefined ? `${orderItemsLength} поз.` : undefined,
+        ].filter((part): part is string => Boolean(part));
+
         return (
           <Stack gap={0}>
-            <Text fw={600}>{totalPrice} сум</Text>
-            <Text fw={500} c="gray" size="xs">
-              {waiterName} · {elapsedTime}
-            </Text>
+            {totalPrice !== undefined && (
+              <Text fw={600}>{totalPrice} сум</Text>
+            )}
+            {occupiedParts.length > 0 && (
+              <Text fw={500} c="gray" size="xs">
+                {occupiedParts.join(" • ")}
+              </Text>
+            )}
           </Stack>
         );
+      }
       case "reserved":
         return (
           <Stack gap={0}>
@@ -86,9 +100,9 @@ export const TableCard = ({
         <Stack h="100%" justify="space-between">
           <Group justify="space-between" align="flex-start">
             <Group gap={10}>
-              <ThemeIcon size="lg" bdrs={"md"} color={look.bgColor}>
+              <ThemeIcon size="lg" p="lg" bdrs="md" color={look.bgColor}>
                 <Text c={look.color} fw={600}>
-                  {table.number}
+                  {String(table.number).padStart(2, "0")}
                 </Text>
               </ThemeIcon>
 
@@ -97,7 +111,7 @@ export const TableCard = ({
                   {look.statusName}
                 </Text>
                 <Text size="xs" c="gray">
-                  {table.seats} места
+                  {table.seats} {formatTableSeatsName(table.seats)}
                 </Text>
               </Stack>
             </Group>

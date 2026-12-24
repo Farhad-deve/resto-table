@@ -24,6 +24,15 @@ export interface OrderItem {
   total_price: string;
 }
 
+export interface CreateOrder {
+  table: number;
+}
+
+export interface UpdateOrder {
+  table?: number;
+  payment_method?: PaymentMethod;
+}
+
 export interface OrderParams {
   status?: OrderStatus;
   table?: number;
@@ -31,4 +40,5 @@ export interface OrderParams {
   mine?: boolean;
 }
 
+export type PaymentMethod = "cash" | "card" | "unset";
 export type OrderStatus = "open" | "closed";

@@ -1,16 +1,39 @@
-import { TableCard, useTables } from "@/05-entities/tables";
+import { CreateOrderButton } from "@/04-features/orders";
+import { useOrders, type OrderItem } from "@/05-entities/orders";
+import {
+  getNextReservationByTable,
+  useReservations,
+} from "@/05-entities/reservations";
+import {
+  formatTableSeatsName,
+  TableCard,
+  useTables,
+} from "@/05-entities/tables";
 import { useMyRestaurantId } from "@/05-entities/user";
+import { BottomDrawer } from "@/06-shared/ui";
+import {
+  calculatePageItems,
+  formatPrice,
+  formatToElapsedTime,
+  getGivenTime,
+  getTodayDate,
+} from "@/06-shared/utils";
 import {
   Badge,
+  Box,
   ColorSwatch,
   Grid,
   Group,
+  Pagination,
   ScrollArea,
+  Skeleton,
   Stack,
   Switch,
   Tabs,
   Text,
+  Title,
 } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
 import { IconBellRinging } from "@tabler/icons-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
@@ -20,15 +43,74 @@ type TablesTabs = "free" | "occupied" | "reserved" | "all";
 export const WaiterTablesPage = () => {
   const [activeTab, setActiveTab] = useState<TablesTabs>("all");
   const [tablesPage, setTablesPage] = useState(1);
+  const [selectedTableId, setSelectedTableId] = useState<number | null>(null);
   const navigate = useNavigate();
+  const [drawerOpened, { open: openDrawer, close: closeDrawer }] =
+    useDisclosure();
+
   const restId = useMyRestaurantId();
   const { data: tables, isPending: isTablesPending } = useTables(restId, {
     page: tablesPage,
   });
+  const { data: openOrders, isPending: isOpenOrdersPending } = useOrders(
+    restId,
+    { status: "open" },
+  );
+  const { data: onlyReservedTables, isPending: isOnlyReservedPending } =
+    useTables(restId, { status: "reserved" });
+  const { data: reservations, isPending: isReservationsPending } =
+    useReservations({ date: getTodayDate() });
+
+  const isAnyRequestPending =
+    isTablesPending ||
+    isOpenOrdersPending ||
+    isReservationsPending ||
+    isOnlyReservedPending;
+
+  const openOrder: Record<
+    number,
+    | {
+        waiterName: string;
+        elapsedTime: string;
+        totalOrderPrice: string;
+        openUntil: string;
+        orderItems: OrderItem[];
+      }
+    | undefined
+  > = Object.fromEntries(
+    openOrders?.results.map((order) => [
+      order.table,
+      {
+        waiterName: order.waiter_name,
+        elapsedTime: formatToElapsedTime(order.created_at),
+        totalOrderPrice: formatPrice(Number(order.total_order_price)),
+        openUntil: getGivenTime(order.created_at),
+        orderItems: order.order_items,
+      },
+    ]) ?? [],
+  );
+
+  const reservedTableIds = new Set(
+    onlyReservedTables?.results.map((table) => table.id),
+  );
+  const nextReservationByTable = getNextReservationByTable(
+    reservations?.results ?? [],
+  );
+
+  const selectedTable = tables?.results.find(
+    (table) => table.id === selectedTableId,
+  );
+  // const openOrderInSelectedTable = openOrder[selectedTableId ?? 0];
+
+  const { TotalPages, fromItemsIndex, toItemsIndex } = calculatePageItems(
+    tablesPage,
+    tables?.count ?? 0,
+    tables?.results.length ?? 0,
+    10,
+  );
 
   return (
     <Stack maw={1400} mx="auto" gap="lg">
-      {/* Готово к подаче блок */}
       <Group
         bg="teal.8"
         justify="space-between"
@@ -89,16 +171,21 @@ export const WaiterTablesPage = () => {
         <Group>
           <Switch label="Только мои" withThumbIndicator={false} />
 
-          <Tabs color="white" bg="gray.1" p={4} bdrs="sm" variant="pills"
-            // value={activeTab}
-            // onChange={(tab) => {
-            //   if (tab) {
-            //     setActiveTab(tab as TablesTabs);
-            //     setPage(1);
-            //     closeDrawer();
-            //     setSelectedTableId(null);
-            //   }
-            // }}
+          <Tabs
+            color="white"
+            bg="gray.1"
+            p={4}
+            bdrs="sm"
+            variant="pills"
+            value={activeTab}
+            onChange={(tab) => {
+              if (tab) {
+                setActiveTab(tab as TablesTabs);
+                setTablesPage(1);
+                // closeDrawer();
+                // setSelectedTableId(null);
+              }
+            }}
           >
             <Tabs.List>
               <Tabs.Tab value="all" c="dark" fw={500} px="xs">
@@ -118,18 +205,173 @@ export const WaiterTablesPage = () => {
               </Tabs.Tab>
             </Tabs.List>
           </Tabs>
+
+          <Group
+            miw={300}
+            justify="space-between"
+            p="md"
+            className="border border-gray-200 bg-white rounded shadow-md"
+          >
+            <Text size="xs" c={"gray"}>
+              <span>{fromItemsIndex}</span>-<span>{toItemsIndex}</span> из{" "}
+              {tables?.count}
+            </Text>
+
+            <Pagination.Root
+              total={TotalPages}
+              value={tablesPage}
+              onChange={(newPage) => {
+                setTablesPage(newPage);
+                // setSelectedTableId(null);
+                closeDrawer();
+              }}
+            >
+              <Group>
+                <Pagination.Previous />
+                <Text size="xs">
+                  {tablesPage} / {TotalPages}
+                </Text>
+                <Pagination.Next />
+              </Group>
+            </Pagination.Root>
+          </Group>
         </Group>
       </Group>
 
       <Grid>
-        {tables?.results.map((table) => (
-          <Grid.Col span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}>
-            {/* <TableCard
-              table={table}
+        {isAnyRequestPending ? (
+          <Grid gap="md">
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+            <Grid.Col
+              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+            >
+              <Skeleton bdrs="md" w="100%" h={130} />
+            </Grid.Col>
+          </Grid>
+        ) : (
+          <>
+            {tables?.results.map((table) => {
+              const order = openOrder[table.id];
+              const isReservedTable = reservedTableIds.has(table.id);
+              const nextReservation = nextReservationByTable[table.id];
+              return (
+                <Grid.Col span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}>
+                  <Box
+                    onClick={() => {
+                      (openDrawer(), setSelectedTableId(table.id));
+                    }}
+                  >
+                    <TableCard
+                      table={table}
+                      elapsedTime={order?.elapsedTime}
+                      totalPrice={order?.totalOrderPrice}
+                      readyDishesNumber={
+                        order?.orderItems.filter((o) => o.status === "ready").length
+                      }
+                      orderItemsLength={order?.orderItems.length}
+                      guestsCount={nextReservation?.guests_count}
+                      clientName={`${nextReservation?.client.first_name} ${nextReservation?.client.last_name}`}
+                      isReserved={isReservedTable}
+                      reservationTime={`${nextReservation?.reservation_time.slice(0, 5)}`}
+                      isSelected={selectedTableId === table.id}
+                    />
+                  </Box>
+                </Grid.Col>
+              );
+            })}
 
-            /> */}
-          </Grid.Col>
-        ))}
+            <BottomDrawer
+              drawerOpened={drawerOpened}
+              onDrawerClose={() => {
+                (closeDrawer(), setSelectedTableId(null));
+              }}
+              content={
+                selectedTable && (
+                  <Stack gap={0}>
+                    <Title>Открыть стол {selectedTable?.number}</Title>
+                    <Text c="gray" size="sm">
+                      до {selectedTable?.seats}{" "}
+                      {formatTableSeatsName(selectedTable?.seats)}
+                    </Text>
+                  </Stack>
+                )
+              }
+              actions={
+                selectedTable && (
+                  <Stack>
+                    <CreateOrderButton table={selectedTable} />
+                  </Stack>
+                )
+              }
+            />
+          </>
+        )}
       </Grid>
     </Stack>
   );
