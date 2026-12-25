@@ -13,6 +13,11 @@ export const getOrdersRequest = async (
   return res.data;
 };
 
+export const getOrderRequest = async (orderId: number): Promise<Order> => {
+  const res = await baseApi.get<Order>(`/orders/${orderId}`);
+  return res.data;
+};
+
 export const getAllOpenOrdersRequest = async (restId: number): Promise<Order[]> => {
   let allOpenOrders: Order[] = [];
   let page = 1;

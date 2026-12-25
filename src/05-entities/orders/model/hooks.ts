@@ -3,6 +3,7 @@ import {
   createOrderRequest,
   deleteOrderRequest,
   getAllOpenOrdersRequest,
+  getOrderRequest,
   getOrdersRequest,
   setOrderStatusRequest,
   updateOrderRequest,
@@ -20,6 +21,14 @@ export const useAllOpenOrders = (restId: number) => {
   return useQuery({
     queryKey: ["orders", "allOpenOrders", restId],
     queryFn: () => getAllOpenOrdersRequest(restId)
+  });
+};
+
+export const useOrder = (orderId: number) => {
+  return useQuery({
+    enabled: orderId !== undefined,
+    queryKey: ["orders", "oneOrder", orderId],
+    queryFn: () => getOrderRequest(orderId)
   });
 };
 

@@ -1,13 +1,15 @@
-import { IconArrowLeft } from "@tabler/icons-react";
 import { Header } from "@/03-widgets/Header";
-import { ActionIcon, AppShell, Group, Text } from "@mantine/core";
+import { AppShell, Group, Text } from "@mantine/core";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 import { Outlet, useMatch } from "react-router";
 import { TodayReservationsButton } from "@/05-entities/reservations";
+import { OrderAside, OrderHeader, OrderNavbar } from "@/03-widgets/WaiterOrder";
 
 export const WaiterLayout = () => {
   const [opened] = useDisclosure();
-  const isTableDetails = Boolean(useMatch("/waiter/order/:id"));
+  const orderMatch = useMatch("/waiter/order/:id");
+  const isTableDetails = Boolean(orderMatch);
+  const orderId = orderMatch?.params.id ? Number(orderMatch.params.id) : undefined;
   const isSmScreen = useMediaQuery("(min-width: 768px)");
 
   return (
@@ -28,17 +30,9 @@ export const WaiterLayout = () => {
     >
       <AppShell.Header>
         {isTableDetails ? (
-          <Group align="center" justify="space-between" h="100%" w="100%" px="sm">
-            <Group>
-              <ActionIcon aria-label="На главную" color="#dee2e6" variant="transparent" c="dark" size="lg" className="">
-                <IconArrowLeft size={20} />
-              </ActionIcon>
-            </Group>
-
-            <Group>
-
-            </Group>
-          </Group>
+          orderId && (
+            <OrderHeader orderId={orderId} />
+          )
         ) : (
           <Group h="100%" w="100%">
             <Header
@@ -55,7 +49,7 @@ export const WaiterLayout = () => {
 
       {isTableDetails && (
         <AppShell.Navbar visibleFrom="sm">
-          Navbar
+          <OrderNavbar />
         </AppShell.Navbar>
       )}
 
@@ -65,7 +59,7 @@ export const WaiterLayout = () => {
 
       {isTableDetails && (
         <AppShell.Aside visibleFrom="sm">
-          Aside
+          <OrderAside />
         </AppShell.Aside>
       )}
     </AppShell>

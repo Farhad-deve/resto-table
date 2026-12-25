@@ -12,7 +12,7 @@ export interface TableParams {
   page_size?: number;
   time?: string;
   date?: string;
-  waiter?: string | number;
+  waiter?: "me" | number;
 }
 
 export interface CreateUpdateTable {

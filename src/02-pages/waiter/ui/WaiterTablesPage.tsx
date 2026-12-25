@@ -1,5 +1,5 @@
 import { CreateOrderButton } from "@/04-features/orders";
-import { useAllOpenOrders, type Order, type OrderItem } from "@/05-entities/orders";
+import { useAllOpenOrders, useOrders, type Order, type OrderItem } from "@/05-entities/orders";
 import {
   getNextReservationByTable,
   useReservations,
@@ -15,6 +15,7 @@ import {
   calculatePageItems,
   formatPrice,
   formatToElapsedTime,
+  getCurrentTime,
   getGivenTime,
   getTodayDate,
 } from "@/06-shared/utils";
@@ -37,6 +38,14 @@ import { useDisclosure } from "@mantine/hooks";
 import { IconBellRinging, IconCalendarEvent } from "@tabler/icons-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
+
+const isActiveByTab = {
+  all: undefined,
+  free: "free",
+  occupied: "occupied",
+  reserved: "reserved",
+};
 
 type TablesTabs = "free" | "occupied" | "reserved" | "all";
 
@@ -44,16 +53,21 @@ export const WaiterTablesPage = () => {
   const [activeTab, setActiveTab] = useState<TablesTabs>("all");
   const [tablesPage, setTablesPage] = useState(1);
   const [selectedTableId, setSelectedTableId] = useState<number | null>(null);
+  const [onlyMine, setOnlyMine] = useState(false);
   const navigate = useNavigate();
-  const [drawerOpened, { open: openDrawer, close: closeDrawer }] =
-    useDisclosure();
+  const [drawerOpened, { open: openDrawer, close: closeDrawer }] = useDisclosure();
 
   const { data: user } = useMe();
   const restId = useMyRestaurantId();
   const { data: tables, isPending: isTablesPending } = useTables(restId, {
     page: tablesPage,
+    date: getTodayDate(),
+    time: getCurrentTime(),
+    status: isActiveByTab[activeTab],
+    ...(onlyMine ? { waiter: "me" as const } : {}),
   });
   const { data: allOpenOrders, isPending: isOpenOrdersPending } = useAllOpenOrders(restId);
+  const { data: onlyMyOrders, isPending: isOnlyMyPending } = useOrders(restId, { status: "open", mine: true })
   const { data: onlyReservedTables, isPending: isOnlyReservedPending } = useTables(restId, { status: "reserved" });
   const { data: reservations, isPending: isReservationsPending } = useReservations({ date: getTodayDate() });
 
@@ -61,6 +75,7 @@ export const WaiterTablesPage = () => {
     isTablesPending ||
     isOpenOrdersPending ||
     isReservationsPending ||
+    isOnlyMyPending ||
     isOnlyReservedPending;
 
   const openOrder: Record<
@@ -100,10 +115,8 @@ export const WaiterTablesPage = () => {
   const selectedTable = tables?.results.find(
     (table) => table.id === selectedTableId,
   );
-  const isSelectedTableReserved = selectedTable && reservedTableIds.has(selectedTable?.id)
-  // const openOrderInSelectedTable = openOrder[selectedTableId ?? 0];
   const nextReservationInSelectedTable = selectedTable && nextReservationByTable[selectedTable?.id];
-  const ordersWithReadyDishes = (allOpenOrders ?? []).filter((order) =>
+  const myOrdersWithReadyDishes = (onlyMyOrders?.results ?? []).filter((order) =>
     order.order_items.some((item) => item.status === "ready"),
   );
 
@@ -118,49 +131,49 @@ export const WaiterTablesPage = () => {
 
   return (
     <Stack maw={1400} mx="auto" gap="lg">
-      <Group
-        bg="teal.8"
-        justify="space-between"
-        align="center"
-        bdrs="sm"
-        p="sm"
-      >
-        <Group c="white" wrap="nowrap" gap={10} miw={150}>
-          <IconBellRinging size={24} />
-          <Text fw={600} size="md">
-            Готово к подаче
-          </Text>
-        </Group>
+      {myOrdersWithReadyDishes.length > 0 && (
+        <Group
+          bg="teal.8"
+          justify="space-between"
+          align="center"
+          bdrs="sm"
+          p="sm"
+        >
+          <Group c="white" wrap="nowrap" gap={10} miw={150}>
+            <IconBellRinging size={24} />
+            <Text fw={600} size="md">
+              Готово к подаче
+            </Text>
+          </Group>
 
-        {ordersWithReadyDishes.length > 0 && (
-          <ScrollArea.Autosize scrollbars="x" scrollbarSize={3}>
-            <Group wrap="nowrap" gap="sm">
-              {ordersWithReadyDishes.map((o) => (
-                <Group
-                  onClick={() => navigate(`/waiter/order/${o.id}`)}
-                  key={o.id}
-                  miw={95}
-                  justify="center"
-                  c="white"
-                  bdrs="sm"
-                  bg="#ffffff38"
-                  p="xs"
-                  align="center"
-                  gap={8}
-                  className="cursor-pointer"
-                >
-                  <Text size="sm" fw={600}>
-                    Стол {o.table_number}
-                  </Text>
-                  <Badge bg="white" c="teal.8" size="sm">
-                    {readyDishesCount(o)}
-                  </Badge>
-                </Group>
-              ))}
-            </Group>
-          </ScrollArea.Autosize>
-        )}
-      </Group>
+            <ScrollArea.Autosize scrollbars="x" scrollbarSize={3}>
+              <Group wrap="nowrap" gap="sm">
+                {myOrdersWithReadyDishes.map((o) => (
+                  <Group
+                    onClick={() => navigate(`/waiter/order/${o.id}`)}
+                    key={o.id}
+                    miw={95}
+                    justify="center"
+                    c="white"
+                    bdrs="sm"
+                    bg="#ffffff38"
+                    p="xs"
+                    align="center"
+                    gap={8}
+                    className="cursor-pointer"
+                  >
+                    <Text size="sm" fw={600}>
+                      Стол {o.table_number}
+                    </Text>
+                    <Badge bg="white" c="teal.8" size="sm">
+                      {readyDishesCount(o)}
+                    </Badge>
+                  </Group>
+                ))}
+              </Group>
+            </ScrollArea.Autosize>
+        </Group>
+      )}
 
       <Group justify="space-between">
         <Group>
@@ -181,7 +194,17 @@ export const WaiterTablesPage = () => {
         </Group>
 
         <Group>
-          <Switch label="Только мои" withThumbIndicator={false} />
+          <Switch
+            label="Только мои"
+            withThumbIndicator={false}
+            checked={onlyMine}
+            onChange={(e) => {
+              setOnlyMine(e.currentTarget.checked);
+              setTablesPage(1);
+              setSelectedTableId(null);
+              closeDrawer();
+            }}
+          />
 
           <Tabs
             color="white"
@@ -194,8 +217,8 @@ export const WaiterTablesPage = () => {
               if (tab) {
                 setActiveTab(tab as TablesTabs);
                 setTablesPage(1);
-                // closeDrawer();
-                // setSelectedTableId(null);
+                setSelectedTableId(null);
+                closeDrawer();
               }
             }}
           >
@@ -330,7 +353,7 @@ export const WaiterTablesPage = () => {
           <>
             {tables?.results.map((table) => {
               const order = openOrder[table.id];
-              const isMyOrder = order && order.waiterId === user?.id;
+              const isMyOrder = order && user ? order.waiterId === user.id : undefined;
               const isReservedTable = reservedTableIds.has(table.id);
               const nextReservation = nextReservationByTable[table.id];
               return (
@@ -341,7 +364,11 @@ export const WaiterTablesPage = () => {
                   <Box
                     onClick={() => {
                       if (isMyOrder) {
-                        navigate(`/waiter/order/${order.id}`);
+                        navigate(`/waiter/order/${order?.id}`);
+                        return;
+                      }
+                      if (order && !isMyOrder) {
+                        toast.info(`Этот стол обслуживает ${order.waiterName}`);
                         return;
                       }
 
@@ -363,6 +390,8 @@ export const WaiterTablesPage = () => {
                       isReserved={isReservedTable}
                       reservationTime={`${nextReservation?.reservation_time.slice(0, 5)}`}
                       isSelected={selectedTableId === table.id}
+                      isMyOrder={isMyOrder}
+                      waiterName={isMyOrder === false ? order?.waiterName : undefined}
                     />
                   </Box>
                 </Grid.Col>

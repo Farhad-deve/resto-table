@@ -1,4 +1,4 @@
-import { IconBellRinging } from "@tabler/icons-react";
+import { IconBellRinging, IconUser } from "@tabler/icons-react";
 import {
   Badge,
   Card,
@@ -88,6 +88,8 @@ export const TableCard = ({
     }
   }
 
+  const showOtherWaiterOverlay = tableState === "occupied" && isMyOrder === false
+
   return (
     <UnstyledButton w="100%" h={130}>
       <Card
@@ -95,7 +97,7 @@ export const TableCard = ({
         withBorder
         h="100%"
         className={`
-          cursor-pointer transition-all outline-2! 
+          cursor-pointer transition-all outline-2! relative
           ${isSelected ? " outline-teal-700!" : "outline-transparent!"}
         `}
       >
@@ -132,6 +134,16 @@ export const TableCard = ({
 
           <Stack>{renderTableCardLook()}</Stack>
         </Stack>
+
+        {showOtherWaiterOverlay && (
+          <Stack gap="xs" className="absolute! justify-center! items-center! text-center! pointer-events-none! bg-black/40 w-full h-full inset-0 backdrop-blur-xs">
+            <IconUser color="white" />
+            <Stack gap={0}>
+              <Text c="white" fw={600} size="sm">{waiterName}</Text>
+              <Text c="white" fw={500} size="sm">обслуживает</Text>
+            </Stack>
+          </Stack>
+        )}
       </Card>
     </UnstyledButton>
   );
