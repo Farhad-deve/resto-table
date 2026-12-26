@@ -59,6 +59,10 @@ export const WaiterTablesPage = () => {
 
   const { data: user } = useMe();
   const restId = useMyRestaurantId();
+  const { data: allTables, isPending: isAllTablesPending } = useTables(restId, {
+    page: 1,
+    page_size: 1
+  });
   const { data: tables, isPending: isTablesPending } = useTables(restId, {
     page: tablesPage,
     date: getTodayDate(),
@@ -72,6 +76,7 @@ export const WaiterTablesPage = () => {
   const { data: reservations, isPending: isReservationsPending } = useReservations({ date: getTodayDate() });
 
   const isAnyRequestPending =
+    isAllTablesPending ||
     isTablesPending ||
     isOpenOrdersPending ||
     isReservationsPending ||
@@ -128,6 +133,13 @@ export const WaiterTablesPage = () => {
     tables?.results.length ?? 0,
     10,
   );
+
+  const emptyTablesMessages = 
+    allTables?.count === 0
+      ? "В ресторане пока нет столов. Их добавляет администратор."
+      : onlyMine
+        ? "У вас нет подходящих столов"
+        : "В этой категории столов нет";
 
   return (
     <Stack maw={1400} mx="auto" gap="lg">
@@ -275,6 +287,7 @@ export const WaiterTablesPage = () => {
 
       <Grid>
         {isAnyRequestPending ? (
+          // Loading skeletons
           <Grid gap="md">
             <Grid.Col
               className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
@@ -351,52 +364,58 @@ export const WaiterTablesPage = () => {
           </Grid>
         ) : (
           <>
-            {tables?.results.map((table) => {
-              const order = openOrder[table.id];
-              const isMyOrder = order && user ? order.waiterId === user.id : undefined;
-              const isReservedTable = reservedTableIds.has(table.id);
-              const nextReservation = nextReservationByTable[table.id];
-              return (
-                <Grid.Col
-                  key={table.id}
-                  span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-                >
-                  <Box
-                    onClick={() => {
-                      if (isMyOrder) {
-                        navigate(`/waiter/order/${order?.id}`);
-                        return;
-                      }
-                      if (order && !isMyOrder) {
-                        toast.info(`Этот стол обслуживает ${order.waiterName}`);
-                        return;
-                      }
-
-                      openDrawer();
-                      setSelectedTableId(table.id);
-                    }}
+            {tables?.results.length === 0 ? (
+              <Stack w="100%" h={200} align="center" justify="center" className="border! border-gray-400! border-dashed! rounded-lg">
+                <Text size="sm" c="gray">{emptyTablesMessages}</Text>
+              </Stack>
+            ) : (
+              tables?.results.map((table) => {
+                const order = openOrder[table.id];
+                const isMyOrder = order && user ? order.waiterId === user.id : undefined;
+                const isReservedTable = reservedTableIds.has(table.id);
+                const nextReservation = nextReservationByTable[table.id];
+                return (
+                  <Grid.Col
+                    key={table.id}
+                    span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
                   >
-                    <TableCard
-                      table={table}
-                      elapsedTime={order?.elapsedTime}
-                      totalPrice={order?.totalOrderPrice}
-                      readyDishesNumber={
-                        order?.orderItems.filter((o) => o.status === "ready")
-                          .length
-                      }
-                      orderItemsLength={order?.orderItems.length}
-                      guestsCount={nextReservation?.guests_count}
-                      clientName={`${nextReservation?.client.first_name} ${nextReservation?.client.last_name}`}
-                      isReserved={isReservedTable}
-                      reservationTime={`${nextReservation?.reservation_time.slice(0, 5)}`}
-                      isSelected={selectedTableId === table.id}
-                      isMyOrder={isMyOrder}
-                      waiterName={isMyOrder === false ? order?.waiterName : undefined}
-                    />
-                  </Box>
-                </Grid.Col>
-              );
-            })}
+                    <Box
+                      onClick={() => {
+                        if (isMyOrder) {
+                          navigate(`/waiter/order/${order?.id}`);
+                          return;
+                        }
+                        if (order && !isMyOrder) {
+                          toast.info(`Этот стол обслуживает ${order.waiterName}`);
+                          return;
+                        }
+
+                        openDrawer();
+                        setSelectedTableId(table.id);
+                      }}
+                    >
+                      <TableCard
+                        table={table}
+                        elapsedTime={order?.elapsedTime}
+                        totalPrice={order?.totalOrderPrice}
+                        readyDishesNumber={
+                          order?.orderItems.filter((o) => o.status === "ready")
+                            .length
+                        }
+                        orderItemsLength={order?.orderItems.length}
+                        guestsCount={nextReservation?.guests_count}
+                        clientName={`${nextReservation?.client.first_name} ${nextReservation?.client.last_name}`}
+                        isReserved={isReservedTable}
+                        reservationTime={`${nextReservation?.reservation_time.slice(0, 5)}`}
+                        isSelected={selectedTableId === table.id}
+                        isMyOrder={isMyOrder}
+                        waiterName={isMyOrder === false ? order?.waiterName : undefined}
+                      />
+                    </Box>
+                  </Grid.Col>
+                );
+              })
+            )}
 
             <BottomDrawer
               drawerOpened={drawerOpened}
