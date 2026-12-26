@@ -17,12 +17,12 @@ export const WaiterLayout = () => {
       header={{ height: 60 }}
       navbar={
         isTableDetails
-        ? { width: 230, breakpoint: "sm", collapsed: { mobile: !opened } }
+        ? { width: 230, breakpoint: "md", collapsed: { mobile: !opened } }
         : undefined
       }
       aside={
         isTableDetails
-        ? { width: 350, breakpoint: "sm", collapsed: { mobile: !opened } }
+        ? { width: 350, breakpoint: "md", collapsed: { mobile: !opened } }
         : undefined
       }
       padding="sm"
@@ -48,7 +48,7 @@ export const WaiterLayout = () => {
       </AppShell.Header>
 
       {isTableDetails && (
-        <AppShell.Navbar visibleFrom="sm">
+        <AppShell.Navbar visibleFrom="md">
           <OrderNavbar />
         </AppShell.Navbar>
       )}
@@ -58,7 +58,7 @@ export const WaiterLayout = () => {
       </AppShell.Main>
 
       {isTableDetails && (
-        <AppShell.Aside visibleFrom="sm">
+        <AppShell.Aside visibleFrom="md">
           <OrderAside />
         </AppShell.Aside>
       )}
