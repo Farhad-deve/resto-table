@@ -289,78 +289,15 @@ export const WaiterTablesPage = () => {
         {isAnyRequestPending ? (
           // Loading skeletons
           <Grid gap="md">
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
-            <Grid.Col
-              className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
-              span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
-            >
-              <Skeleton bdrs="md" w="100%" h={130} />
-            </Grid.Col>
+            {Array.from({ length: 12 }).map((_, index) => (
+              <Grid.Col
+                key={index}
+                className="min-w-73.75! xs:min-w-71.25! sm:min-w-60! md:min-w-58.25! lg:min-w-46.25!"
+                span={{ base: 12, xs: 6, sm: 4, md: 3, lg: 2 }}
+              >
+                <Skeleton bdrs="md" w="100%" h={130} />
+              </Grid.Col>
+            ))}
           </Grid>
         ) : (
           <>
