@@ -22,3 +22,5 @@ export type {
 export { MENU_DISH_UNIT } from "./model/types";
 export { DishCard } from "./ui/DishCard";
 export { getDishStatus } from './utils/getDishStatus';
+export { sortMenuCategories } from './utils/sortMenuCategories';
+export { getSelectedMenuCategory } from './utils/getSelectedMenuCategory';
