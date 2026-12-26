@@ -1,21 +1,31 @@
-import { useMenu } from "@/05-entities/menu";
+import {
+  getSelectedMenuCategory,
+  sortMenuCategories,
+  useMenu,
+} from "@/05-entities/menu";
 import { useMyRestaurantId } from "@/05-entities/user";
-import { Badge, Group, ScrollArea, Skeleton, Stack, Tabs, Text } from "@mantine/core";
-import { useState } from "react";
+import {
+  Badge,
+  Group,
+  ScrollArea,
+  Skeleton,
+  Stack,
+  Tabs,
+  Text,
+} from "@mantine/core";
+import { useSearchParams } from "react-router";
 
 export const OrderNavbar = () => {
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
   const restId = useMyRestaurantId();
   const { data: menu, isPending: isMenuPending } = useMenu(restId);
 
-  const sortedCategories = menu?.toSorted(
-    (a, b) => Number(a.order_index) - Number(b.order_index),
+  const sortedCategories = sortMenuCategories(menu);
+  const selectedCategory = getSelectedMenuCategory(
+    sortedCategories,
+    searchParams.get("category"),
   );
-  const firstSortedCategory = sortedCategories?.[0];
-
-  const currentTab =
-    selectedCategoryId ??
-    (firstSortedCategory ? String(firstSortedCategory.id) : null);
+  const currentTab = selectedCategory ? String(selectedCategory.id) : null;
 
   return (
     <Stack>
@@ -33,7 +43,7 @@ export const OrderNavbar = () => {
           <Skeleton w="100%" h={35} />
         </Stack>
       ) : (
-        <ScrollArea.Autosize mah={600} scrollbars="y" scrollbarSize={5}>
+        <ScrollArea.Autosize mah={500} scrollbars="y" scrollbarSize={5}>
           <Tabs
             px="xs"
             orientation="vertical"
@@ -41,13 +51,17 @@ export const OrderNavbar = () => {
             value={currentTab}
             color="teal.8"
             onChange={(tab) => {
-              if (tab) {
-                setSelectedCategoryId(tab);
-              }
+              if (!tab) return;
+
+              setSearchParams((prev) => {
+                const next = new URLSearchParams(prev);
+                next.set("category", tab);
+                return next;
+              });
             }}
           >
             <Tabs.List w="100%">
-              {sortedCategories?.map((category) => (
+              {sortedCategories.map((category) => (
                 <Tabs.Tab key={category.id} value={String(category.id)}>
                   <Group justify="space-between">
                     <Text
@@ -58,7 +72,9 @@ export const OrderNavbar = () => {
                     </Text>
 
                     <Badge
-                      color={currentTab === String(category.id) ? "#ffffff40" : "gray.1"}
+                      color={
+                        currentTab === String(category.id) ? "#ffffff40" : "gray.1"
+                      }
                       c={currentTab === String(category.id) ? "white" : "gray"}
                       fw={600}
                     >
