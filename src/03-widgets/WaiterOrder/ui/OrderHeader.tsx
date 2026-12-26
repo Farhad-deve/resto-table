@@ -23,7 +23,7 @@ export const OrderHeader = ({ orderId }: OrderHeaderProps) => {
     >
       <Group wrap="nowrap" gap="sm">
         <ActionIcon
-          onClick={() => navigate(-1)}
+          onClick={() => navigate("/waiter/tables")}
           aria-label="На главную"
           color="#dee2e6"
           variant="transparent"
