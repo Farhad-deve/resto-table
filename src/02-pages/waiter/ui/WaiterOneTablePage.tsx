@@ -6,7 +6,7 @@ import {
 import { useMyRestaurantId } from "@/05-entities/user";
 import { formatPrice } from "@/06-shared/utils";
 import { ActionIcon, Badge, Box, Card, Divider, Group, Skeleton, Stack, Text, TextInput } from "@mantine/core";
-import { IconBan, IconPlus, IconSearch, IconSoup, IconTrash } from "@tabler/icons-react";
+import { IconBan, IconPlus, IconSearch, IconSoup, IconToolsKitchen2, IconTrash } from "@tabler/icons-react";
 import { useSearchParams } from "react-router";
 import { useState } from "react";
 
@@ -69,11 +69,19 @@ export const WaiterOneTablePage = () => {
           h={200}
           align="center"
           justify="center"
+          gap={10}
           className="border! border-gray-400! border-dashed! rounded-lg"
         >
-          <IconSoup size={24} color="gray" />
+          {allDishes.length === 0 ? (
+            <IconToolsKitchen2 size={28} color="gray" />
+          ) : (
+            <IconSoup size={28} color="gray" />
+          )}
+          {allDishes.length === 0 && (
+            <Text fw={600} c="gray">Меню пустое</Text>
+          )}
           <Text size="sm" c="gray">
-            {isSearching ? "Ничего не найдено" : "В этой категории блюд нет"}
+            {allDishes.length === 0 ? "Администратор ещё не добавил блюда" : isSearching ? "Ничего не найдено" : "В этой категории блюд нет"}
           </Text>
         </Stack>
       ) : (
